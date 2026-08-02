@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>High contrast app icon</title>
+  <rect x="40" y="40" width="944" height="944" rx="216" fill="#000000"/>
+  <g id="local-device" fill="none" stroke="#ffffff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="206" y="270" width="612" height="410" rx="76"/>
+    <path d="M382 754h260M432 680l-18 74M592 680l18 74"/>
+  </g>
+  <g id="automatic-open-loop" fill="none" stroke="#ffffff" stroke-width="76" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M648 394c-92-72-230-54-300 40-68 92-33 224 72 274 84 40 184 18 244-50"/>
+    <path d="M635 350l116 58-104 76z" fill="#ffffff" stroke="none"/>
+  </g>
+</svg>

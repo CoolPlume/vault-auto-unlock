@@ -1,0 +1,131 @@
+name: CodeQL production-language coverage
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: "23 2 * * 3"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-cpp:
+    name: Windows x64 C/C++
+    runs-on: windows-2025
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Verify runner architecture
+        shell: pwsh
+        run: |
+          $architecture = [Runtime.InteropServices.RuntimeInformation]::OSArchitecture
+          if ($architecture -ne [Runtime.InteropServices.Architecture]::X64) {
+              throw "CodeQL Windows build requires x64; got $architecture."
+          }
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@f205ea1c3313d32999d8d6a48b4f6530d4437b38 # v4
+        with:
+          languages: cpp
+          build-mode: manual
+
+      - name: Trace the production Windows build
+        shell: pwsh
+        run: |
+          & powershell.exe -NoLogo -NoProfile -NonInteractive `
+            -ExecutionPolicy Bypass -File .\Build.ps1 `
+            -Configuration Release -SkipSharedTests
+          if ($LASTEXITCODE -ne 0) {
+              throw "Windows production build failed with exit code $LASTEXITCODE."
+          }
+
+      - name: Analyze Windows C/C++
+        uses: github/codeql-action/analyze@f205ea1c3313d32999d8d6a48b4f6530d4437b38 # v4
+        with:
+          category: /language:cpp/platform:windows-x64
+
+      - name: Record declared coverage
+        shell: pwsh
+        run: |
+          @"
+          ### CodeQL coverage
+          This job traces the production Windows x64 C/C++ build. Inno Setup,
+          PowerShell, XAML, and resource-only surfaces are outside this CodeQL
+          language database and remain separate review/audit surfaces.
+          "@ >> $env:GITHUB_STEP_SUMMARY
+
+  macos-cpp-swift:
+    name: macOS arm64 C/C++ and Swift
+    runs-on: macos-26
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Verify runner architecture
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(uname -m)" == "arm64" ]] || {
+            echo "CodeQL macOS build requires arm64; got $(uname -m)." >&2
+            exit 1
+          }
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@f205ea1c3313d32999d8d6a48b4f6530d4437b38 # v4
+        with:
+          languages: cpp,swift
+          build-mode: manual
+
+      - name: Read canonical Publish Date
+        id: metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          publish_date=$(python3 -c \
+            'import json; print(json.load(open("release/release.json"))["publishDate"])')
+          echo "publish_date=$publish_date" >> "$GITHUB_OUTPUT"
+
+      - name: Trace the production macOS build
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash packaging/macos/build_dmg.sh \
+            --expected-publish-date "${{ steps.metadata.outputs.publish_date }}" \
+            --output-dir "$RUNNER_TEMP/codeql-release"
+
+      - name: Analyze macOS C/C++ and Swift
+        uses: github/codeql-action/analyze@f205ea1c3313d32999d8d6a48b4f6530d4437b38 # v4
+        with:
+          category: /languages:cpp-swift/platform:macos-arm64
+
+      - name: Record declared coverage
+        shell: bash
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          ### CodeQL coverage
+          This job traces the production macOS arm64 C/C++/Objective-C++ and
+          Swift build. Shell scripts, project resources, and other unsupported
+          languages remain separate review/audit surfaces.
+          EOF

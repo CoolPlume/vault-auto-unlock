@@ -1,0 +1,7 @@
+# Use Non-blocking Bounded Shutdown Handshakes
+
+Clarification: ADR-0037 moved Windows lifecycle ownership from the legacy
+Win32 Management Window to the WinUI 3 application host. The same non-blocking
+two-second shutdown contract continues to apply.
+
+The `ManagementSession` will initiate an idempotent, non-blocking shutdown handshake through each platform ManagementOperationHost: cancel active operations, invalidate late results, and notify the native Application Lifecycle when workers have drained. Probe and Unlock work must consume cancellation throughout the operation, and platform automation calls must be bounded so normal shutdown can complete cooperatively. AppKit and the WinUI 3 application host own their native termination mechanisms and enforce the same two-second deadline for Close Choice, Direct Quit, and lifecycle-hosted exit after Login Unlock, while headless command modes retain their synchronous exit contract. The UI thread never waits in `join()`; once exit is confirmed, each platform removes the Management Window and Resident Mode surfaces and rejects reopen requests during termination. If workers have not drained by the deadline, the native Application Lifecycle best-effort records a non-sensitive `shutdown_timeout` Last Result and ends the process without entering blocking worker destructors; failure to record that result never extends the deadline. This trades destructor-only blocking cleanup for bounded, responsive Close Choice and Direct Quit behavior while preserving normal-path cleanup and Functional Parity.

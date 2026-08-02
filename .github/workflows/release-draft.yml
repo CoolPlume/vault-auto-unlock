@@ -1,0 +1,275 @@
+name: Build official Draft Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_date:
+        description: Intended stable Publish date in Asia/Shanghai (YYYYMMDD)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-draft-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  metadata:
+    name: Validate canonical release request
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      title: ${{ steps.release.outputs.title }}
+      semantic_version: ${{ steps.release.outputs.semantic_version }}
+      publish_date: ${{ steps.release.outputs.publish_date }}
+      windows_asset_name: ${{ steps.release.outputs.windows_asset_name }}
+      macos_asset_name: ${{ steps.release.outputs.macos_asset_name }}
+      windows_sbom_name: ${{ steps.release.outputs.windows_sbom_name }}
+      macos_sbom_name: ${{ steps.release.outputs.macos_sbom_name }}
+      source_commit: ${{ steps.source.outputs.commit }}
+    steps:
+      - name: Check out the exact source commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Validate release metadata and request
+        id: release
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/github/validate_release_request.py \
+            --expected-publish-date '${{ inputs.publish_date }}' \
+            --github-ref-type '${{ github.ref_type }}' \
+            --github-ref-name '${{ github.ref_name }}' \
+            --github-repository '${{ github.repository }}' \
+            --default-branch '${{ github.event.repository.default_branch }}' \
+            --github-output "$GITHUB_OUTPUT"
+          python3 scripts/release_metadata.py \
+            --check-xcconfig release/ReleaseMetadata.xcconfig \
+            --check-msbuild-props release/ReleaseMetadata.props
+          python3 scripts/check_release_gate.py
+          python3 scripts/audit_source_tree.py --tracked
+          python3 -m unittest discover -s tests -p '*tests.py' -v
+
+      - name: Record the exact checked-out source commit
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_commit="$(git rev-parse HEAD)"
+          [[ "$source_commit" =~ ^[0-9a-f]{40}$ ]]
+          printf 'commit=%s\n' "$source_commit" >> "$GITHUB_OUTPUT"
+
+  windows:
+    name: Windows x64 Setup and SPDX SBOM
+    needs: metadata
+    runs-on: windows-2025
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the exact source commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Verify x64 runner
+        shell: pwsh
+        run: |
+          $architecture = [Runtime.InteropServices.RuntimeInformation]::OSArchitecture
+          if ($architecture -ne [Runtime.InteropServices.Architecture]::X64) {
+              throw "The official Windows build requires x64; got $architecture."
+          }
+
+      - name: Build and test the self-contained application
+        shell: pwsh
+        run: |
+          & powershell.exe -NoLogo -NoProfile -NonInteractive `
+            -ExecutionPolicy Bypass -File .\Build.ps1 -Configuration Release
+          if ($LASTEXITCODE -ne 0) {
+              throw "Build.ps1 failed with exit code $LASTEXITCODE."
+          }
+
+      - name: Build unsigned current-user Setup and Windows SBOM
+        shell: pwsh
+        run: |
+          $releaseDirectory = Join-Path $env:RUNNER_TEMP 'windows-release'
+          New-Item -ItemType Directory -Path $releaseDirectory -Force | Out-Null
+          & powershell.exe -NoLogo -NoProfile -NonInteractive `
+            -ExecutionPolicy Bypass `
+            -File .\packaging\windows\build_installer.ps1 `
+            -SkipApplicationBuild `
+            -ExpectedPublishDate '${{ needs.metadata.outputs.publish_date }}' `
+            -OutputPath $releaseDirectory
+          if ($LASTEXITCODE -ne 0) {
+              throw "Windows installer build failed with exit code $LASTEXITCODE."
+          }
+
+          $staging = Join-Path `
+            ([Environment]::GetFolderPath('LocalApplicationData')) `
+            'VaultAutoUnlockDev\staging\Release'
+          python scripts\generate_sbom.py `
+            --artifact-root $staging `
+            --platform Windows-x64 `
+            --metadata release\release.json `
+            --nuget-lock windows\packages.lock.json `
+            --output (Join-Path $releaseDirectory '${{ needs.metadata.outputs.windows_sbom_name }}')
+          if ($LASTEXITCODE -ne 0) {
+              throw "Windows SBOM generation failed with exit code $LASTEXITCODE."
+          }
+
+      - name: Upload exact Windows release inputs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: official-windows-release-inputs
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/windows-release/${{ needs.metadata.outputs.windows_asset_name }}
+            ${{ runner.temp }}/windows-release/${{ needs.metadata.outputs.windows_sbom_name }}
+
+  macos:
+    name: macOS arm64 DMG and SPDX SBOM
+    needs: metadata
+    runs-on: macos-26
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the exact source commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Verify arm64 runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(uname -m)" == arm64 ]] || {
+            echo "The official macOS build requires arm64; got $(uname -m)." >&2
+            exit 1
+          }
+
+      - name: Build and test shared Release code
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmake --fresh --preset macos-clion-release
+          cmake --build --preset macos-clion-release --clean-first --parallel 2
+          ctest \
+            --test-dir "$HOME/Library/Caches/VaultAutoUnlock/build/macos-clion-release" \
+            --output-on-failure
+
+      - name: Build unsigned DMG and macOS SBOM
+        shell: bash
+        run: |
+          set -euo pipefail
+          release_directory="$RUNNER_TEMP/macos-release"
+          mkdir -p "$release_directory"
+          bash packaging/macos/build_dmg.sh \
+            --expected-publish-date '${{ needs.metadata.outputs.publish_date }}' \
+            --output-dir "$release_directory"
+
+          dmg="$release_directory/${{ needs.metadata.outputs.macos_asset_name }}"
+          mount_root="$RUNNER_TEMP/macos-sbom-root"
+          mkdir -p "$mount_root"
+          hdiutil attach "$dmg" -readonly -nobrowse -mountpoint "$mount_root" >/dev/null
+          trap 'hdiutil detach "$mount_root" >/dev/null 2>&1 || true' EXIT
+          python3 scripts/generate_sbom.py \
+            --artifact-root "$mount_root" \
+            --platform macOS-arm64 \
+            --metadata release/release.json \
+            --output "$release_directory/${{ needs.metadata.outputs.macos_sbom_name }}"
+          hdiutil detach "$mount_root" >/dev/null
+          trap - EXIT
+
+      - name: Upload exact macOS release inputs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: official-macos-release-inputs
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/macos-release/${{ needs.metadata.outputs.macos_asset_name }}
+            ${{ runner.temp }}/macos-release/${{ needs.metadata.outputs.macos_sbom_name }}
+
+  draft:
+    name: Attest exact assets and update Draft Release
+    needs:
+      - metadata
+      - windows
+      - macos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - name: Check out release scripts and notes
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Download Windows release inputs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: official-windows-release-inputs
+          path: ${{ runner.temp }}/official-release
+
+      - name: Download macOS release inputs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: official-macos-release-inputs
+          path: ${{ runner.temp }}/official-release
+
+      - name: Assemble and inspect exact five-asset set
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/github/assemble_release.py \
+            --input-dir "$RUNNER_TEMP/official-release"
+          find "$RUNNER_TEMP/official-release" -maxdepth 1 -type f -print | sort
+          test "$(find "$RUNNER_TEMP/official-release" -maxdepth 1 -type f | wc -l)" -eq 5
+          (cd "$RUNNER_TEMP/official-release" && sha256sum --check SHA256SUMS.txt)
+
+      - name: Attest official assets
+        uses: actions/attest@508db95dd578ae2727ebd6217d5ba78e4fbda05d # v4.2.1
+        with:
+          subject-path: |
+            ${{ runner.temp }}/official-release/${{ needs.metadata.outputs.windows_asset_name }}
+            ${{ runner.temp }}/official-release/${{ needs.metadata.outputs.macos_asset_name }}
+            ${{ runner.temp }}/official-release/${{ needs.metadata.outputs.windows_sbom_name }}
+            ${{ runner.temp }}/official-release/${{ needs.metadata.outputs.macos_sbom_name }}
+            ${{ runner.temp }}/official-release/SHA256SUMS.txt
+
+      - name: Create or update Draft Release only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t assets < <(find "$RUNNER_TEMP/official-release" \
+            -maxdepth 1 -type f -print | sort)
+          bash scripts/github/upsert_draft_release.sh \
+            '${{ github.repository }}' \
+            '${{ needs.metadata.outputs.tag }}' \
+            '${{ needs.metadata.outputs.title }}' \
+            '${{ needs.metadata.outputs.source_commit }}' \
+            release/RELEASE_NOTES.md \
+            "${assets[@]}"
+
+      - name: Record the non-publish gate
+        shell: bash
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          This workflow only creates or updates a non-prerelease Draft Release.
+          Stable publication remains blocked until both exact downloaded assets
+          pass their real macOS 26 and Windows 11 25H2 lifecycle matrices and
+          the Asia/Shanghai Publish date still matches release/release.json.
+          EOF

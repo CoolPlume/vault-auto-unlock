@@ -1,0 +1,3 @@
+# Share one Application Core across platforms
+
+Windows and macOS will share one platform-neutral Application Core for product behavior and use-case orchestration, while operating-system integration and native user interfaces remain platform adapters. Callers enter through one cohesive Application Core facade; internally, the core uses narrow capability interfaces rather than one all-purpose platform interface. This gives both platforms the same underlying behavior without forcing Win32 UI Automation and macOS Accessibility, startup, notification, or windowing APIs behind preprocessor branches in the same implementation.

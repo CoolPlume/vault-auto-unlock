@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from release/release.json. Do not edit. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <VaultProductName>Vault Auto Unlock</VaultProductName>
+    <VaultExecutableName>VaultAutoUnlock</VaultExecutableName>
+    <VaultSemanticVersion>1.0.0</VaultSemanticVersion>
+    <VaultDisplayVersion>20260801 (1.0.0)</VaultDisplayVersion>
+    <VaultVersionMajor>1</VaultVersionMajor>
+    <VaultVersionMinor>0</VaultVersionMinor>
+    <VaultVersionPatch>0</VaultVersionPatch>
+    <VaultBuildSequence>0</VaultBuildSequence>
+    <VaultWindowsFileVersion>1.0.0.0</VaultWindowsFileVersion>
+    <VaultPublishDate>20260801</VaultPublishDate>
+  </PropertyGroup>
+</Project>

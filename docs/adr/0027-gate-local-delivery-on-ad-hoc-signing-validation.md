@@ -1,0 +1,5 @@
+# Gate Local Delivery on ad-hoc Signing Validation
+
+Historical local-delivery rule (superseded for the public product by ADR-0048): the first local macOS bundle used an ad-hoc signature because no developer signing identity was available, but delivery was not complete until the installed bundle passed code-signature verification and `SMAppService.mainApp` registered and launched it successfully. If macOS rejected that identity, the project would require a suitable signing identity rather than falling back to a LaunchAgent, helper application, daemon, or privileged process; the former expectation that a later public release would replace the local signature with Developer ID signing and notarization is superseded.
+
+Historical scope: the local installed-bundle validation and prohibition on alternate startup mechanisms remain applicable to that milestone. ADR-0048 supersedes the requirement and expectation that public distribution replace the ad-hoc signature with Developer ID signing and notarization. Public artifacts remain unsigned in the defined sense and are accepted through the Release Trust Gate rather than a publisher-identity claim.

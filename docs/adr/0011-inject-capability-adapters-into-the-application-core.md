@@ -1,0 +1,3 @@
+# Inject capability adapters into the Application Core
+
+The Application Core facade will expose a small set of explicit, strongly typed use-case methods and execute them through injected, narrow capability interfaces for settings storage, 1Password interaction, login startup, time, and Last Result storage. It will not use one universal `execute()` method with a central command variant. Native Views and command entry points receive value results and will not directly coordinate files, registry or LaunchAgent state, accessibility APIs, or polling; tests exercise the same facade with in-memory adapters rather than adding a second effect interpreter.

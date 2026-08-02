@@ -1,0 +1,88 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 30,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "macos-clion-debug",
+      "displayName": "macOS / CLion - Debug",
+      "description": "Apple Clang + Ninja, for macOS 15 and CLion.",
+      "generator": "Ninja",
+      "binaryDir": "$env{HOME}/Library/Caches/VaultAutoUnlock/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_OSX_ARCHITECTURES": "arm64",
+        "CMAKE_OSX_DEPLOYMENT_TARGET": "15.0"
+      }
+    },
+    {
+      "name": "macos-clion-release",
+      "displayName": "macOS / CLion - Release",
+      "description": "Apple Clang + Ninja, optimized build.",
+      "generator": "Ninja",
+      "binaryDir": "$env{HOME}/Library/Caches/VaultAutoUnlock/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_OSX_ARCHITECTURES": "arm64",
+        "CMAKE_OSX_DEPLOYMENT_TARGET": "15.0"
+      }
+    },
+    {
+      "name": "clion-msvc-debug",
+      "displayName": "Windows / CLion MSVC - Debug",
+      "generator": "Ninja",
+      "binaryDir": "$env{LOCALAPPDATA}/VaultAutoUnlockDev/build/${presetName}",
+      "vendor": {
+        "jetbrains.com/clion": {
+          "toolchain": "Visual Studio"
+        }
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "clion-msvc-release",
+      "displayName": "Windows / CLion MSVC - Release",
+      "generator": "Ninja",
+      "binaryDir": "$env{LOCALAPPDATA}/VaultAutoUnlockDev/build/${presetName}",
+      "vendor": {
+        "jetbrains.com/clion": {
+          "toolchain": "Visual Studio"
+        }
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "macos-clion-debug",
+      "configurePreset": "macos-clion-debug",
+      "jobs": 0
+    },
+    {
+      "name": "macos-clion-release",
+      "configurePreset": "macos-clion-release",
+      "jobs": 0
+    },
+    {
+      "name": "clion-msvc-debug",
+      "configurePreset": "clion-msvc-debug",
+      "jobs": 0
+    },
+    {
+      "name": "clion-msvc-release",
+      "configurePreset": "clion-msvc-release",
+      "jobs": 0
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Vault Auto Unlock 的 Windows 安装器、卸载器和主程序均未进行 Authenticode 签名。
+
+继续前，请确认文件来自本项目的 GitHub Release，并核对发布页提供的 SHA-256。
+
+SmartScreen 的信誉提示、Microsoft Defender 检测和 Smart App Control 是不同机制。普通 SmartScreen 提示只有在窗口明确提供继续选项时才能由用户手动选择。Defender 疑似误报只应在来源和 SHA-256 已验证、保护历史记录明确提供“允许”操作时处理，并应向 Microsoft 提交误报。
+
+如果 Smart App Control 阻止此安装器，Windows 当前不提供单应用放行；安装器无法在被阻止启动前自行弹出说明。不要只为本软件关闭整机 Smart App Control。企业 App Control 策略阻止时，请联系管理员。本安装器绝不会自动关闭或修改 Windows 安全功能。
+
+软件会将 1Password 密码以明文保存在安装目录的 settings.ini 中。首次保存密码前，应用会要求单独确认此风险。

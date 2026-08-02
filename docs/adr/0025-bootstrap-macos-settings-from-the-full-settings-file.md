@@ -1,0 +1,5 @@
+# Bootstrap macOS Settings from the Full Settings File
+
+Historical local-delivery rule (superseded for the public product by ADR-0047): when the macOS Settings File was absent, Settings Bootstrap silently tried the repository-root `settings.ini` first and then the Legacy Password File. A source had to validate completely before its contents were copied, source files were never modified or deleted, and a successfully created macOS Settings File became permanently authoritative; this superseded ADR-0015 while retaining its password-only source as a fallback.
+
+Historical scope: ADR-0047 supersedes repository-root `settings.ini` bootstrap and the copying of credential or startup behavior from either legacy source for the public product. Official builds never inspect a repository-root Settings File. The retained migration concept is limited to non-sensitive macOS preferences; it clears the password, Login Unlock, and Resident Startup so the user must acknowledge the plaintext-storage risk and explicitly reconfigure those behaviors.

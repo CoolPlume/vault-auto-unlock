@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "release": {
+    "semanticVersion": "1.0.0",
+    "publishDate": "20260801",
+    "gitTag": "v1.0.0",
+    "repository": null,
+    "sourceCommit": null,
+    "workflowRun": null,
+    "timezone": "Asia/Shanghai"
+  },
+  "artifacts": [
+    {
+      "role": "windows-installer",
+      "name": "VaultAutoUnlock-Windows-x64-20260801-v1.0.0-Setup.exe",
+      "sha256": null,
+      "provenance": null
+    },
+    {
+      "role": "macos-dmg",
+      "name": "VaultAutoUnlock-macOS-arm64-20260801-v1.0.0.dmg",
+      "sha256": null,
+      "provenance": null
+    },
+    {
+      "role": "windows-sbom",
+      "name": "VaultAutoUnlock-Windows-x64-20260801-v1.0.0.spdx.json",
+      "sha256": null,
+      "provenance": null
+    },
+    {
+      "role": "macos-sbom",
+      "name": "VaultAutoUnlock-macOS-arm64-20260801-v1.0.0.spdx.json",
+      "sha256": null,
+      "provenance": null
+    },
+    {
+      "role": "checksums",
+      "name": "SHA256SUMS.txt",
+      "sha256": null,
+      "provenance": null
+    }
+  ],
+  "gates": [
+    {
+      "id": "canonical-metadata",
+      "requiredForStable": true,
+      "status": "Source",
+      "host": "local-mac",
+      "evidence": ["release/release.json", "release/ReleaseMetadata.xcconfig", "release/ReleaseMetadata.props"],
+      "notes": "Canonical metadata and generated projections validate locally. The checked-in 20260801 candidate is intentionally stale until the first human authorization point; select the actual intended Asia/Shanghai Publish Date before the official build, then rebuild and revalidate both platforms."
+    },
+    {
+      "id": "clean-source-audit",
+      "requiredForStable": true,
+      "status": "Pending",
+      "host": null,
+      "evidence": [],
+      "notes": "This workspace is not a Git worktree and is not an official input. The tracked-source audit must run against a clean public Git checkout without reading or deleting user-owned runtime/build files."
+    },
+    {
+      "id": "official-same-commit-build",
+      "requiredForStable": true,
+      "status": "Pending",
+      "host": null,
+      "evidence": [],
+      "notes": "GitHub Actions has not yet produced the exact Windows and macOS assets. The human-selected owner and Draft Creation Authorization are required before the canonical tag can be pushed or a Draft created."
+    },
+    {
+      "id": "automated-contract-tests",
+      "requiredForStable": true,
+      "status": "Source",
+      "host": "local-mac",
+      "evidence": ["tests/release_metadata_tests.py", "tests/release_artifact_scripts_tests.py", "tests/release_gate_tests.py", "tests/release_workflow_contract_tests.py", "tests/windows_localization_contract_tests.py", "tests/macos_localization_catalog_tests.py", "tests/macos_swiftui_frontend_contract_tests.sh", "tests/macos_release_trust_tests.sh"],
+      "notes": "Local Python tests, macOS source contracts, the Release trust fixture, and eleven macOS CTest checks are source/build evidence, not exact Draft runtime acceptance."
+    },
+    {
+      "id": "official-assets-checksum-sbom-provenance",
+      "requiredForStable": true,
+      "status": "Pending",
+      "host": null,
+      "evidence": [],
+      "notes": "Requires all five exact Draft assets, including the external SHA-256 and provenance/attestation for SHA256SUMS.txt; the manifest itself lists the four non-manifest files."
+    },
+    {
+      "id": "localization-and-update-seam",
+      "requiredForStable": true,
+      "status": "Source",
+      "host": "local-mac",
+      "evidence": ["app/macos/SwiftUI/Localizable.xcstrings", "windows/app/Strings/zh-Hans/Resources.resw", "platform/windows/app.rc", "packaging/windows/zh-Hans.issinc", "tests/windows_localization_contract_tests.py", "application/update/stable_update_provider.cpp"],
+      "notes": "Static resource-bound UI and disabled update-provider audits pass; exact-artifact UI/runtime checks remain pending."
+    },
+    {
+      "id": "macos-pre-15-unsupported-platform-gate",
+      "requiredForStable": true,
+      "status": "Source",
+      "host": "local-mac",
+      "evidence": ["tests/macos_compatibility_tests.mm", "platform/macos/macos_compatibility.mm"],
+      "notes": "The deterministic macOS pre-15 Unsupported Platform Gate is covered by local source tests. Promote only after the exact official source commit records the passing platform-gate test evidence; this is not macOS pre-15 compatibility acceptance."
+    },
+    {
+      "id": "windows-pre-19045-unsupported-platform-gate",
+      "requiredForStable": true,
+      "status": "Source",
+      "host": "local-mac",
+      "evidence": ["tests/windows_compatibility_tests.cpp", "platform/windows/windows_compatibility.cpp"],
+      "notes": "The deterministic Windows pre-19045 Unsupported Platform Gate is covered by local source tests. Promote only after the exact official source commit records the passing platform-gate test evidence; this is not Windows pre-19045 compatibility acceptance."
+    },
+    {
+      "id": "macos-tahoe-26-arm64-lifecycle",
+      "requiredForStable": true,
+      "status": "Pending",
+      "host": null,
+      "evidence": [],
+      "notes": "Must use the exact downloaded Draft DMG for install, upgrade, TCC, unlock, resident, and uninstall branches. Record the exact stable 1Password version/build as an acceptance sample only."
+    },
+    {
+      "id": "windows-11-25h2-x64-lifecycle",
+      "requiredForStable": true,
+      "status": "Fail",
+      "host": "Windows 11 25H2 historical smoke host",
+      "evidence": ["release/evidence/windows-resident-lifecycle-20260731.md"],
+      "notes": "Historical second-instance AppInstance activation redirection did not finish; the public summary is sanitized and replacement exact-Draft evidence is required. A later Pass must link this historical Fail rather than overwrite it, and record the exact stable 1Password version/build as an acceptance sample only."
+    },
+    {
+      "id": "macos-15-sequoia-advisory-range",
+      "requiredForStable": false,
+      "status": "Untested",
+      "host": null,
+      "evidence": [],
+      "notes": "Compatibility testing is intentionally not required; the non-blocking advisory contract is the only required behavior for this range."
+    },
+    {
+      "id": "windows-19045-to-26199-advisory-range",
+      "requiredForStable": false,
+      "status": "Untested",
+      "host": null,
+      "evidence": [],
+      "notes": "Compatibility testing is intentionally not required; the non-blocking advisory contract is the only required behavior for this range."
+    },
+    {
+      "id": "remote-repository-security-settings",
+      "requiredForStable": true,
+      "status": "Pending",
+      "host": null,
+      "evidence": [],
+      "notes": "After explicit repository initialization, enable and record Private Vulnerability Reporting, Secret scanning/Push protection, Dependabot, partial CodeQL coverage, immutable releases, locked inputs, least-privilege permissions, unsigned disclosure, checksums, SBOMs, and provenance. Stable Publish still needs its separate human authorization."
+    }
+  ]
+}

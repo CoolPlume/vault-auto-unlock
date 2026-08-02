@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>Vault Auto Unlock app icon</title>
+  <g id="background">
+    <rect x="40" y="40" width="944" height="944" rx="216" fill="#252b31"/>
+    <path d="M184 156h656" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="20" stroke-linecap="round"/>
+  </g>
+  <g id="local-device">
+    <rect x="206" y="270" width="612" height="410" rx="76" fill="#f3f7f5"/>
+    <rect x="276" y="334" width="472" height="274" rx="42" fill="#252b31"/>
+    <path d="M382 754h260M432 680l-18 74M592 680l18 74" fill="none" stroke="#f3f7f5" stroke-width="48" stroke-linecap="round"/>
+  </g>
+  <g id="automatic-open-loop">
+    <path d="M648 394c-92-72-230-54-300 40-68 92-33 224 72 274 84 40 184 18 244-50" fill="none" stroke="#18b6a5" stroke-width="72" stroke-linecap="round"/>
+    <path d="M635 350l116 58-104 76z" fill="#18b6a5"/>
+  </g>
+</svg>

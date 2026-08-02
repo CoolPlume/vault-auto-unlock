@@ -1,0 +1,7 @@
+// Generated from release/release.json. Do not edit.
+OPA_PRODUCT_NAME = Vault Auto Unlock
+OPA_EXECUTABLE_NAME = VaultAutoUnlock
+OPA_BUNDLE_IDENTIFIER = com.ziruo.vaultautounlock
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 20260801
+OPA_DISPLAY_VERSION = 20260801 (1.0.0)

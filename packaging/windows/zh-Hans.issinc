@@ -1,0 +1,18 @@
+; Vault Auto Unlock product strings. ChineseSimplified.isl supplies the Inno
+; framework strings; this file is the product-owned zh-Hans fallback boundary.
+#define OpaInstallerDescription OpaProductName + " 当前用户安装程序"
+
+[CustomMessages]
+zhcn.DesktopShortcut=创建桌面快捷方式
+zhcn.ShortcutGroup=快捷方式：
+zhcn.OpenApplication=打开 %1
+zhcn.CleanLegacyStartup=正在清理旧版启动项…
+zhcn.WindowsVersionUnknown=无法确认 Windows 版本。为避免在不受支持的系统上写入文件，安装已停止。
+zhcn.WindowsUnsupported=%1 至少需要 Windows 10 22H2（build 19045）。当前系统不受支持。
+zhcn.WindowsUntested=当前 Windows 版本未经测试，不保证兼容。完整验证基线为 Windows 11 25H2（build 26200）；安装可以继续。
+zhcn.DowngradeBlocked=已安装更高版本 %1。为保护设置，不支持原位降级。请先卸载并选择删除设置，再安装旧版。
+zhcn.UninstallCaption=卸载 %1
+zhcn.UninstallExplanation=卸载器将关闭应用，并删除启动项、快捷方式和程序文件。请选择是否同时删除本机数据。
+zhcn.RemoveKnownData=删除设置、明文密码、最近结果和风险确认（取消勾选则保留）
+zhcn.ContinueUninstall=继续卸载
+zhcn.Cancel=取消

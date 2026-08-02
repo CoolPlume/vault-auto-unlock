@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="AppTitleBar.Title" xml:space="preserve">
+    <value>Vault Auto Unlock</value>
+  </data>
+  <data name="AppTitleBar.AutomationProperties.Name" xml:space="preserve">
+    <value>Vault Auto Unlock 标题栏</value>
+  </data>
+  <data name="ProductIdentity.AutomationProperties.Name" xml:space="preserve">
+    <value>Vault Auto Unlock</value>
+  </data>
+  <data name="ProductIdentityText.Text" xml:space="preserve">
+    <value>Vault Auto Unlock</value>
+  </data>
+  <data name="CompatibilityAdvisory.Title" xml:space="preserve">
+    <value>此 Windows 版本未经测试</value>
+  </data>
+  <data name="CompatibilityAdvisory.Message" xml:space="preserve">
+    <value>不保证兼容；完整验证基线为 Windows 11 25H2（build 26200）。应用将继续运行。</value>
+  </data>
+  <data name="DiagnosticsVersionLabel.Text" xml:space="preserve"><value>版本</value></data>
+  <data name="Text.InvalidDisplayContent" xml:space="preserve"><value>内容包含无法显示的字符</value></data>
+  <data name="Error.StorageUnavailable" xml:space="preserve"><value>本地存储不可用</value></data>
+  <data name="Error.SettingsMissing" xml:space="preserve"><value>尚未创建 Settings File</value></data>
+  <data name="Error.InvalidSettings" xml:space="preserve"><value>Settings File 内容无效</value></data>
+  <data name="Error.SettingsIo" xml:space="preserve"><value>无法读取或保存 Settings File</value></data>
+  <data name="Error.StartupRegistration" xml:space="preserve"><value>Windows 启动项操作失败</value></data>
+  <data name="Error.CredentialMissing" xml:space="preserve"><value>尚未保存密码</value></data>
+  <data name="Error.CredentialRiskAcknowledgementRequired" xml:space="preserve"><value>必须先确认密码明文存储风险</value></data>
+  <data name="Error.AmbiguousTargets" xml:space="preserve"><value>检测到多个可能的密码框，已停止</value></data>
+  <data name="Error.UnsupportedPasswordField" xml:space="preserve"><value>当前 1Password 密码框不受支持</value></data>
+  <data name="Error.UnlockTimeout" xml:space="preserve"><value>等待受支持的锁屏超时</value></data>
+  <data name="Error.Cancelled" xml:space="preserve"><value>解锁操作已取消</value></data>
+  <data name="Error.TargetChanged" xml:space="preserve"><value>密码框在提交前发生变化，已停止</value></data>
+  <data name="Error.CredentialEncoding" xml:space="preserve"><value>密码包含无法提交的字符</value></data>
+  <data name="Error.CredentialWrite" xml:space="preserve"><value>无法向已验证的密码框写入密码</value></data>
+  <data name="Error.SubmitFailed" xml:space="preserve"><value>无法安全提交密码</value></data>
+  <data name="Error.UnlockNotConfirmed" xml:space="preserve"><value>已提交密码，但未确认解锁成功</value></data>
+  <data name="Error.PlatformInitialization" xml:space="preserve"><value>Windows 平台功能初始化失败</value></data>
+  <data name="Error.PermissionRequired" xml:space="preserve"><value>需要系统授权</value></data>
+  <data name="Error.UnsupportedPlatform" xml:space="preserve"><value>当前平台不受支持</value></data>
+  <data name="Error.Internal" xml:space="preserve"><value>应用内部操作失败</value></data>
+  <data name="Error.Unknown" xml:space="preserve"><value>操作失败</value></data>
+  <data name="Status.StartupRepaired" xml:space="preserve"><value>Windows 启动项已修复</value></data>
+  <data name="Overview.Title.SettingsUnavailable" xml:space="preserve"><value>Settings File 需要恢复</value></data>
+  <data name="Overview.Title.CredentialMissing" xml:space="preserve"><value>还需要保存密码</value></data>
+  <data name="Overview.Title.PermissionRequired" xml:space="preserve"><value>平台权限需要处理</value></data>
+  <data name="Overview.Title.StartupDrift" xml:space="preserve"><value>Windows 启动项与设置不一致</value></data>
+  <data name="Overview.Title.StartupInspectionFailed" xml:space="preserve"><value>无法检查 Windows 启动项</value></data>
+  <data name="Overview.Title.UnlockRunning" xml:space="preserve"><value>正在尝试解锁</value></data>
+  <data name="Overview.Title.UnlockCancelling" xml:space="preserve"><value>正在取消解锁</value></data>
+  <data name="Overview.Title.UnsupportedTarget" xml:space="preserve"><value>当前 1Password 界面不受支持</value></data>
+  <data name="Overview.Title.IndeterminateTarget" xml:space="preserve"><value>暂时无法确定 1Password 状态</value></data>
+  <data name="Overview.Title.ReadyToUnlock" xml:space="preserve"><value>已准备好执行解锁</value></data>
+  <data name="Overview.Title.Ready" xml:space="preserve"><value>当前状态正常</value></data>
+  <data name="Overview.Title.Default" xml:space="preserve"><value>当前状态</value></data>
+  <data name="Overview.Body.SettingsUnavailable" xml:space="preserve"><value>设置无法安全读取，请在诊断与维护中选择恢复操作。</value></data>
+  <data name="Overview.Body.CredentialMissing" xml:space="preserve"><value>设置并保存密码后才能进行 Automatic Unlock。</value></data>
+  <data name="Overview.Body.PermissionRequired" xml:space="preserve"><value>Windows 不需要 macOS 辅助功能权限；请刷新当前状态。</value></data>
+  <data name="Overview.Body.StartupDrift" xml:space="preserve"><value>已保存的登录行为与 Windows 启动项不匹配。</value></data>
+  <data name="Overview.Body.StartupInspectionFailed" xml:space="preserve"><value>设置仍已保留，但当前无法确认 Windows 启动项。</value></data>
+  <data name="Overview.Body.UnlockRunning" xml:space="preserve"><value>操作在后台进行，窗口仍可继续查看。</value></data>
+  <data name="Overview.Body.UnlockCancelling" xml:space="preserve"><value>已发送取消请求，正在完成必要的清理。</value></data>
+  <data name="Overview.Body.UnsupportedTarget" xml:space="preserve"><value>不会向无法验证的密码框写入或提交密码。</value></data>
+  <data name="Overview.Body.IndeterminateTarget" xml:space="preserve"><value>可以刷新后重新检查；状态不明确时不会自动提交。</value></data>
+  <data name="Overview.Body.ReadyToUnlock" xml:space="preserve"><value>可以执行手动解锁测试，验证已保存的设置。</value></data>
+  <data name="Overview.Body.Ready" xml:space="preserve"><value>1Password 已解锁，登录行为和本地设置可用。</value></data>
+  <data name="Action.InspectSettings" xml:space="preserve"><value>检查设置</value></data>
+  <data name="Action.FocusPassword" xml:space="preserve"><value>设置密码</value></data>
+  <data name="Action.RefreshStatus" xml:space="preserve"><value>刷新状态</value></data>
+  <data name="Action.RepairStartup" xml:space="preserve"><value>修复启动项</value></data>
+  <data name="Action.InspectStartup" xml:space="preserve"><value>查看启动项详情</value></data>
+  <data name="Action.CancelUnlock" xml:space="preserve"><value>取消解锁</value></data>
+  <data name="Action.InspectTarget" xml:space="preserve"><value>查看识别详情</value></data>
+  <data name="Action.ManualUnlockTest" xml:space="preserve"><value>手动解锁测试</value></data>
+  <data name="Action.SaveAndApply" xml:space="preserve"><value>保存并应用</value></data>
+  <data name="Observation.NotRunning" xml:space="preserve"><value>未检测到可信的 1Password</value></data>
+  <data name="Observation.LockedTemporarilyUnavailable" xml:space="preserve"><value>1Password 正在完成自己的解锁转换</value></data>
+  <data name="Observation.Locked" xml:space="preserve"><value>发现受支持的 1Password 锁屏</value></data>
+  <data name="Observation.Unlocked" xml:space="preserve"><value>1Password 已运行，当前已解锁</value></data>
+  <data name="Observation.Unsupported" xml:space="preserve"><value>检测到当前版本不支持的 1Password 界面</value></data>
+  <data name="Observation.Indeterminate" xml:space="preserve"><value>1Password 已运行，当前状态无法确定</value></data>
+  <data name="Observation.Unknown" xml:space="preserve"><value>状态无法确定</value></data>
+  <data name="Outcome.Unlocked" xml:space="preserve"><value>已成功解锁 1Password</value></data>
+  <data name="Outcome.AlreadyUnlocked" xml:space="preserve"><value>1Password 已经解锁</value></data>
+  <data name="Outcome.AlreadyRunning" xml:space="preserve"><value>已有一次解锁操作在进行</value></data>
+  <data name="Outcome.Complete" xml:space="preserve"><value>解锁操作已完成</value></data>
+  <data name="LastResult.None" xml:space="preserve"><value>尚无可报告的结果</value></data>
+  <data name="LastResult.UnlockSuccess" xml:space="preserve"><value>解锁操作成功</value></data>
+  <data name="LastResult.CredentialMissing" xml:space="preserve"><value>尚未保存密码</value></data>
+  <data name="LastResult.SettingsMissing" xml:space="preserve"><value>尚未创建 Settings File</value></data>
+  <data name="LastResult.SettingsInvalid" xml:space="preserve"><value>Settings File 内容无效</value></data>
+  <data name="LastResult.SettingsSaved" xml:space="preserve"><value>设置已保存</value></data>
+  <data name="LastResult.StartupRepaired" xml:space="preserve"><value>Windows 启动项已修复</value></data>
+  <data name="LastResult.StartupDisabled" xml:space="preserve"><value>Windows 登录启动已关闭</value></data>
+  <data name="LastResult.StartupUnavailable" xml:space="preserve"><value>Windows 登录启动设置不可用</value></data>
+  <data name="LastResult.AmbiguousTargets" xml:space="preserve"><value>检测到多个可能的密码框，已停止</value></data>
+  <data name="LastResult.UnsupportedPasswordField" xml:space="preserve"><value>当前 1Password 密码框不受支持</value></data>
+  <data name="LastResult.UnlockTimeout" xml:space="preserve"><value>等待受支持的锁屏超时</value></data>
+  <data name="LastResult.Cancelled" xml:space="preserve"><value>解锁操作已取消</value></data>
+  <data name="LastResult.UnlockNotConfirmed" xml:space="preserve"><value>已提交密码，但未确认解锁成功</value></data>
+  <data name="LastResult.ShutdownTimeout" xml:space="preserve"><value>退出时后台操作未在 2 秒内结束</value></data>
+  <data name="LastResult.ProbeLocked" xml:space="preserve"><value>1Password 当前已锁定</value></data>
+  <data name="LastResult.ProbeUnlocked" xml:space="preserve"><value>1Password 当前已解锁</value></data>
+  <data name="LastResult.ProbeComplete" xml:space="preserve"><value>状态检测已完成</value></data>
+  <data name="LastResult.OperationFailed" xml:space="preserve"><value>操作失败，请查看诊断与维护</value></data>
+  <data name="LastResult.Recorded" xml:space="preserve"><value>最近操作已记录</value></data>
+  <data name="CredentialStatus.Missing" xml:space="preserve"><value>尚未保存密码</value></data>
+  <data name="CredentialStatus.Saved" xml:space="preserve"><value>密码已保存（明文）</value></data>
+  <data name="Diagnostics.ActualAbsent" xml:space="preserve"><value>实际状态：未注册</value></data>
+  <data name="Diagnostics.ActualPresent" xml:space="preserve"><value>实际状态：已注册</value></data>
+  <data name="Diagnostics.ActualUnknownFailed" xml:space="preserve"><value>实际状态：检查失败</value></data>
+  <data name="Diagnostics.ActualUnknownNotChecked" xml:space="preserve"><value>实际状态：尚未检查</value></data>
+  <data name="Diagnostics.StartupConsistent" xml:space="preserve"><value>启动项与设置一致</value></data>
+  <data name="Diagnostics.StartupDrift" xml:space="preserve"><value>启动项与设置不一致</value></data>
+  <data name="Diagnostics.StartupFailed" xml:space="preserve"><value>无法检查启动项</value></data>
+  <data name="Diagnostics.StartupNotChecked" xml:space="preserve"><value>尚未检查启动项</value></data>
+  <data name="Draft.CleanDetail" xml:space="preserve"><value>当前没有待保存的修改</value></data>
+  <data name="Draft.CleanTitle" xml:space="preserve"><value>设置已加载</value></data>
+  <data name="Draft.DirtyDetail" xml:space="preserve"><value>当前修改尚未写入 Settings File</value></data>
+  <data name="Draft.DirtyTitle" xml:space="preserve"><value>有未保存修改</value></data>
+  <data name="Draft.InvalidDetail" xml:space="preserve"><value>请修正无效值后再保存</value></data>
+  <data name="Draft.InvalidTitle" xml:space="preserve"><value>设置无法保存</value></data>
+  <data name="Draft.SavedDetail" xml:space="preserve"><value>修改已写入 Settings File</value></data>
+  <data name="Draft.SavedTitle" xml:space="preserve"><value>设置已保存</value></data>
+  <data name="Draft.SavingDetail" xml:space="preserve"><value>正在保存设置，请稍候</value></data>
+  <data name="Draft.SavingTitle" xml:space="preserve"><value>正在保存</value></data>
+  <data name="First.ApplyConsistent" xml:space="preserve"><value>启动项与当前选择一致</value></data>
+  <data name="First.ApplyDirty" xml:space="preserve"><value>有修改待保存</value></data>
+  <data name="First.ApplyNeedsRepair" xml:space="preserve"><value>启动项需要修复</value></data>
+  <data name="First.ApplyNotInspected" xml:space="preserve"><value>尚未检查启动项</value></data>
+  <data name="First.ApplyUnavailable" xml:space="preserve"><value>当前无法操作启动项</value></data>
+  <data name="First.LoginAndResidentSelected" xml:space="preserve"><value>已选择登录解锁和驻留启动</value></data>
+  <data name="First.LoginSelected" xml:space="preserve"><value>已选择登录解锁</value></data>
+  <data name="First.ManualAvailable" xml:space="preserve"><value>可执行手动解锁测试</value></data>
+  <data name="First.ManualCancelling" xml:space="preserve"><value>正在取消手动测试</value></data>
+  <data name="First.ManualRunning" xml:space="preserve"><value>正在进行手动测试</value></data>
+  <data name="First.ManualSaveFirst" xml:space="preserve"><value>请先保存设置后再测试</value></data>
+  <data name="First.NeitherSelected" xml:space="preserve"><value>未选择自动登录行为</value></data>
+  <data name="First.PasswordMissing" xml:space="preserve"><value>尚未保存密码</value></data>
+  <data name="First.PasswordSaved" xml:space="preserve"><value>密码已保存</value></data>
+  <data name="First.ResidentSelected" xml:space="preserve"><value>已选择驻留启动</value></data>
+  <data name="LastResult.TimePlaceholder" xml:space="preserve"><value>时间将在刷新后显示</value></data>
+  <data name="LastResult.Unavailable" xml:space="preserve"><value>最近结果不可用</value></data>
+  <data name="LoginBehavior.BothEnabled" xml:space="preserve"><value>登录解锁和驻留启动均已启用</value></data>
+  <data name="LoginBehavior.LoginOnly" xml:space="preserve"><value>仅启用登录解锁</value></data>
+  <data name="LoginBehavior.Neither" xml:space="preserve"><value>未启用登录行为</value></data>
+  <data name="LoginBehavior.ResidentOnly" xml:space="preserve"><value>仅启用驻留启动</value></data>
+  <data name="ManualTest.Cancelling" xml:space="preserve"><value>正在取消手动解锁测试</value></data>
+  <data name="ManualTest.NotRun" xml:space="preserve"><value>尚未运行手动测试</value></data>
+  <data name="ManualTest.Running" xml:space="preserve"><value>正在运行手动解锁测试</value></data>
+  <data name="OverviewProbe.Failed" xml:space="preserve"><value>状态检查失败</value></data>
+  <data name="OverviewProbe.NotChecked" xml:space="preserve"><value>尚未检查 1Password 状态</value></data>
+  <data name="OverviewProbe.Running" xml:space="preserve"><value>正在检查 1Password 状态</value></data>
+  <data name="Startup.ActualAbsent" xml:space="preserve"><value>实际状态：未启用</value></data>
+  <data name="Startup.ActualFailed" xml:space="preserve"><value>实际状态：无法检查</value></data>
+  <data name="Startup.ActualNotChecked" xml:space="preserve"><value>实际状态：尚未检查</value></data>
+  <data name="Startup.ActualPresent" xml:space="preserve"><value>实际状态：已启用</value></data>
+  <data name="Startup.DesiredDisabled" xml:space="preserve"><value>期望状态：不随 Windows 登录启动</value></data>
+  <data name="Startup.DesiredEnabled" xml:space="preserve"><value>期望状态：随 Windows 登录启动</value></data>
+  <data name="StartupRepair.CanRepair" xml:space="preserve"><value>可修复启动项</value></data>
+  <data name="StartupRepair.NotNeeded" xml:space="preserve"><value>无需修复启动项</value></data>
+  <data name="State.CredentialMissing" xml:space="preserve"><value>密码未保存</value></data>
+  <data name="State.CredentialSaved" xml:space="preserve"><value>密码已保存</value></data>
+  <data name="State.CurrentFailed" xml:space="preserve"><value>1Password 当前状态检查失败</value></data>
+  <data name="State.CurrentNotChecked" xml:space="preserve"><value>1Password 当前状态尚未检查</value></data>
+  <data name="State.SettingsLoaded" xml:space="preserve"><value>Settings File 已加载</value></data>
+  <data name="State.SettingsMissing" xml:space="preserve"><value>Settings File 不存在</value></data>
+  <data name="State.SettingsUnavailable" xml:space="preserve"><value>Settings File 不可用</value></data>
+  <data name="Summary.Consistent" xml:space="preserve"><value>一致</value></data>
+  <data name="Summary.CredentialLabel" xml:space="preserve"><value>；密码：</value></data>
+  <data name="Summary.Drift" xml:space="preserve"><value>不一致</value></data>
+  <data name="Summary.Failed" xml:space="preserve"><value>检查失败</value></data>
+  <data name="Summary.LastResultLabel" xml:space="preserve"><value>；最近结果：</value></data>
+  <data name="Summary.NotChecked" xml:space="preserve"><value>未检查</value></data>
+  <data name="Summary.OnePasswordLabel" xml:space="preserve"><value>；1Password：</value></data>
+  <data name="Summary.SettingsLabel" xml:space="preserve"><value>设置：</value></data>
+  <data name="Summary.StartupLabel" xml:space="preserve"><value>；启动项：</value></data>
+  <data name="Summary.Unavailable" xml:space="preserve"><value>不可用</value></data>
+  <data name="Validation.PasswordCharacters" xml:space="preserve"><value>密码包含无法保存的字符</value></data>
+  <data name="Validation.PasswordTooLong" xml:space="preserve"><value>密码超过允许的长度</value></data>
+  <data name="Window.Title" xml:space="preserve"><value>Vault Auto Unlock</value></data>
+  <data name="Dialog.CloseDirty.Title" xml:space="preserve"><value>保存当前修改？</value></data>
+  <data name="Dialog.CloseDirty.ValidContent" xml:space="preserve"><value>关闭前可以保存并应用修改，也可以放弃这些修改。</value></data>
+  <data name="Dialog.CloseDirty.InvalidContent" xml:space="preserve"><value>当前修改包含无效值，不能保存。请放弃修改或取消关闭。</value></data>
+  <data name="Dialog.CloseDirty.Save" xml:space="preserve"><value>保存并继续</value></data>
+  <data name="Dialog.CloseDirty.Discard" xml:space="preserve"><value>放弃修改</value></data>
+  <data name="Dialog.CloseDirty.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Dialog.CloseResident.Message" xml:space="preserve"><value>关闭管理窗口后，可以退出程序或继续在通知区域驻留。</value></data>
+  <data name="Dialog.CloseResident.Remember" xml:space="preserve"><value>记住本次选择</value></data>
+  <data name="Dialog.CloseResident.Title" xml:space="preserve"><value>关闭管理窗口</value></data>
+  <data name="Dialog.CloseResident.Resident" xml:space="preserve"><value>继续驻留</value></data>
+  <data name="Dialog.CloseResident.Exit" xml:space="preserve"><value>退出程序</value></data>
+  <data name="Dialog.CloseResident.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Notice.ClosePreferenceFailure.Title" xml:space="preserve"><value>无法记住关闭选择</value></data>
+  <data name="Notice.ResidentUnavailable.Title" xml:space="preserve"><value>无法进入驻留模式</value></data>
+  <data name="Notice.ResidentUnavailable.Message" xml:space="preserve"><value>Windows 通知区域入口未能创建，窗口保持打开。</value></data>
+  <data name="Notice.WindowPlacement.Title" xml:space="preserve"><value>窗口位置未保存</value></data>
+  <data name="Notice.WindowPlacement.Message" xml:space="preserve"><value>其他设置未受影响。</value></data>
+  <data name="Notice.SaveFailed.Title" xml:space="preserve"><value>保存并应用失败</value></data>
+  <data name="Notice.StartupPartial.Title" xml:space="preserve"><value>设置已保存，启动项未完全应用</value></data>
+  <data name="Risk.Title" xml:space="preserve"><value>Vault Auto Unlock</value></data>
+  <data name="Risk.Instruction" xml:space="preserve"><value>确认以明文保存 1Password 密码？</value></data>
+  <data name="Risk.Content" xml:space="preserve"><value>密码将写入应用安装目录中的 settings.ini，没有 Windows Credential Manager、DPAPI 或其他静态加密保护。能够读取该文件的程序或用户也能读取密码。只有接受此风险后才会保存密码或启用自动解锁。</value></data>
+  <data name="Risk.RecordFailure.Title" xml:space="preserve"><value>无法记录风险确认</value></data>
+  <data name="Import.Filter.Settings" xml:space="preserve"><value>Vault Auto Unlock 设置</value></data>
+  <data name="Import.Filter.Ini" xml:space="preserve"><value>INI 文件</value></data>
+  <data name="Import.PickerTitle" xml:space="preserve"><value>选择旧版便携目录中的 settings.ini</value></data>
+  <data name="Import.SelectFailure.Title" xml:space="preserve"><value>无法选择旧版设置</value></data>
+  <data name="Import.SelectFailure.Message" xml:space="preserve"><value>Windows 文件选择器不可用。</value></data>
+  <data name="Import.ResultFailure.Message" xml:space="preserve"><value>文件选择器未能返回设置文件。</value></data>
+  <data name="Import.PathFailure.Title" xml:space="preserve"><value>无法读取所选路径</value></data>
+  <data name="Import.PathFailure.Message" xml:space="preserve"><value>请选择本机普通文件 settings.ini。</value></data>
+  <data name="Import.Invalid.Title" xml:space="preserve"><value>旧版设置无效</value></data>
+  <data name="Import.Invalid.Message" xml:space="preserve"><value>所选文件不是有效的 settings.ini。</value></data>
+  <data name="Import.Failure.Title" xml:space="preserve"><value>无法导入旧版设置</value></data>
+  <data name="Import.NotReloaded.Title" xml:space="preserve"><value>设置已导入，但尚未重新加载</value></data>
+  <data name="Import.NotReloaded.Message" xml:space="preserve"><value>请关闭并重新打开应用；源文件未被删除。</value></data>
+  <data name="Import.Success.Title" xml:space="preserve"><value>旧版设置已导入</value></data>
+  <data name="Import.Success.Message" xml:space="preserve"><value>源文件未删除，最近结果未导入；请确认设置后再保存并应用启动项。</value></data>
+  <data name="ManualTest.SaveFirst" xml:space="preserve"><value>请先保存有效密码并应用当前修改，再执行测试</value></data>
+  <data name="Notice.ResetFailure.Title" xml:space="preserve"><value>重置设置失败</value></data>
+  <data name="Notice.ResetPartial.Title" xml:space="preserve"><value>设置已重置，启动项未完全移除</value></data>
+  <data name="Clipboard.Copied" xml:space="preserve"><value>诊断已复制；内容不包含密码</value></data>
+  <data name="Clipboard.Failed" xml:space="preserve"><value>无法访问剪贴板</value></data>
+  <data name="Dialog.ClearPassword.Title" xml:space="preserve"><value>清除密码？</value></data>
+  <data name="Dialog.ClearPassword.Content" xml:space="preserve"><value>清除后，Login Unlock 会同时关闭；Resident Startup 保持不变。这些修改会在选择“保存并应用”后写入 Settings File。</value></data>
+  <data name="Dialog.ClearPassword.Clear" xml:space="preserve"><value>清除密码</value></data>
+  <data name="Dialog.ClearPassword.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Dialog.Reload.Title" xml:space="preserve"><value>放弃修改并重新加载？</value></data>
+  <data name="Dialog.Reload.Content" xml:space="preserve"><value>重新加载会从 Settings File 恢复已保存的值，当前修改将丢失。</value></data>
+  <data name="Dialog.Reload.Reload" xml:space="preserve"><value>放弃并重新加载</value></data>
+  <data name="Dialog.Reload.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Dialog.Reset.Title" xml:space="preserve"><value>重置全部设置？</value></data>
+  <data name="Dialog.Reset.Content" xml:space="preserve"><value>这会清除已保存的密码和全部偏好，并同步移除不再需要的 Windows 启动项。此操作无法撤销。</value></data>
+  <data name="Dialog.Reset.Reset" xml:space="preserve"><value>重置全部设置</value></data>
+  <data name="Dialog.Reset.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="AutomaticUnlockNavigationItem.AutomationProperties.Name" xml:space="preserve"><value>自动解锁</value></data>
+  <data name="AutomaticUnlockNavigationItem.Content" xml:space="preserve"><value>自动解锁</value></data>
+  <data name="AutomaticUnlockNavigationItem.ToolTipService.ToolTip" xml:space="preserve"><value>自动解锁</value></data>
+  <data name="AutomaticUnlockPage.AutomationProperties.Name" xml:space="preserve"><value>自动解锁页面</value></data>
+  <data name="CancelUnlockTestButton.AutomationProperties.Name" xml:space="preserve"><value>取消手动解锁测试</value></data>
+  <data name="CancelUnlockTestButton.Content" xml:space="preserve"><value>取消</value></data>
+  <data name="ClearPasswordButton.AutomationProperties.Name" xml:space="preserve"><value>清除密码</value></data>
+  <data name="ClearPasswordButton.Content" xml:space="preserve"><value>清除密码</value></data>
+  <data name="ClosePreferenceInput.AutomationProperties.Name" xml:space="preserve"><value>关闭管理窗口时的行为</value></data>
+  <data name="ClosePreferenceInput.Header" xml:space="preserve"><value>关闭偏好</value></data>
+  <data name="CopyDiagnosticsButton.AutomationProperties.Name" xml:space="preserve"><value>复制诊断</value></data>
+  <data name="CopyDiagnosticsButton.Content" xml:space="preserve"><value>复制诊断</value></data>
+  <data name="CopyDiagnosticsStatus.Text" xml:space="preserve"><value>复制内容不会包含密码</value></data>
+  <data name="CredentialStorageNotice.Message" xml:space="preserve"><value>已保存的密码以明文写入本地设置文件，没有 Windows 凭据保护。</value></data>
+  <data name="CredentialStorageNotice.Title" xml:space="preserve"><value>本地密码存储</value></data>
+  <data name="DestinationStatus.Text" xml:space="preserve"><value>保存密码后，自动解锁功能才能使用。</value></data>
+  <data name="DiagnosticsNavigationItem.AutomationProperties.Name" xml:space="preserve"><value>诊断与维护</value></data>
+  <data name="DiagnosticsNavigationItem.Content" xml:space="preserve"><value>诊断与维护</value></data>
+  <data name="DiagnosticsNavigationItem.ToolTipService.ToolTip" xml:space="preserve"><value>诊断与维护</value></data>
+  <data name="DiagnosticsOpenStartupSettingsButton.AutomationProperties.Name" xml:space="preserve"><value>打开 Windows 启动应用设置</value></data>
+  <data name="DiagnosticsOpenStartupSettingsButton.Content" xml:space="preserve"><value>打开 Windows 启动应用设置</value></data>
+  <data name="DiagnosticsPage.AutomationProperties.Name" xml:space="preserve"><value>诊断与维护页面</value></data>
+  <data name="DiagnosticsRepairStartupButton.AutomationProperties.Name" xml:space="preserve"><value>修复 Windows 启动项</value></data>
+  <data name="DiagnosticsRepairStartupButton.Content" xml:space="preserve"><value>修复启动项</value></data>
+  <data name="DiagnosticsStartupDetail.Text" xml:space="preserve"><value>保存设置或刷新状态后显示实际状态与期望状态</value></data>
+  <data name="DiagnosticsStartupStatus.Text" xml:space="preserve"><value>正在检查系统启动项</value></data>
+  <data name="DiagnosticsSummary.AutomationProperties.Name" xml:space="preserve"><value>已过滤密码的诊断摘要</value></data>
+  <data name="DiagnosticsSummary.Text" xml:space="preserve"><value>应用状态和最近结果将在刷新后显示；复制内容始终排除密码。</value></data>
+  <data name="DiscardDraftButton.AutomationProperties.Name" xml:space="preserve"><value>放弃修改</value></data>
+  <data name="DiscardDraftButton.Content" xml:space="preserve"><value>放弃</value></data>
+  <data name="DraftProgressRing.AutomationProperties.Name" xml:space="preserve"><value>正在保存并应用设置</value></data>
+  <data name="DraftRegion.AutomationProperties.Name" xml:space="preserve"><value>设置草稿操作区</value></data>
+  <data name="DraftSaveErrorNotice.Message" xml:space="preserve"><value>设置尚未保存；当前修改仍保留在窗口中，可以修正后重试或放弃修改。</value></data>
+  <data name="DraftSaveErrorNotice.Title" xml:space="preserve"><value>保存并应用失败</value></data>
+  <data name="DraftStatusDetail.Text" xml:space="preserve"><value>没有未保存修改</value></data>
+  <data name="DraftStatusTitle.Text" xml:space="preserve"><value>设置已保存</value></data>
+  <data name="FirstConfigurationApplyAction.AutomationProperties.Name" xml:space="preserve"><value>保存并应用设置</value></data>
+  <data name="FirstConfigurationApplyAction.Content" xml:space="preserve"><value>保存并应用</value></data>
+  <data name="FirstConfigurationApplyStatus.Text" xml:space="preserve"><value>等待保存设置</value></data>
+  <data name="FirstConfigurationLoginBehaviorAction.AutomationProperties.Name" xml:space="preserve"><value>选择登录行为</value></data>
+  <data name="FirstConfigurationLoginBehaviorAction.Content" xml:space="preserve"><value>选择登录行为</value></data>
+  <data name="FirstConfigurationLoginBehaviorStatus.Text" xml:space="preserve"><value>登录解锁和驻留启动均未启用；这是有效选择</value></data>
+  <data name="FirstConfigurationManualTestAction.AutomationProperties.Name" xml:space="preserve"><value>开始手动解锁测试</value></data>
+  <data name="FirstConfigurationManualTestAction.Content" xml:space="preserve"><value>开始手动解锁测试</value></data>
+  <data name="FirstConfigurationManualTestStatus.Text" xml:space="preserve"><value>保存设置后可以验证解锁</value></data>
+  <data name="FirstConfigurationPasswordAction.AutomationProperties.Name" xml:space="preserve"><value>设置密码</value></data>
+  <data name="FirstConfigurationPasswordAction.Content" xml:space="preserve"><value>设置密码</value></data>
+  <data name="FirstConfigurationPasswordStatus.Text" xml:space="preserve"><value>尚未保存密码</value></data>
+  <data name="LastResultFilePath.AutomationProperties.Name" xml:space="preserve"><value>最近结果文件路径</value></data>
+  <data name="LastResultFilePath.Text" xml:space="preserve"><value>路径将在设置加载后显示</value></data>
+  <data name="LegacyImportButton.AutomationProperties.Name" xml:space="preserve"><value>选择旧版设置文件</value></data>
+  <data name="LegacyImportButton.Content" xml:space="preserve"><value>选择并导入 settings.ini</value></data>
+  <data name="LegacyImportNotice.Message" xml:space="preserve"><value>旧版设置文件仍保留在原位置。</value></data>
+  <data name="LegacyImportNotice.Title" xml:space="preserve"><value>旧版设置已导入</value></data>
+  <data name="LoginDelayInput.AutomationProperties.Name" xml:space="preserve"><value>登录延迟，秒</value></data>
+  <data name="LoginDelayInput.Header" xml:space="preserve"><value>登录延迟（秒）</value></data>
+  <data name="LoginDelayValidationError.Text" xml:space="preserve"><value>登录延迟必须在 0 到 600 秒之间</value></data>
+  <data name="LoginUnlockToggle.AutomationProperties.Name" xml:space="preserve"><value>登录解锁</value></data>
+  <data name="LoginUnlockToggle.Header" xml:space="preserve"><value>登录解锁</value></data>
+  <data name="LoginUnlockToggle.OffContent" xml:space="preserve"><value>关闭</value></data>
+  <data name="LoginUnlockToggle.OnContent" xml:space="preserve"><value>开启</value></data>
+  <data name="LoginUnlockValidationError.Text" xml:space="preserve"><value>请先保存密码，再启用登录解锁</value></data>
+  <data name="ManualUnlockTestButton.AutomationProperties.Name" xml:space="preserve"><value>开始手动解锁测试</value></data>
+  <data name="ManualUnlockTestButton.Content" xml:space="preserve"><value>开始手动解锁测试</value></data>
+  <data name="NavigationSidebar.AutomationProperties.Name" xml:space="preserve"><value>导航栏</value></data>
+  <data name="NotificationScroller.AutomationProperties.Name" xml:space="preserve"><value>窗口通知</value></data>
+  <data name="OpenSettingsFolderButton.AutomationProperties.Name" xml:space="preserve"><value>打开设置文件所在目录</value></data>
+  <data name="OpenSettingsFolderButton.Content" xml:space="preserve"><value>打开文件所在目录</value></data>
+  <data name="OpenStartupSettingsButton.AutomationProperties.Name" xml:space="preserve"><value>打开 Windows 启动应用设置</value></data>
+  <data name="OpenStartupSettingsButton.Content" xml:space="preserve"><value>打开 Windows 启动应用设置</value></data>
+  <data name="OverviewCredentialStatus.Text" xml:space="preserve"><value>密码尚未保存；Windows 无需额外的辅助功能权限</value></data>
+  <data name="OverviewFirstConfigurationRegion.AutomationProperties.Name" xml:space="preserve"><value>首次配置清单</value></data>
+  <data name="OverviewLastResultText.Text" xml:space="preserve"><value>尚无可报告的结果</value></data>
+  <data name="OverviewLastResultTime.Text" xml:space="preserve"><value>完成操作后将在这里显示时间和结果</value></data>
+  <data name="OverviewLoginBehaviorStatus.Text" xml:space="preserve"><value>登录解锁和驻留启动均未启用</value></data>
+  <data name="OverviewNavigationItem.AutomationProperties.Name" xml:space="preserve"><value>概览</value></data>
+  <data name="OverviewNavigationItem.Content" xml:space="preserve"><value>概览</value></data>
+  <data name="OverviewNavigationItem.ToolTipService.ToolTip" xml:space="preserve"><value>概览</value></data>
+  <data name="OverviewOnePasswordStatus.Text" xml:space="preserve"><value>正在检查当前状态</value></data>
+  <data name="OverviewPage.AutomationProperties.Name" xml:space="preserve"><value>概览页面</value></data>
+  <data name="OverviewPrimaryAction.AutomationProperties.Name" xml:space="preserve"><value>设置密码</value></data>
+  <data name="OverviewPrimaryAction.Content" xml:space="preserve"><value>设置密码</value></data>
+  <data name="OverviewRefreshButton.AutomationProperties.Name" xml:space="preserve"><value>刷新状态</value></data>
+  <data name="OverviewRefreshButton.ToolTipService.ToolTip" xml:space="preserve"><value>刷新状态</value></data>
+  <data name="OverviewSummaryRegion.AutomationProperties.Name" xml:space="preserve"><value>概览结论</value></data>
+  <data name="OverviewSummaryTitle.Text" xml:space="preserve"><value>需要设置密码</value></data>
+  <data name="PageHost.AutomationProperties.Name" xml:space="preserve"><value>页面内容</value></data>
+  <data name="PasswordConfirmationInput.AutomationProperties.Name" xml:space="preserve"><value>确认 1Password 主密码</value></data>
+  <data name="PasswordConfirmationInput.PlaceholderText" xml:space="preserve"><value>再次输入密码</value></data>
+  <data name="PasswordConfirmationValidationError.Text" xml:space="preserve"><value>两次输入的密码必须一致</value></data>
+  <data name="PasswordInput.AutomationProperties.Name" xml:space="preserve"><value>1Password 主密码</value></data>
+  <data name="PasswordInput.PlaceholderText" xml:space="preserve"><value>输入密码</value></data>
+  <data name="PasswordValidationError.Text" xml:space="preserve"><value>请输入有效密码</value></data>
+  <data name="RawDiagnosticsExpander.AutomationProperties.Name" xml:space="preserve"><value>原始诊断详情</value></data>
+  <data name="RawDiagnosticsExpander.Header" xml:space="preserve"><value>原始诊断详情</value></data>
+  <data name="RawDiagnosticsText.AutomationProperties.Name" xml:space="preserve"><value>已过滤密码的原始诊断详情</value></data>
+  <data name="RawDiagnosticsText.Text" xml:space="preserve"><value>刷新状态后显示原始计数和诊断字符串；内容始终排除密码。</value></data>
+  <data name="ReloadSettingsButton.AutomationProperties.Name" xml:space="preserve"><value>重新加载设置</value></data>
+  <data name="ReloadSettingsButton.Content" xml:space="preserve"><value>重新加载设置</value></data>
+  <data name="ReloadSettingsNotice.Message" xml:space="preserve"><value>重新加载未完成；当前未保存修改仍被保留。</value></data>
+  <data name="ReloadSettingsNotice.Title" xml:space="preserve"><value>无法重新加载设置</value></data>
+  <data name="RepairStartupButton.AutomationProperties.Name" xml:space="preserve"><value>修复启动项</value></data>
+  <data name="RepairStartupButton.Content" xml:space="preserve"><value>修复启动项</value></data>
+  <data name="ResetSettingsButton.AutomationProperties.Name" xml:space="preserve"><value>重置全部设置</value></data>
+  <data name="ResetSettingsButton.Content" xml:space="preserve"><value>重置全部设置</value></data>
+  <data name="ResetSettingsRegion.AutomationProperties.Name" xml:space="preserve"><value>重置设置危险区域</value></data>
+  <data name="ResidentModeNavigationItem.AutomationProperties.Name" xml:space="preserve"><value>驻留模式</value></data>
+  <data name="ResidentModeNavigationItem.Content" xml:space="preserve"><value>驻留模式</value></data>
+  <data name="ResidentModeNavigationItem.ToolTipService.ToolTip" xml:space="preserve"><value>驻留模式</value></data>
+  <data name="ResidentModePage.AutomationProperties.Name" xml:space="preserve"><value>驻留模式页面</value></data>
+  <data name="ResidentStartupToggle.AutomationProperties.Name" xml:space="preserve"><value>驻留启动</value></data>
+  <data name="ResidentStartupToggle.Header" xml:space="preserve"><value>驻留启动</value></data>
+  <data name="ResidentStartupToggle.OffContent" xml:space="preserve"><value>关闭</value></data>
+  <data name="ResidentStartupToggle.OnContent" xml:space="preserve"><value>开启</value></data>
+  <data name="SaveAndApplyButton.AutomationProperties.Name" xml:space="preserve"><value>保存并应用设置</value></data>
+  <data name="SaveAndApplyButton.Content" xml:space="preserve"><value>保存并应用</value></data>
+  <data name="SettingsFilePath.AutomationProperties.Name" xml:space="preserve"><value>设置文件路径</value></data>
+  <data name="SettingsFilePath.Text" xml:space="preserve"><value>路径将在设置加载后显示</value></data>
+  <data name="ShellNotice.Message" xml:space="preserve"><value>本次使用不受影响，重新打开应用后可能恢复原来的导航栏设置。</value></data>
+  <data name="ShellNotice.Title" xml:space="preserve"><value>无法保存窗口外观</value></data>
+  <data name="SidebarResizeThumb.AutomationProperties.Name" xml:space="preserve"><value>调整导航栏宽度</value></data>
+  <data name="SidebarWidthSlider.AutomationProperties.Name" xml:space="preserve"><value>导航栏宽度</value></data>
+  <data name="SidebarWidthSlider.ToolTipService.ToolTip" xml:space="preserve"><value>调整导航栏宽度</value></data>
+  <data name="StartupActualState.Text" xml:space="preserve"><value>系统状态：正在检查</value></data>
+  <data name="StartupDesiredState.Text" xml:space="preserve"><value>期望状态：不随 Windows 登录启动</value></data>
+  <data name="StartupDriftNotice.Message" xml:space="preserve"><value>系统启动项与当前设置不一致。应用不会在打开窗口时静默修复。</value></data>
+  <data name="StartupDriftNotice.Title" xml:space="preserve"><value>启动项需要修复</value></data>
+  <data name="StartupRepairProgress.AutomationProperties.Name" xml:space="preserve"><value>正在修复启动项</value></data>
+  <data name="StartupRepairStatus.Text" xml:space="preserve"><value>启动项状态将在保存或刷新后更新</value></data>
+  <data name="ThirdPartyIdentityNotice.Message" xml:space="preserve"><value>这是独立第三方工具，与 1Password 或 AgileBits 没有隶属关系。</value></data>
+  <data name="ThirdPartyIdentityNotice.Title" xml:space="preserve"><value>第三方身份说明</value></data>
+  <data name="UnlockTestProgress.AutomationProperties.Name" xml:space="preserve"><value>手动解锁测试正在进行</value></data>
+  <data name="UnlockTestStatus.Text" xml:space="preserve"><value>尚未运行测试</value></data>
+  <data name="UnlockTimeoutInput.AutomationProperties.Name" xml:space="preserve"><value>解锁超时，秒</value></data>
+  <data name="UnlockTimeoutInput.Header" xml:space="preserve"><value>解锁超时（秒）</value></data>
+  <data name="UnlockTimeoutValidationError.Text" xml:space="preserve"><value>解锁超时必须在 10 到 180 秒之间</value></data>
+  <data name="AutomaticUnlockPageDescription.Text" xml:space="preserve"><value>管理自动解锁的密码、登录行为和等待时间。</value></data>
+  <data name="AutomaticUnlockPageHeading.Text" xml:space="preserve"><value>自动解锁</value></data>
+  <data name="ClosePreferenceAskOption.Content" xml:space="preserve"><value>每次询问</value></data>
+  <data name="ClosePreferenceDescription.Text" xml:space="preserve"><value>驻留时应用保留在 Windows 通知区域，可再次打开管理窗口。</value></data>
+  <data name="ClosePreferenceExitOption.Content" xml:space="preserve"><value>退出程序</value></data>
+  <data name="ClosePreferenceHeading.Text" xml:space="preserve"><value>关闭管理窗口时</value></data>
+  <data name="ClosePreferenceResidentOption.Content" xml:space="preserve"><value>驻留模式</value></data>
+  <data name="DiagnosticsPageDescription.Text" xml:space="preserve"><value>查看不含密码的诊断信息，并处理设置文件和 Windows 启动项。</value></data>
+  <data name="DiagnosticsPageHeading.Text" xml:space="preserve"><value>诊断与维护</value></data>
+  <data name="DiagnosticsStartupHeading.Text" xml:space="preserve"><value>Windows 启动项</value></data>
+  <data name="DiagnosticsSummaryHeading.Text" xml:space="preserve"><value>诊断摘要</value></data>
+  <data name="FirstApplyHeading.Text" xml:space="preserve"><value>保存并应用</value></data>
+  <data name="FirstConfigurationDescription.Text" xml:space="preserve"><value>按任意顺序完成这些项目；Windows 不需要额外的辅助功能权限。</value></data>
+  <data name="FirstConfigurationHeading.Text" xml:space="preserve"><value>首次配置</value></data>
+  <data name="FirstLegacyImportDescription.Text" xml:space="preserve"><value>手动选择旧版 settings.ini；不会扫描磁盘、导入最近结果或删除源文件。</value></data>
+  <data name="FirstLegacyImportHeading.Text" xml:space="preserve"><value>从旧版便携目录导入</value></data>
+  <data name="FirstLoginBehaviorHeading.Text" xml:space="preserve"><value>选择登录行为</value></data>
+  <data name="FirstManualTestHeading.Text" xml:space="preserve"><value>执行手动解锁测试</value></data>
+  <data name="FirstPasswordHeading.Text" xml:space="preserve"><value>设置并保存密码</value></data>
+  <data name="LastResultFileHeading.Text" xml:space="preserve"><value>最近结果文件</value></data>
+  <data name="LocalFilesHeading.Text" xml:space="preserve"><value>本地文件</value></data>
+  <data name="LoginUnlockDescription.Text" xml:space="preserve"><value>登录 Windows 后，按保存的延迟自动尝试解锁。启用前必须先保存密码。</value></data>
+  <data name="ManualUnlockTestDescription.Text" xml:space="preserve"><value>测试只使用已保存的设置；有未保存修改时请先保存并应用。</value></data>
+  <data name="ManualUnlockTestHeading.Text" xml:space="preserve"><value>手动解锁测试</value></data>
+  <data name="NavigationSettingsHeader.Content" xml:space="preserve"><value>设置</value></data>
+  <data name="OverviewCredentialLabel.Text" xml:space="preserve"><value>凭据与平台权限</value></data>
+  <data name="OverviewCurrentStateHeading.Text" xml:space="preserve"><value>当前状态</value></data>
+  <data name="OverviewCurrentStateRegion.AutomationProperties.Name" xml:space="preserve"><value>当前状态</value></data>
+  <data name="OverviewLastResultHeading.Text" xml:space="preserve"><value>最近结果</value></data>
+  <data name="OverviewLastResultRegion.AutomationProperties.Name" xml:space="preserve"><value>最近结果</value></data>
+  <data name="OverviewLoginBehaviorLabel.Text" xml:space="preserve"><value>登录行为</value></data>
+  <data name="OverviewOnePasswordLabel.Text" xml:space="preserve"><value>1Password</value></data>
+  <data name="OverviewPageDescription.Text" xml:space="preserve"><value>查看 1Password、登录行为和本地凭据的当前状态。</value></data>
+  <data name="OverviewPageHeading.Text" xml:space="preserve"><value>概览</value></data>
+  <data name="PasswordSettingsDescription.Text" xml:space="preserve"><value>修改密码时需要再次输入以确认；显示内容会在窗口失焦或最小化后重新遮罩。</value></data>
+  <data name="PasswordSettingsHeading.Text" xml:space="preserve"><value>密码</value></data>
+  <data name="PasswordSettingsRegion.AutomationProperties.Name" xml:space="preserve"><value>密码设置</value></data>
+  <data name="ResetSettingsDescription.Text" xml:space="preserve"><value>清除已保存的密码和全部偏好。继续前会显示确认对话框。</value></data>
+  <data name="ResetSettingsHeading.Text" xml:space="preserve"><value>重置设置</value></data>
+  <data name="ResidentModePageDescription.Text" xml:space="preserve"><value>管理 Windows 登录后驻留和关闭管理窗口时的行为。</value></data>
+  <data name="ResidentModePageHeading.Text" xml:space="preserve"><value>驻留模式</value></data>
+  <data name="ResidentStartupDescription.Text" xml:space="preserve"><value>登录 Windows 后启动通知区域图标；它不会自动启用自动解锁。</value></data>
+  <data name="SettingsFileHeading.Text" xml:space="preserve"><value>设置文件</value></data>
+  <data name="StartupStatusHeading.Text" xml:space="preserve"><value>启动项状态</value></data>
+  <data name="StartupStatusRegion.AutomationProperties.Name" xml:space="preserve"><value>启动项状态</value></data>
+  <data name="UnlockTimeoutDescription.Text" xml:space="preserve"><value>超过此时间仍未完成时，本次尝试会结束。</value></data>
+  <data name="Notification.Error.CredentialMissing" xml:space="preserve"><value>请打开管理窗口并保存密码。</value></data>
+  <data name="Notification.Error.RiskAcknowledgement" xml:space="preserve"><value>请打开管理窗口，确认密码明文存储风险后再重试。</value></data>
+  <data name="Notification.Error.UnlockTimeout" xml:space="preserve"><value>等待受支持的 1Password 锁屏超时。</value></data>
+  <data name="Notification.Error.AmbiguousTargets" xml:space="preserve"><value>检测到多个可能的密码框，已停止。</value></data>
+  <data name="Notification.Error.UnsupportedPasswordField" xml:space="preserve"><value>当前 1Password 密码框不受支持。</value></data>
+  <data name="Notification.Error.Cancelled" xml:space="preserve"><value>解锁操作已取消。</value></data>
+  <data name="Notification.Error.Default" xml:space="preserve"><value>请打开管理窗口查看最近结果。</value></data>
+  <data name="Notification.Title.UnlockFailed" xml:space="preserve"><value>解锁操作失败</value></data>
+  <data name="Notification.Title.AutomaticUnlockFailed" xml:space="preserve"><value>自动解锁失败</value></data>
+  <data name="Notification.Title.UnlockComplete" xml:space="preserve"><value>解锁操作完成</value></data>
+  <data name="Notification.Message.UnlockComplete" xml:space="preserve"><value>1Password 解锁请求已完成。</value></data>
+  <data name="Risk.RecordFailure.Content" xml:space="preserve"><value>无法保存风险确认。应用未保存密码，也未启用自动解锁。</value></data>
+  <data name="Import.Failure.Message" xml:space="preserve"><value>无法安全导入旧版设置。源文件和当前设置均未更改。</value></data>
+</root>

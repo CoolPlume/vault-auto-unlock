@@ -1,0 +1,90 @@
+#pragma code_page(65001)
+
+#include "resources.h"
+#include "VaultReleaseMetadata.rcinc"
+
+#include <winver.h>
+
+#ifndef VAU_PRODUCT_NAME
+#error VAU_PRODUCT_NAME must come from release/release.json
+#endif
+#ifndef VAU_EXECUTABLE_NAME
+#error VAU_EXECUTABLE_NAME must come from release/release.json
+#endif
+#ifndef VAU_VERSION_MAJOR
+#error VAU_VERSION_MAJOR must come from release/release.json
+#endif
+#ifndef VAU_VERSION_MINOR
+#error VAU_VERSION_MINOR must come from release/release.json
+#endif
+#ifndef VAU_VERSION_PATCH
+#error VAU_VERSION_PATCH must come from release/release.json
+#endif
+#ifndef VAU_SEMANTIC_VERSION
+#error VAU_SEMANTIC_VERSION must come from release/release.json
+#endif
+#ifndef VAU_BUILD_SEQUENCE
+#error VAU_BUILD_SEQUENCE must come from release/release.json
+#endif
+#ifndef VAU_WINDOWS_FILE_VERSION
+#error VAU_WINDOWS_FILE_VERSION must come from release/release.json
+#endif
+#ifndef VAU_PUBLISH_DATE
+#error VAU_PUBLISH_DATE must come from release/release.json
+#endif
+#ifndef VAU_DISPLAY_VERSION
+#error VAU_DISPLAY_VERSION must come from release/release.json
+#endif
+
+IDI_APP_ICON ICON "resources/AppIcon.ico"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION VAU_VERSION_MAJOR,VAU_VERSION_MINOR,VAU_VERSION_PATCH,VAU_BUILD_SEQUENCE
+ PRODUCTVERSION VAU_VERSION_MAJOR,VAU_VERSION_MINOR,VAU_VERSION_PATCH,VAU_BUILD_SEQUENCE
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+#ifdef _DEBUG
+ FILEFLAGS VS_FF_DEBUG
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404B0"
+        BEGIN
+            VALUE "FileDescription", VAU_PRODUCT_NAME "\0"
+            VALUE "FileVersion", VAU_WINDOWS_FILE_VERSION "\0"
+            VALUE "InternalName", VAU_EXECUTABLE_NAME "\0"
+            VALUE "OriginalFilename", VAU_EXECUTABLE_NAME ".exe\0"
+            VALUE "ProductName", VAU_PRODUCT_NAME "\0"
+            VALUE "ProductVersion", VAU_WINDOWS_FILE_VERSION "\0"
+            VALUE "ReleaseDisplayVersion", VAU_DISPLAY_VERSION "\0"
+            VALUE "Comments", "Publish date: " VAU_PUBLISH_DATE "; unsigned third-party utility\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END
+
+// This table is available even when WinUI or PRI initialization fails.
+LANGUAGE 0x04, 0x02
+STRINGTABLE
+BEGIN
+    IDS_BOOTSTRAP_WINDOW_TITLE VAU_PRODUCT_NAME
+    IDS_BOOTSTRAP_FAILURE_TITLE "无法启动管理窗口"
+    IDS_BOOTSTRAP_FAILURE_BODY "WinUI 初始化失败。应用尚未读取或修改设置。"
+    IDS_RESIDENT_OPEN_MANAGEMENT "打开管理窗口"
+    IDS_RESIDENT_UNLOCK_NOW "立即尝试解锁"
+    IDS_RESIDENT_LAST_RESULT_PREFIX "最近结果："
+    IDS_RESIDENT_NO_LAST_RESULT "暂无"
+    IDS_RESIDENT_DIRECT_QUIT "退出程序"
+    IDS_COMPATIBILITY_ADVISORY_STDERR "警告：当前 Windows 版本未经测试，不保证兼容；完整验证基线为 Windows 11 25H2（build 26200）。程序将继续运行。\r\n"
+    IDS_UNSUPPORTED_PLATFORM_STDERR "错误：Vault Auto Unlock 至少需要 Windows 10 22H2（build 19045）。\r\n"
+    IDS_UNSUPPORTED_PLATFORM_DIALOG_BODY "Vault Auto Unlock 至少需要 Windows 10 22H2（build 19045）。当前系统版本不受支持，应用尚未读取或修改设置。"
+    IDS_UNSUPPORTED_PLATFORM_DIALOG_TITLE "无法运行 Vault Auto Unlock"
+END

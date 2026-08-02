@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="WinUIArchitectureSpike.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:WinUIArchitectureSpike"
+    Title="WinUI Architecture Spike">
+    <Grid Padding="32">
+        <StackPanel
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Spacing="12">
+            <TextBlock
+                HorizontalAlignment="Center"
+                Style="{StaticResource TitleTextBlockStyle}"
+                Text="WinUI 3 architecture spike" />
+            <TextBlock
+                HorizontalAlignment="Center"
+                Text="Native C++/WinRT XAML is running."
+                TextWrapping="Wrap" />
+        </StackPanel>
+    </Grid>
+</Window>

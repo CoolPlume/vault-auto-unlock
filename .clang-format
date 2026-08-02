@@ -1,0 +1,9 @@
+BasedOnStyle: Microsoft
+Standard: Latest
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 88
+SortIncludes: CaseSensitive
+DerivePointerAlignment: false
+PointerAlignment: Left

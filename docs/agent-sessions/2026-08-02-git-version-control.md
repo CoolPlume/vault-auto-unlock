@@ -1,0 +1,52 @@
+# Git version-control baseline
+
+## 2026-08-02 Asia/Shanghai
+
+### Objective
+
+Establish Git version control for the existing workspace and pressure-test the initial source boundary before creating the first baseline commit.
+
+### Confirmed decisions
+
+- Initialize a Local Git Repository in the current workspace on the `main` branch.
+- Do not bind a remote, create tags, or push as part of this session.
+- Track source, tests, documentation, `.github` workflows, build/install scripts, release configuration, and reviewable `.scratch` specifications/issues.
+- Exclude runtime data, credentials, generated/build output, IDE and agent state, local evidence, Python caches, signing material, and the root-level generated `-` file.
+- Treat the initial baseline as development provenance only; a future public repository and release process remain separately authorized.
+
+### Changed files
+
+- `.gitignore` now excludes the root-level generated `-` file and Python caches.
+- `CONTEXT.md` defines `Local Git Repository` and `Clean Git Checkout`.
+- `.scratch/liquid-glass-ui/verification-matrix.md` no longer contains a personal absolute path.
+- `docs/adr/0050-establish-a-clean-git-source-boundary.md` records the source boundary decision.
+- Git metadata was initialized under `.git/`; it is not a tracked project file.
+
+### Verification
+
+- `python3 scripts/audit_source_tree.py --tracked` passed for 370 staged paths.
+- Staged-path checks found no runtime data, credentials, generated binaries, build directories, IDE/agent state, Python caches, or signing material.
+- The first baseline commit has not yet been created.
+- No product build or runtime test was run; this session changes repository metadata and documentation only.
+
+### Remaining work
+
+- Create the initial baseline commit after this record and ADR are staged.
+- Continue the interview for remote owner/repository identity, visibility, branch protections, signing policy, and tag/release authorization.
+
+### Next entry point
+
+Review the final staged summary, create the one initial baseline commit, then resume the next Git policy decision without binding or publishing a remote.
+
+## 2026-08-02 21:00 Asia/Shanghai
+
+### Completion update
+
+- The initial baseline commit was created as `chore: establish initial source baseline` on `main`.
+- The final commit contains 372 paths and no remote, tag, or push was created.
+- After the commit, `tests/windows_resident_lifecycle_smoke.ps1`, `tests/windows_winui_shell_contract_tests.ps1`, and `windows/app/MainWindow.xaml.cpp` showed separate uncommitted modifications. They remain outside this baseline and were not staged or changed by this session.
+- The source-tree audit and staged-path policy checks passed before the commit. No product build or runtime test was run.
+
+### Next entry point
+
+Continue the Git interview with the future public Repository Identity, remote visibility, branch protections, signing policy, and tag/release authorization. Treat the three post-commit Windows edits as existing work to review separately.
