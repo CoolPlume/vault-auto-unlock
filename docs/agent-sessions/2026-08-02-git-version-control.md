@@ -26,17 +26,17 @@ Establish Git version control for the existing workspace and pressure-test the i
 
 - `python3 scripts/audit_source_tree.py --tracked` passed for 370 staged paths.
 - Staged-path checks found no runtime data, credentials, generated binaries, build directories, IDE/agent state, Python caches, or signing material.
-- The first baseline commit has not yet been created.
+- At the time of this entry, the first baseline commit had not yet been created.
 - No product build or runtime test was run; this session changes repository metadata and documentation only.
 
 ### Remaining work
 
-- Create the initial baseline commit after this record and ADR are staged.
+- Create the initial baseline commit after this record and ADR are staged (completed in the 21:00 update).
 - Continue the interview for remote owner/repository identity, visibility, branch protections, signing policy, and tag/release authorization.
 
 ### Next entry point
 
-Review the final staged summary, create the one initial baseline commit, then resume the next Git policy decision without binding or publishing a remote.
+Review the final staged summary, create the one initial baseline commit, then resume the next Git policy decision without binding or publishing a remote (completed in the 21:00 update).
 
 ## 2026-08-02 21:00 Asia/Shanghai
 
@@ -50,3 +50,25 @@ Review the final staged summary, create the one initial baseline commit, then re
 ### Next entry point
 
 Continue the Git interview with the future public Repository Identity, remote visibility, branch protections, signing policy, and tag/release authorization. Treat the three post-commit Windows edits as existing work to review separately.
+
+## 2026-08-02 21:21 Asia/Shanghai
+
+### Confirmed policy
+
+- The future public Repository Identity is `CoolPlume/vault-auto-unlock`; no remote is created or bound in this session.
+- Future changes use short-lived branches and Pull Requests into protected `main`; force-push and branch deletion are disabled, and required CI/security controls include Secret Scanning/Push Protection, Dependabot, and CodeQL.
+- Commit and tag signing is not forced until signing-key management is ready.
+- Formal release tags use the immutable `v<Semantic Version>` form and are created only after the official source and release authorizations are complete. The local baseline remains untagged.
+
+### Documentation changes
+
+- `docs/adr/0051-protect-main-and-keep-release-tags-immutable.md` records the collaboration and release-tag policy.
+
+### Verification
+
+- The local `main` branch remains at the initial baseline with no remote or tag.
+- The three existing uncommitted Windows files remain outside all Git staging and commits.
+
+### Next entry point
+
+The Git policy is documented. Future work may create the public remote only after explicit authorization and remote security configuration; then the initial push can be made from a clean checkout without moving or rewriting release tags.
