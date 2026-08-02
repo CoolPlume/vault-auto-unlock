@@ -85,3 +85,20 @@ The Git policy is documented. Future work may create the public remote only afte
 ### Next entry point
 
 Complete one Git CLI authentication flow, then run the normal `git push -u origin main`. The push should include only committed history and must not stage or include the existing uncommitted Windows/release evidence changes.
+
+## 2026-08-02 21:46 Asia/Shanghai
+
+### Push completion
+
+- Git CLI authentication became available through the local credential setup, and `git push -u origin main` completed successfully.
+- The public remote `origin/main` now points to the committed `83c673b` history and local `main` tracks it.
+- The push contained only committed history. Existing uncommitted Windows/release evidence changes remain outside the remote branch.
+
+### Verification
+
+- `git ls-remote --heads origin` reports `refs/heads/main` at `83c673b`.
+- The working tree still reports only the existing uncommitted files; no tag or force push was created.
+
+### Next entry point
+
+Use short-lived branches for future changes, keep `main` protected on the public remote, and do not create or move release tags without the documented authorization and evidence gates.
