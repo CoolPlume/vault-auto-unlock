@@ -111,3 +111,70 @@ contract-covered source fix for runbook sections 1-3.
 Build the clean Release acceptance payload through the repository workflow,
 then resume runbook section 2 with launch routing followed by both section 3
 resident lifecycle smokes.
+
+## 21:12 Asia/Shanghai
+
+### Objective
+
+Complete runbook sections 1-3 from current local source, repair only confirmed
+lifecycle defects, and continue into installer validation without crossing
+credential, security-policy, UAC, or remote-release boundaries.
+
+### Confirmed decisions
+
+- The Resident close path must hide and retain the last WinUI Window. Closing
+  it ended the XAML message loop even though the Resident Surface was active.
+- Application shutdown must also hide and retain that Window until operation
+  drain completes and `Application::Exit` runs. Synchronously closing it made
+  the later application exit call fail inside the WinUI ABI boundary.
+- The full Resident smoke must inspect the real Win32 popup `HMENU` for Direct
+  Quit. This host's UI Automation provider exposed the popup window but no menu
+  children; native text, command ID, bounds, and a real mouse click preserve the
+  product path without that provider dependency.
+- Windows checksum fixtures must write the exact UTF-8 bytes they hash; text
+  mode converted LF to CRLF and caused Windows-only hash mismatches.
+- Keep the Windows verification row at `Fail`, keep the stale Publish Date
+  unchanged, and preserve all historical failure evidence.
+
+### Changed files
+
+- `windows/app/MainWindow.xaml.cpp`: retain the WinUI Window host during
+  Resident close and application shutdown.
+- `tests/windows_winui_shell_contract_tests.ps1`: cover both host-retention
+  lifecycle boundaries.
+- `tests/windows_resident_lifecycle_smoke.ps1`: locate and click Direct Quit
+  through the owning native popup menu.
+- `tests/release_gate_tests.py`: write checksum fixture bytes deterministically
+  on Windows.
+- `release/evidence/windows-25h2-local-source-20260802.md`: add the public-safe
+  local-source run result.
+
+### Verification
+
+- The complete Release build passed locked restore, x64 MSBuild, 9/9 CTest,
+  staging, and release-trust audit. The local executable remained unsigned.
+- Launch routing, `ResidentActivation`, and the full Resident lifecycle passed.
+  Full lifecycle covered same-process reopen, Resident Close, second-instance
+  redirection, notification activation, bounded Direct Quit, and icon cleanup.
+- Python contracts passed 46/46. Windows MSBuild, WinUI shell, installer, and
+  release-trust PowerShell contracts all passed.
+- Installer construction stopped before artifact creation because Inno Setup
+  6/7 (`ISCC.exe`) is unavailable.
+- No temporary tagged diagnostics remain.
+
+### Remaining work
+
+- Provide Inno Setup 6/7, build the unsigned Setup, and then complete runbook
+  sections 5-10 with the required user decisions and credential entry.
+- Obtain a controlled Setup with a semantic version below 1.0.0; without it,
+  manual upgrade and downgrade-refusal validation remain `Pending`.
+- Repeat all section 13 identity and lifecycle checks against the exact five
+  assets downloaded from an official Draft before the Windows matrix row can
+  become `Pass`.
+
+### Next entry point
+
+Resume at runbook section 4 after `ISCC.exe` is available. Reuse the audited
+local source only for diagnosis; build a new candidate Setup, pause for every
+interactive security decision or credential entry, and do not update the
+Publish Date unless official Draft preparation is separately authorized.

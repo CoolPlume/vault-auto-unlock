@@ -115,6 +115,8 @@ public static class OpaResidentLifecycleNative
     private const uint SmtoAbortIfHung = 0x0002;
     private const uint MouseLeftDown = 0x0002;
     private const uint MouseLeftUp = 0x0004;
+    private const uint MnGetHmenu = 0x01E1;
+    private const uint MfByPosition = 0x00000400;
 
     private delegate bool EnumWindowsProc(IntPtr window, IntPtr parameter);
 
@@ -187,6 +189,40 @@ public static class OpaResidentLifecycleNative
         IntPtr window,
         StringBuilder text,
         int maximumCount);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern int GetClassNameW(
+        IntPtr window,
+        StringBuilder className,
+        int maximumCount);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern IntPtr SendMessageW(
+        IntPtr window,
+        uint message,
+        IntPtr wParam,
+        IntPtr lParam);
+
+    [DllImport("user32.dll")]
+    private static extern int GetMenuItemCount(IntPtr menu);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern int GetMenuStringW(
+        IntPtr menu,
+        uint item,
+        StringBuilder text,
+        int maximumCount,
+        uint flags);
+
+    [DllImport("user32.dll")]
+    private static extern uint GetMenuItemID(IntPtr menu, int position);
+
+    [DllImport("user32.dll")]
+    private static extern bool GetMenuItemRect(
+        IntPtr window,
+        IntPtr menu,
+        uint item,
+        out Rect rectangle);
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern IntPtr SendMessageTimeoutW(
@@ -267,6 +303,67 @@ public static class OpaResidentLifecycleNative
             {
                 match = window;
                 return false;
+            }
+            return true;
+        }, IntPtr.Zero);
+        return match;
+    }
+
+    public static int[] FindVisibleMenuItem(
+        uint processId,
+        string expectedText,
+        uint expectedCommandId)
+    {
+        int[] match = null;
+        EnumWindows((window, parameter) =>
+        {
+            if (!IsWindowVisible(window))
+            {
+                return true;
+            }
+            uint ownerProcessId;
+            GetWindowThreadProcessId(window, out ownerProcessId);
+            if (ownerProcessId != processId)
+            {
+                return true;
+            }
+            StringBuilder className = new StringBuilder(64);
+            GetClassNameW(window, className, className.Capacity);
+            if (!String.Equals(className.ToString(), "#32768", StringComparison.Ordinal))
+            {
+                return true;
+            }
+            IntPtr menu = SendMessageW(
+                window,
+                MnGetHmenu,
+                IntPtr.Zero,
+                IntPtr.Zero);
+            int itemCount = GetMenuItemCount(menu);
+            for (int position = 0; position < itemCount; ++position)
+            {
+                StringBuilder text = new StringBuilder(256);
+                GetMenuStringW(
+                    menu,
+                    (uint)position,
+                    text,
+                    text.Capacity,
+                    MfByPosition);
+                if (!String.Equals(text.ToString(), expectedText, StringComparison.Ordinal) ||
+                    GetMenuItemID(menu, position) != expectedCommandId)
+                {
+                    continue;
+                }
+                Rect rectangle;
+                if (GetMenuItemRect(window, menu, (uint)position, out rectangle))
+                {
+                    match = new int[] {
+                        rectangle.Left,
+                        rectangle.Top,
+                        rectangle.Right,
+                        rectangle.Bottom
+                    };
+                    return false;
+                }
             }
             return true;
         }, IntPtr.Zero);
@@ -579,6 +676,34 @@ function Find-VisibleAutomationElement {
         }
         catch {
             # The desktop automation tree can change while a popup animates.
+        }
+        Start-Sleep -Milliseconds 50
+    } while ([DateTime]::UtcNow -lt $deadline)
+
+    return $null
+}
+
+function Wait-VisibleNativeMenuItem {
+    param(
+        [Parameter(Mandatory = $true)] [Diagnostics.Process]$Process,
+        [Parameter(Mandatory = $true)] [string]$Name,
+        [Parameter(Mandatory = $true)] [uint32]$CommandId,
+        [int]$TimeoutMilliseconds = $InteractionTimeoutMilliseconds
+    )
+
+    $deadline = [DateTime]::UtcNow.AddMilliseconds($TimeoutMilliseconds)
+    do {
+        $Process.Refresh()
+        if ($Process.HasExited) {
+            throw "The process exited before the native menu item appeared."
+        }
+        $bounds = [OpaResidentLifecycleNative]::FindVisibleMenuItem(
+            [uint32]$Process.Id,
+            $Name,
+            $CommandId
+        )
+        if ($null -ne $bounds) {
+            return $bounds
         }
         Start-Sleep -Milliseconds 50
     } while ([DateTime]::UtcNow -lt $deadline)
@@ -1005,16 +1130,29 @@ try {
             $quitIcon.Rectangle
         )
     ) 'The Resident Surface context-menu callback could not be queued.'
-    $quitItem = Find-VisibleAutomationElement `
+    $quitItemBounds = Wait-VisibleNativeMenuItem `
+        -Process $primary `
         -Name $directQuitText `
-        -ProcessId ([Nullable[int]]$primary.Id) `
-        -ControlType ([Windows.Automation.ControlType]::MenuItem)
+        -CommandId 3
     Assert-Condition (
-        $null -ne $quitItem
+        $null -ne $quitItemBounds
     ) 'The Resident Surface popup did not expose its Direct Quit menu item.'
 
     $shutdownWatch = [Diagnostics.Stopwatch]::StartNew()
-    Click-AutomationElement -Element $quitItem
+    $quitX = [int](($quitItemBounds[0] + $quitItemBounds[2]) / 2)
+    $quitY = [int](($quitItemBounds[1] + $quitItemBounds[3]) / 2)
+    $cursor = [OpaResidentLifecycleNative]::GetCursorPosition()
+    try {
+        Assert-Condition (
+            [OpaResidentLifecycleNative]::ClickPoint($quitX, $quitY)
+        ) 'Could not click the Direct Quit menu item.'
+    }
+    finally {
+        if ($null -ne $cursor) {
+            Start-Sleep -Milliseconds 50
+            [void][OpaResidentLifecycleNative]::RestoreCursor($cursor)
+        }
+    }
     $exitedWithinBound = $primary.WaitForExit($ShutdownLimitMilliseconds)
     $shutdownWatch.Stop()
     Assert-Condition (

@@ -88,10 +88,9 @@ class ReleaseGateTests(unittest.TestCase):
         )
         checksum_name = checksum_artifact["name"]
         assert isinstance(checksum_name, str)
-        (directory / checksum_name).write_text(checksum_text, encoding="utf-8")
-        checksum_artifact["sha256"] = hashlib.sha256(
-            checksum_text.encode("utf-8")
-        ).hexdigest()
+        checksum_bytes = checksum_text.encode("utf-8")
+        (directory / checksum_name).write_bytes(checksum_bytes)
+        checksum_artifact["sha256"] = hashlib.sha256(checksum_bytes).hexdigest()
 
     def write_pass_evidence(self, document: dict[str, object], root: Path) -> None:
         release = document["release"]

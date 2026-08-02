@@ -1072,18 +1072,6 @@ void MainWindow::RequestSystemShutdown() noexcept
 
 void MainWindow::CloseForApplicationShutdown() noexcept
 {
-    if (allowClose_)
-    {
-        try
-        {
-            Close();
-        }
-        catch (...)
-        {
-        }
-        return;
-    }
-
     allowClose_ = true;
     closeFlowRunning_ = false;
     closePending_ = false;
@@ -1091,7 +1079,7 @@ void MainWindow::CloseForApplicationShutdown() noexcept
     RemaskPasswordFields();
     try
     {
-        Close();
+        AppWindow().Hide();
     }
     catch (...)
     {

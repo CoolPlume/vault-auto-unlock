@@ -1371,6 +1371,21 @@ Assert-SourcePattern `
     -Pattern 'CloseDisposition::Resident[\s\S]*?AppWindow\s*\(\s*\)\s*\.\s*Hide\s*\(\s*\)' `
     -Description 'Resident close hides and retains the WinUI Window host'
 
+$closeForShutdownBody = Get-CppBlock `
+    -Source $codeBehindSource `
+    -SignaturePattern 'void\s+MainWindow::CloseForApplicationShutdown\s*\(\s*\)\s*noexcept' `
+    -Description 'MainWindow::CloseForApplicationShutdown'
+Assert-SourcePattern `
+    -Source $closeForShutdownBody `
+    -Pattern 'AppWindow\s*\(\s*\)\s*\.\s*Hide\s*\(\s*\)' `
+    -Description 'application shutdown hides and retains the WinUI Window host'
+if ($closeForShutdownBody -match '(?<![A-Za-z])Close\s*\(\s*\)') {
+    throw (
+        'Application shutdown must retain the last WinUI Window until ' +
+        'Application::Exit runs.'
+    )
+}
+
 $beginShutdownBody = Get-CppBlock `
     -Source $appCodeBehindSource `
     -SignaturePattern 'void\s+beginShutdown\s*\(\s*\)\s*noexcept' `
