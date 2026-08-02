@@ -178,3 +178,43 @@ Resume at runbook section 4 after `ISCC.exe` is available. Reuse the audited
 local source only for diagnosis; build a new candidate Setup, pause for every
 interactive security decision or credential entry, and do not update the
 Publish Date unless official Draft preparation is separately authorized.
+
+## 22:11 Asia/Shanghai
+
+### Objective
+
+Commit and push the confirmed Mac-side source, test, evidence, and session
+record changes so the Windows checkout can clone the complete repository state.
+
+### Confirmed decisions
+
+- Push only the six reviewed paths; do not include unrelated workspace files.
+- Keep the local-source evidence honest: it was produced from a working tree,
+  not an exact committed source revision, and it is not release-pass evidence.
+- Keep `main` synchronized with `origin/main` after the push.
+
+### Changed files
+
+- `docs/agent-sessions/2026-08-02-windows-xaml-startup.md`: record the
+  commit/push entry point.
+- The previously reviewed five source/test/evidence paths were committed in
+  `e825c50` (`fix: stabilize Windows resident lifecycle validation`).
+
+### Verification
+
+- Source-tree audit passed for 373 tracked paths.
+- Python contract suite passed 46/46 tests.
+- `git diff --check` and the staged diff check passed.
+- `e825c50` was pushed from `main` to `origin/main`; remote SHA matched.
+
+### Remaining work
+
+- Windows can clone `https://github.com/CoolPlume/vault-auto-unlock.git` and
+  continue from `main`.
+- Release validation remains blocked by the documented missing Inno Setup
+  prerequisite and the existing Windows matrix `Fail` state.
+
+### Next entry point
+
+On Windows, clone the repository, enter the checkout, and run the documented
+validation workflow from the current `main` commit before making new changes.
