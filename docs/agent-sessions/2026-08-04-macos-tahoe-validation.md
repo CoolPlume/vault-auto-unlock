@@ -89,3 +89,18 @@ Draft DMG without publishing the Stable Release or weakening system security.
 - Do not create a Pass Evidence Record or update the matrix until every
   required real-host row passes. Stable Publish remains blocked independently
   by the Windows lifecycle `Fail`.
+
+## 00:18 Asia/Shanghai
+
+### Continuation check
+
+- The exact installed executable was not running at the start of this check;
+  1Password's own background process remained present.
+- A read-only `probe` through the installed official executable again reported
+  one verified 1Password process, zero visible windows, zero secure fields,
+  zero submit buttons, and zero compatible targets. No credential was
+  submitted.
+- The working tree, remote branch, pull request, and verification matrix were
+  unchanged. The next action requiring user confirmation is the real manual
+  unlock test, which would submit the locally saved password to the local
+  1Password process without exposing it in output.
