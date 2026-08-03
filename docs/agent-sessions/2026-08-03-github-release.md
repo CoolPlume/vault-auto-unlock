@@ -86,3 +86,6 @@ boundary until exact asset acceptance is complete.
   endings before evaluating platform-independent contracts.
 - Added `release/evidence/draft-abandonment-20260803-v1.0.0-2.md`; the current
   tag must be retired and recreated again before the next official Draft run.
+- The third failed candidate tag was retired after confirming no Draft or
+  Stable Release existed, then recreated at `01a3910` with the newline-safe
+  installer contract. Its abandonment record now records the completed reset.
