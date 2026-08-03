@@ -218,3 +218,70 @@ record changes so the Windows checkout can clone the complete repository state.
 
 On Windows, clone the repository, enter the checkout, and run the documented
 validation workflow from the current `main` commit before making new changes.
+
+## 23:05 Asia/Shanghai
+
+### Objective
+
+Continue the local-source Windows acceptance run at runbook section 4, repair
+only confirmed Inno Setup build and artifact-contract defects, and stop before
+the user-controlled security and Setup interaction boundary.
+
+### Confirmed decisions
+
+- Inno Setup changed `CreateCustomForm` in version 6.6.0, not version 7. The
+  installer keeps compatibility with both older Inno 6 compilers and Inno
+  6.6/7 through an ISPP compiler-version branch.
+- The installer contract independently derives the expected Windows asset name
+  from the canonical metadata fields, just as it derives Windows file version;
+  the raw `release.json` is not expected to contain generated fields.
+- Keep the intentionally stale Publish Date unchanged, retain the Windows
+  release matrix row at `Fail`, and do not alter historical failure evidence.
+- Security-policy and Setup decisions remain user-only. A read-only host query
+  did not report active Microsoft Defender or a Smart App Control state; no
+  setting was changed and the user must review the visible Windows Security
+  state before running Setup.
+
+### Changed files
+
+- `packaging/windows/VaultAutoUnlock.iss`: use `GetWindowsVersionEx` as a
+  procedure and support both pre-6.6 and 6.6-or-newer `CreateCustomForm`
+  signatures.
+- `tests/windows_installer_contract_tests.ps1`: cover both Inno form signatures
+  and derive the expected Setup name from canonical metadata fields.
+- `release/evidence/windows-25h2-local-source-20260802.md`: record the unsigned
+  local Setup identity and current incomplete lifecycle status.
+- `docs/agent-sessions/2026-08-02-windows-xaml-startup.md`: append this handoff.
+
+### Verification
+
+- The targeted installer contract first failed on the missing Inno 6.6
+  compatibility branch and passed after the scoped fix.
+- Inno Setup 7.0.2 compiled
+  `VaultAutoUnlock-Windows-x64-20260801-v1.0.0-Setup.exe` successfully.
+- The Setup is `NotSigned`, has file version `1.0.0.0`, product version `1.0.0`,
+  and SHA-256
+  `6a0aa8252fa8b97aecec22dd606d82104aff4549b2ed81760f05fe8afbadf0ad`.
+- The complete Python contract suite passed 46/46. All four applicable Windows
+  PowerShell contracts passed, including staging and compiled-Setup checks.
+- No Vault Auto Unlock process, installation directory, or uninstall entry was
+  present immediately before the user-interaction pause.
+
+### Remaining work
+
+- The user must review Windows Security, start the unsigned Setup without
+  elevation, make any SmartScreen or Defender decision, and complete the Fresh
+  install wizard while preserving the documented defaults.
+- After installation, validate installed launch routing, real 1Password states,
+  explicit Legacy Portable Settings Import, and both uninstall data choices.
+- Manual upgrade and downgrade refusal remain `Pending` until a controlled
+  Setup below semantic version 1.0.0 exists.
+- Section 13 still requires the exact downloaded Official Draft Setup and all
+  five assets with complete identity, hashes, provenance, source commit, and
+  workflow run before the Windows matrix row can become `Pass`.
+
+### Next entry point
+
+Resume after the user reports the visible security-policy outcome and completes
+the Fresh install wizard. Verify the installed current-user layout and defaults
+before starting any credential-bound real-product scenario.

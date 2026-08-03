@@ -419,6 +419,8 @@ bool ImportLegacySettingsToPath(
     }
 
     AppSettings imported = std::move(loaded.settings);
+    imported.loginUnlock = false;
+    imported.residentStartup = false;
     const bool saved = SaveSettingsToPath(destination, imported, error);
     std::fill(imported.password.begin(), imported.password.end(), '\0');
     imported.password.clear();

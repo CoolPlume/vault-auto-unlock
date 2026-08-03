@@ -98,6 +98,11 @@ $expectedDisplayVersion = '{0} ({1})' -f @(
     [string]$metadata.publishDate,
     [string]$metadata.semanticVersion
 )
+$expectedWindowsAssetName = '{0}-Windows-x64-{1}-v{2}-Setup.exe' -f @(
+    [string]$metadata.executableName,
+    [string]$metadata.publishDate,
+    [string]$metadata.semanticVersion
+)
 
 Assert-Matches $installer '(?m)^PrivilegesRequired=lowest$' 'per-user privileges'
 Assert-Matches $installer '(?m)^ArchitecturesAllowed=x64compatible and not arm64$' 'x64-only architecture gate'
@@ -107,9 +112,18 @@ Assert-NotMatches $installer '(?i)commonappdata|commonprograms|commondesktop|pro
 Assert-Matches $installer '(?m)^SignedUninstaller=no$' 'explicit unsigned uninstaller'
 Assert-NotMatches $installer '(?im)^SignTool=' 'signing tool configuration'
 Assert-Matches $installer '(?m)^MinVersion=10\.0\.19045$' 'Windows 10 22H2 minimum'
+Assert-Matches $installer 'GetWindowsVersionEx\(Version\);' 'Inno Windows version procedure call'
+Assert-NotMatches $installer 'if\s+not\s+GetWindowsVersionEx' 'Boolean use of the Inno Windows version procedure'
 Assert-Matches $installer 'Version\.Build < 19045' 'installer unsupported-version gate'
 Assert-Matches $installer 'Version\.Build < 26200' 'installer advisory-version gate'
 Assert-Matches $installer "CompareSemanticVersions[\s\S]+CustomMessage\('DowngradeBlocked'\)" 'downgrade refusal flow'
+Assert-Matches $installer (
+    '(?s)#if\s+Ver\s*>=\s*EncodeVer\(6,\s*6,\s*0\)\s+' +
+    'ChoiceForm := CreateCustomForm\(ScaleX\(520\), ScaleY\(190\), False, False\);\s+' +
+    '#else\s+ChoiceForm := CreateCustomForm\(\);\s+' +
+    'ChoiceForm\.ClientWidth := ScaleX\(520\);\s+' +
+    'ChoiceForm\.ClientHeight := ScaleY\(190\);\s+#endif'
+) 'Inno 6.6+ and legacy Inno 6 custom-form compatibility'
 Assert-Matches $installerLanguage '(?m)^zhcn\.DowngradeBlocked=.*\u4E0D\u652F\u6301\u539F\u4F4D\u964D\u7EA7' 'localized downgrade refusal text'
 Assert-Matches $installer ([regex]::Escape('#include "zh-Hans.issinc"')) 'product-owned Inno zh-Hans resource include'
 Assert-Matches $installer 'CustomMessage\(' 'localized Inno custom-message lookup'
@@ -122,6 +136,19 @@ Assert-Matches $installer 'Name: "desktopicon"[^\r\n]+Flags: checkedonce' 'deskt
 Assert-Matches $installer 'Flags: nowait postinstall skipifsilent unchecked' 'finish launch unchecked by default'
 Assert-Matches $installer ([regex]::Escape('Name: "{group}\{#OpaProductName}"')) 'Start menu shortcut'
 Assert-Matches $installer 'RemoveKnownDataCheckBox\.Checked := True' 'default-remove uninstall choice'
+foreach ($startupFlag in @('LoginUnlock', 'ResidentStartup')) {
+    Assert-Matches $installer ([regex]::Escape(
+        "SetIniString('Startup', '$startupFlag', 'false', SettingsPath)"
+    )) "retained-data startup reset for $startupFlag"
+}
+Assert-Matches $installer (
+    '(?s)if \(CurUninstallStep = usUninstall\) then\s+' +
+    'begin\s+if RemoveKnownDataOnUninstall then\s+' +
+    'begin\s+DeleteKnownUserData\(\);\s+end\s+' +
+    'else if not ClearSavedStartupFlags\(\) then\s+' +
+    'begin[\s\S]+Abort;'
+) 'retained-data startup reset before uninstall continues'
+Assert-Matches $installerLanguage '(?m)^zhcn\.StartupResetFailed=' 'localized startup-reset failure text'
 foreach ($knownData in @(
     'settings.ini',
     'last-status.txt',
@@ -281,7 +308,7 @@ if (-not [String]::IsNullOrWhiteSpace($InstallerPath)) {
     if (-not (Test-Path -LiteralPath $resolvedInstaller -PathType Leaf)) {
         throw "InstallerPath was not found: $resolvedInstaller"
     }
-    if ([IO.Path]::GetFileName($resolvedInstaller) -ne $metadata.windowsAssetName) {
+    if ([IO.Path]::GetFileName($resolvedInstaller) -ne $expectedWindowsAssetName) {
         throw 'Installer filename does not match canonical release metadata.'
     }
     $signature = Get-AuthenticodeSignature -LiteralPath $resolvedInstaller

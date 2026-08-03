@@ -181,8 +181,8 @@ void TestExplicitLegacyImport()
     const auto imported = opa::windows::LoadSettingsFromPath(destination);
     CHECK(imported.status == opa::windows::SettingsLoadStatus::Loaded);
     CHECK(imported.settings.password == legacy.password);
-    CHECK(imported.settings.loginUnlock);
-    CHECK(imported.settings.residentStartup);
+    CHECK(!imported.settings.loginUnlock);
+    CHECK(!imported.settings.residentStartup);
     CHECK(imported.settings.window == legacy.window);
     CHECK(!opa::windows::ImportLegacySettingsToPath(source, destination, error));
 

@@ -16,3 +16,4 @@ zhcn.UninstallExplanation=卸载器将关闭应用，并删除启动项、快捷
 zhcn.RemoveKnownData=删除设置、明文密码、最近结果和风险确认（取消勾选则保留）
 zhcn.ContinueUninstall=继续卸载
 zhcn.Cancel=取消
+zhcn.StartupResetFailed=无法清除已保存的登录解锁和驻留启动设置。为避免重装后意外恢复启动行为，卸载已停止。请关闭应用后重试。

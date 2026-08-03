@@ -204,3 +204,56 @@ Do not read repository-root runtime data, weaken Windows security controls,
 perform remote GitHub operations, advance the Publish Date, or promote the
 Windows gate from local evidence. Exact-Draft acceptance remains a later,
 separately authorized step.
+
+### Windows local source run synchronized (2026-08-03 12:11 CST)
+
+#### Objective and confirmed status
+
+Recheck whether the Windows validation has advanced far enough for release.
+The synchronized public-safe result is
+`release/evidence/windows-25h2-local-source-20260802.md`.
+
+The Windows 11 25H2 build `26200` local source run passed Release MSBuild and
+locked restore, shared CTest, Windows contracts, payload/trust audit,
+launch-routing, `ResidentActivation`, full Resident lifecycle, second-instance
+redirection, and unsigned Setup construction. This is source/local evidence,
+not exact-Draft release evidence.
+
+The user-controlled Setup UI, SmartScreen/security-policy review, fresh
+current-user install, real 1Password states, Legacy Portable Settings Import,
+both uninstall data branches, and a controlled older Setup for upgrade and
+downgrade refusal remain incomplete. The official Draft, repository identity,
+workflow run, five exact asset hashes/provenance, macOS Tahoe acceptance, and
+remote repository security evidence remain absent. The matrix and historical
+Windows `Fail` are unchanged.
+
+#### Verification
+
+- `python3 -m unittest discover -s tests -p '*tests.py'`: 46/46 passed on this
+  host.
+- `python3 scripts/check_release_gate.py`: reports `not releasable`, including
+  `windows-11-25h2-x64-lifecycle=Fail`.
+- The local Windows result is explicitly `Incomplete` and not a Pass Evidence
+  Record; its redactions do not contain credentials or repository-root runtime
+  data.
+
+#### Next entry point
+
+On Windows, continue from the same runbook variables after the local Setup has
+been built. Verify the unsigned Setup hash and start it without elevation:
+
+```powershell
+$metadata = Get-Content -Raw -Encoding UTF8 (Join-Path $repo 'release\release.json') | ConvertFrom-Json
+$setupName = 'VaultAutoUnlock-Windows-x64-{0}-v{1}-Setup.exe' -f $metadata.publishDate, $metadata.semanticVersion
+$setup = Join-Path $releaseOut $setupName
+Get-AuthenticodeSignature -LiteralPath $setup | Format-List Status, StatusMessage, SignerCertificate
+Get-FileHash -LiteralPath $setup -Algorithm SHA256
+$installerProcess = Start-Process -FilePath $setup -Wait -PassThru
+if ($installerProcess.ExitCode -ne 0) { throw "Setup exited with code $($installerProcess.ExitCode)." }
+```
+
+Complete runbook sections 6-10 through user-controlled UI and disposable test
+data. Do not enter credentials into Codex, disable security controls, or treat
+this local Setup as an official Draft. If no controlled Setup below `1.0.0`
+exists, record upgrade and downgrade as `Pending`; after the remaining local
+branches, the next release step is exact-Draft preparation, not Stable Publish.

@@ -127,11 +127,7 @@ var
   InstalledVersion: String;
 begin
   Result := False;
-  if not GetWindowsVersionEx(Version) then
-  begin
-    MsgBox(CustomMessage('WindowsVersionUnknown'), mbError, MB_OK);
-    Exit;
-  end;
+  GetWindowsVersionEx(Version);
   if (Version.Major < 10) or
      ((Version.Major = 10) and (Version.Build < 19045)) then
   begin
@@ -159,11 +155,15 @@ var
   ContinueButton: TNewButton;
   CancelButton: TNewButton;
 begin
+#if Ver >= EncodeVer(6, 6, 0)
+  ChoiceForm := CreateCustomForm(ScaleX(520), ScaleY(190), False, False);
+#else
   ChoiceForm := CreateCustomForm();
+  ChoiceForm.ClientWidth := ScaleX(520);
+  ChoiceForm.ClientHeight := ScaleY(190);
+#endif
   try
     ChoiceForm.Caption := FmtMessage(CustomMessage('UninstallCaption'), ['{#OpaProductName}']);
-    ChoiceForm.ClientWidth := ScaleX(520);
-    ChoiceForm.ClientHeight := ScaleY(190);
     ChoiceForm.Position := poScreenCenter;
 
     Explanation := TNewStaticText.Create(ChoiceForm);
@@ -222,11 +222,36 @@ begin
   DeleteFile(ExpandConstant('{app}\plaintext-risk-acknowledged'));
 end;
 
+function ClearSavedStartupFlags(): Boolean;
+var
+  SettingsPath: String;
+begin
+  SettingsPath := ExpandConstant('{app}\settings.ini');
+  if not FileExists(SettingsPath) then
+  begin
+    Result := True;
+    Exit;
+  end;
+
+  Result := SetIniString('Startup', 'LoginUnlock', 'false', SettingsPath);
+  if Result then
+  begin
+    Result := SetIniString('Startup', 'ResidentStartup', 'false', SettingsPath);
+  end;
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
-  if (CurUninstallStep = usUninstall) and
-     RemoveKnownDataOnUninstall then
+  if (CurUninstallStep = usUninstall) then
   begin
-    DeleteKnownUserData();
+    if RemoveKnownDataOnUninstall then
+    begin
+      DeleteKnownUserData();
+    end
+    else if not ClearSavedStartupFlags() then
+    begin
+      SuppressibleMsgBox(CustomMessage('StartupResetFailed'), mbError, MB_OK, IDOK);
+      Abort;
+    end;
   end;
 end;
