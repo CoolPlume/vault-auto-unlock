@@ -129,3 +129,19 @@ Draft DMG without publishing the Stable Release or weakening system security.
 - Complete Login Unlock/resident startup at actual OS login, controlled upgrade,
   migration, uninstall branches, and the Gatekeeper first-open flow before any
   macOS Pass Evidence Record is created.
+
+## 00:43 Asia/Shanghai
+
+### Unlock outcome coverage
+
+- The user confirmed the first real test immediately before it ran. The exact
+  official executable's `test --timeout 30` returned exit code `0`; the
+  following sanitized probe saw one visible 1Password window with zero secure
+  fields and zero submit buttons. This is recorded as a successful manual
+  unlock attempt without claiming an unobserved Last Result branch.
+- A second `test --timeout 30` ran while the visible 1Password window remained
+  unlocked. It returned exit code `0`, and the immediate non-sensitive Last
+  Result was `already_unlocked`. No 1Password window text was read.
+- The separate Locked branch still needs a user-initiated lock followed by a
+  fresh test. Login Unlock, controlled upgrade/migration, uninstall, and
+  Gatekeeper first-open gates remain open; the matrix remains unchanged.
