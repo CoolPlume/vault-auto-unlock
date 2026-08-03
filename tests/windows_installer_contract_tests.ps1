@@ -30,6 +30,7 @@ $windowSourcePath = Join-Path $root 'windows\app\MainWindow.xaml.cpp'
 $windowMarkupPath = Join-Path $root 'windows\app\MainWindow.xaml'
 $windowResourcesPath = Join-Path $root 'windows\app\Strings\zh-Hans\Resources.resw'
 $installerLanguagePath = Join-Path $root 'packaging\windows\zh-Hans.issinc'
+$installerFrameworkLanguagePath = Join-Path $root 'packaging\windows\ChineseSimplified.isl'
 foreach ($path in @(
     $installerSourcePath,
     $installerBuildPath,
@@ -47,7 +48,8 @@ foreach ($path in @(
     $windowSourcePath,
     $windowMarkupPath,
     $windowResourcesPath,
-    $installerLanguagePath
+    $installerLanguagePath,
+    $installerFrameworkLanguagePath
 )) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
         throw "Windows installer contract input was not found: $path"
@@ -89,6 +91,7 @@ $windowSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $windowSourcePath
 $windowMarkup = Get-Content -Raw -Encoding UTF8 -LiteralPath $windowMarkupPath
 $windowResources = Get-Content -Raw -Encoding UTF8 -LiteralPath $windowResourcesPath
 $installerLanguage = Get-Content -Raw -Encoding UTF8 -LiteralPath $installerLanguagePath
+$installerFrameworkLanguage = Get-Content -Raw -Encoding UTF8 -LiteralPath $installerFrameworkLanguagePath
 $metadataProps = Get-Content -Raw -Encoding UTF8 -LiteralPath $metadataPropsPath
 [xml]$project = Get-Content -Raw -Encoding UTF8 -LiteralPath $projectPath
 [xml]$manifest = Get-Content -Raw -Encoding UTF8 -LiteralPath $manifestPath
@@ -110,6 +113,8 @@ Assert-Matches $installer ([regex]::Escape('DefaultDirName={localappdata}\Progra
 Assert-NotMatches $installer '(?im)^PrivilegesRequiredOverridesAllowed=' 'privilege override'
 Assert-NotMatches $installer '(?i)commonappdata|commonprograms|commondesktop|programfiles' 'all-users install path'
 Assert-Matches $installer '(?m)^SignedUninstaller=no$' 'explicit unsigned uninstaller'
+Assert-Matches $installer '(?m)^Name: "zhcn"; MessagesFile: "ChineseSimplified\.isl"$' 'repository-owned Simplified Chinese Inno language resource'
+Assert-Matches $installerFrameworkLanguage '(?m)^; \*\*\* Inno Setup version 6\.5\.0\+ Chinese Simplified messages \*\*\*$' 'Inno Setup language resource header'
 Assert-NotMatches $installer '(?im)^SignTool=' 'signing tool configuration'
 Assert-Matches $installer '(?m)^MinVersion=10\.0\.19045$' 'Windows 10 22H2 minimum'
 Assert-Matches $installer 'GetWindowsVersionEx\(Version\);' 'Inno Windows version procedure call'

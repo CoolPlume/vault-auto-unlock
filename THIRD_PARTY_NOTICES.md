@@ -17,7 +17,11 @@ SPDX SBOM:
 The Windows Setup is generated with
 [Inno Setup](https://jrsoftware.org/isinfo.php). Its compiler is a build tool;
 the generated installer includes Inno Setup runtime code under Inno Setup's
-published license and notices.
+published license and notices. The repository also carries the upstream
+user-contributed `ChineseSimplified.isl` translation resource; its upstream
+header credits the translation maintainer and source, and those notices are
+retained so the official build does not depend on a runner's optional language
+installation.
 
 The repository's own source is licensed under the MIT License in `LICENSE`.
 Package-provided license files and the license texts at the linked upstream

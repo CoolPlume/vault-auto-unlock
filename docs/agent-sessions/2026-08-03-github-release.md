@@ -57,3 +57,17 @@ boundary until exact asset acceptance is complete.
 - The old `v1.0.0` tag was retired after confirming no Draft or Stable Release
   existed, then recreated as an annotated tag at `790ba38`. The abandonment
   record now records the completed retirement and replacement source identity.
+
+## 16:43 Asia/Shanghai
+
+### Official workflow follow-up
+
+- Run `30797635663` passed the corrected Windows compiler/toolchain and macOS
+  build, but Inno Setup stopped before asset creation because the runner lacked
+  `ChineseSimplified.isl`.
+- Added the upstream Inno Setup Chinese Simplified language resource under
+  `packaging/windows/ChineseSimplified.isl`, changed the installer to use the
+  repository-owned file, and extended the installer contract and notices.
+- Added `release/evidence/draft-abandonment-20260803-v1.0.0-1.md`; no Draft or
+  asset bytes exist to carry forward. The tag must be retired and recreated
+  again before the next official Draft run.
