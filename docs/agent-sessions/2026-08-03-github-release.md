@@ -159,3 +159,16 @@ boundary until exact asset acceptance is complete.
 - Next entry point: perform the real-host lifecycle procedure against this
   exact DMG only when the acceptance host is ready; retain the Draft while the
   Windows 11 25H2 and repository-security rows remain unresolved.
+
+## 21:41 Asia/Shanghai
+
+### Git transport fallback and reference alignment
+
+- Git Smart HTTP briefly timed out while the GitHub REST API remained
+  available. The already-created local documentation change was uploaded via
+  the Git Database API as an equivalent commit and the remote `main` ref was
+  fast-forwarded without force-updating any history.
+- `git fetch origin main` then retrieved the remote object; local `main` and
+  `origin/main` now both point to `6cdd1c0`. The working tree is clean.
+- No tag, Draft asset, Release state, or source commit was changed by the
+  transport fallback.
