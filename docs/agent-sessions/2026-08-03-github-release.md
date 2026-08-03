@@ -141,3 +141,21 @@ boundary until exact asset acceptance is complete.
 - Next entry point: download the exact Draft assets on the Windows and macOS
   acceptance hosts, run the lifecycle branches, and retain the Draft until all
   required gates pass.
+
+## 21:33 Asia/Shanghai
+
+### Official macOS DMG read-only audit
+
+- Objective: inspect the exact Draft DMG without launching or installing it.
+- Input identity: `VaultAutoUnlock-macOS-arm64-20260803-v1.0.0.dmg`, SHA-256
+  `5ad6b7dbf46cab604d9b054e30dfaf6fa460063254749aa636a883041e0db1b5`.
+- Observed: read-only image verification passed; the bundle is arm64 with
+  bundle id `com.ziruo.vaultautounlock`, semantic version `1.0.0`, and build
+  `20260803.1`. The app has ad-hoc Hardened Runtime signing, no Team ID, and
+  no Developer ID certificate, matching the unsigned distribution decision.
+- Scope boundary: no app launch, `/Applications` copy, Accessibility/TCC
+  change, 1Password interaction, or uninstall operation was performed. The
+  macOS Tahoe lifecycle gate remains `Pending`.
+- Next entry point: perform the real-host lifecycle procedure against this
+  exact DMG only when the acceptance host is ready; retain the Draft while the
+  Windows 11 25H2 and repository-security rows remain unresolved.
