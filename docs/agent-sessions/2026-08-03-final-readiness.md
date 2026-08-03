@@ -89,14 +89,14 @@ Synchronize the committed repository-security evidence to the protected remote
 ### Verification
 
 - Remote `refs/heads/main` now resolves to the equivalent Git Database commit
-  `0c5bdbdcc9bde71b566f1782ca6430fa42080eeb`, whose tree is the committed local
-  tree `07ceea491f6ae4d3ecc5c0cc364783e758ff8ffb`.
+  `0a2edc95cc719c8e5058ca955d22a22ceb0a380e`, whose tree is the committed local
+  tree `a81be23f579bdee98be2579761394fee3abcad8b`.
 - Final ruleset API readback reports `active` and `bypass_actors: []`.
 - The strict gate with the exact five assets still reports only macOS Tahoe
   lifecycle `Pending` and Windows 11 25H2 x64 lifecycle `Fail`.
 
 ### Remaining work and next entry point
 
-Materialize the equivalent remote commit in the local refs, rerun the strict
-gate from that clean checkout, and report the two real-host blockers. Do not
-publish the Draft or move `v1.0.0`.
+Local refs now point to the equivalent remote commit and the clean-checkout
+strict gate has been rerun. The two real-host blockers remain; do not publish
+the Draft or move `v1.0.0`.
