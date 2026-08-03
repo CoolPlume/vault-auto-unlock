@@ -21,7 +21,7 @@ five downloaded Draft assets.
 
 | Gate | Status | Current evidence or required action |
 | --- | --- | --- |
-| Canonical metadata | Source | `release/release.json` and its checked-in Xcode/MSBuild projections agree on the intentionally stale candidate `20260801 (1.0.0)`. Do not advance it before Draft-preparation authorization. After authorization, select the actual Asia/Shanghai Publish Date, regenerate projections, rebuild both platforms from one commit, and rerun all gates. |
+| Canonical metadata | Source | `release/release.json` and its checked-in Xcode/MSBuild projections agree on the authorized candidate `20260803 (1.0.0)`. The official tag build, exact assets, and all candidate-dependent gates must use this identity. |
 | Clean tracked-source audit | Pending | This workspace is not a Git worktree. A full-tree audit correctly rejects the user-owned root `settings.ini`, `last-status.txt`, old executable/object outputs, and a personal evidence path; do not read or delete them. Run `scripts/audit_source_tree.py --tracked` only against the proposed public Git tree. |
 | Automated source and contract checks | Source | Local Python contract tests, the 180-key macOS localization catalog contract, macOS release-trust fixture checks, and 11 macOS CMake Release/CTest checks pass. Windows PowerShell/MSVC/Inno checks and an official same-commit run have not executed here; local/static results are not runtime `Pass`. |
 | Localization and disabled update seam | Source | macOS String Catalog coverage, Windows `.resw`/`x:Uid`, Win32 pre-XAML/resident/version-warning resources, and the Inno zh-Hans resource are statically audited. The disabled update provider has no I/O. Exact-artifact UI/runtime checks remain pending. |
@@ -39,10 +39,9 @@ five downloaded Draft assets.
 Known Windows failure evidence:
 `release/evidence/windows-resident-lifecycle-20260731.md`.
 
-The current `20260801` Publish Date is intentionally stale until authorized
-Draft preparation. Once that authorization exists, update `release/release.json`
-to the actual Publish Date, rebuild both platforms from one commit, regenerate
-checksums/SBOMs/attestations, and repeat every required acceptance gate.
+The authorized candidate Publish Date is `20260803`. Build both platforms from
+the immutable `v1.0.0` source tag, regenerate checksums/SBOMs/attestations, and
+repeat every required acceptance gate against the exact Draft assets.
 Published immutable assets are never replaced; a fix uses a new semantic
 version.
 

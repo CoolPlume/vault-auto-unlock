@@ -1,0 +1,42 @@
+# GitHub release preparation
+
+## 16:10 Asia/Shanghai
+
+### Objective
+
+Prepare the authorized `1.0.0` dual-platform candidate for the public GitHub
+repository using Git version control, while preserving the Draft-only release
+boundary until exact asset acceptance is complete.
+
+### Confirmed decisions
+
+- Repository identity is `CoolPlume/vault-auto-unlock`.
+- The candidate Publish Date is `20260803` in Asia/Shanghai.
+- Both platforms use Semantic Version `1.0.0` and the canonical tag `v1.0.0`.
+- Distribution remains unsigned: Windows Setup is unsigned and macOS is
+  arm64, ad-hoc/Hardened Runtime only, without Developer ID or notarization.
+- Historical Windows failure evidence remains retained; local Windows evidence
+  does not replace exact Draft acceptance.
+
+### Files changed
+
+- Updated `release/release.json`, generated release projections, the release
+  matrix, release notes, readiness guidance, build instructions, and the
+  Windows acceptance runbook to the `20260803` candidate.
+- Added this public-safe session record.
+
+### Verification
+
+- Release metadata projection check passed.
+- Python contract suite passed: 46 tests.
+- Tracked source audit passed: 376 paths.
+- No GitHub tag, Draft, or Stable Release exists yet for this candidate.
+
+### Remaining work
+
+- Commit and push the candidate metadata.
+- Create and push the immutable `v1.0.0` tag.
+- Dispatch the pinned GitHub Actions workflow and inspect its official five-asset
+  Draft, checksums, SBOMs, and provenance.
+- Run exact-Draft macOS Tahoe and Windows 11 25H2 lifecycle acceptance, commit
+  redacted Pass Evidence Records, and only then consider Stable Publish.

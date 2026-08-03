@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "release": {
     "semanticVersion": "1.0.0",
-    "publishDate": "20260801",
+    "publishDate": "20260803",
     "gitTag": "v1.0.0",
-    "repository": null,
+    "repository": "CoolPlume/vault-auto-unlock",
     "sourceCommit": null,
     "workflowRun": null,
     "timezone": "Asia/Shanghai"
@@ -12,25 +12,25 @@
   "artifacts": [
     {
       "role": "windows-installer",
-      "name": "VaultAutoUnlock-Windows-x64-20260801-v1.0.0-Setup.exe",
+      "name": "VaultAutoUnlock-Windows-x64-20260803-v1.0.0-Setup.exe",
       "sha256": null,
       "provenance": null
     },
     {
       "role": "macos-dmg",
-      "name": "VaultAutoUnlock-macOS-arm64-20260801-v1.0.0.dmg",
+      "name": "VaultAutoUnlock-macOS-arm64-20260803-v1.0.0.dmg",
       "sha256": null,
       "provenance": null
     },
     {
       "role": "windows-sbom",
-      "name": "VaultAutoUnlock-Windows-x64-20260801-v1.0.0.spdx.json",
+      "name": "VaultAutoUnlock-Windows-x64-20260803-v1.0.0.spdx.json",
       "sha256": null,
       "provenance": null
     },
     {
       "role": "macos-sbom",
-      "name": "VaultAutoUnlock-macOS-arm64-20260801-v1.0.0.spdx.json",
+      "name": "VaultAutoUnlock-macOS-arm64-20260803-v1.0.0.spdx.json",
       "sha256": null,
       "provenance": null
     },
@@ -48,7 +48,7 @@
       "status": "Source",
       "host": "local-mac",
       "evidence": ["release/release.json", "release/ReleaseMetadata.xcconfig", "release/ReleaseMetadata.props"],
-      "notes": "Canonical metadata and generated projections validate locally. The checked-in 20260801 candidate is intentionally stale until the first human authorization point; select the actual intended Asia/Shanghai Publish Date before the official build, then rebuild and revalidate both platforms."
+      "notes": "Canonical metadata and generated projections validate locally for the authorized 20260803 Asia/Shanghai candidate. The official tag build and exact-artifact acceptance remain required."
     },
     {
       "id": "clean-source-audit",

@@ -9,11 +9,10 @@ Asia/Shanghai. Both binaries embed it before human acceptance. If the Draft is
 not published on that calendar date, update the value, rebuild both artifacts,
 and repeat every required release gate.
 
-The checked-in `20260801` value is intentionally stale while no authorized
-Draft preparation is under way. Do not advance it merely because the calendar
-has moved. After the first human authorization point, select the actual
-intended Publish Date, regenerate the projections, rebuild both artifacts from
-one commit, and restart candidate-dependent acceptance.
+The authorized candidate Publish Date is `20260803` in Asia/Shanghai. Both
+platform projections and the official workflow must use this value. If the
+Draft is not published on that calendar date, abandon the unpublished
+candidate and rebuild with a new Publish Date before acceptance.
 
 If an artifact-affecting value changes after a Draft exists, do not use the
 normal Draft updater to move its tag or replace its asset set. First create a

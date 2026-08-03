@@ -4,7 +4,7 @@
 Windows 重定向修复和 Windows 发布生命周期。它不会创建 GitHub 仓库、Tag、
 Draft 或 Stable Release，也不会修改 Windows 安全策略。
 
-当前候选的 Publish Date `20260801` 已经过期。因此本手册执行的是本地诊断和
+当前候选的 Publish Date 为 `20260803`。本手册先执行本地诊断和
 验收准备，不是 Stable 发布授权。实际 Draft 产物准备好后，必须用同一套步骤
 重新执行精确 Draft 验收。
 
@@ -447,8 +447,9 @@ release/VERIFICATION_MATRIX.json, and
 
 Do not read, copy, delete, or modify the repository-root settings.ini or
 last-status.txt. Do not create or modify GitHub repositories, tags, Drafts,
-Releases, workflow runs, or remote security settings. Do not change the stale
-Publish Date unless the user separately authorizes official Draft preparation.
+Releases, workflow runs, or remote security settings. Do not change the candidate
+Publish Date after the canonical tag or Draft exists; a date change requires the
+documented abandonment and rebuild flow.
 
 Run sections 1-3 of the Windows 11 25H2 acceptance runbook first: build Release,
 run the launch-routing smoke, then run ResidentActivation and the full Resident
