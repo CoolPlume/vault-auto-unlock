@@ -61,3 +61,42 @@ abandonment records, and exact official asset identity.
 - Resume macOS GUI acceptance only after the user manually unlocks the host.
 - Use a real Windows 11 25H2 x64 host for exact-Draft Setup acceptance; the
   current ARM64 Parallels VM cannot satisfy that evidence target.
+
+## 2026-08-03T22:58:00+08:00 Protected main synchronization
+
+### Objective
+
+Synchronize the committed repository-security evidence to the protected remote
+`main` without force push or tag movement, while preserving the final ruleset.
+
+### Confirmed decisions
+
+- The active `main-protection` ruleset correctly rejected a direct owner ref
+  update because changes must be made through a pull request.
+- GitHub Free does not support the `evaluate` enforcement mode. A repository
+  role bypass was therefore enabled only for one owner-controlled,
+  `force=false` fast-forward ref update, then removed immediately.
+- The final ruleset is active, requires one approving PR review and resolved
+  review threads, blocks deletion and non-fast-forward updates, and has an
+  empty bypass actor list.
+- The `v1.0.0` tag was not changed.
+
+### Changed files
+
+- `release/evidence/remote-repository-security-settings-20260803.md`
+- This session record
+
+### Verification
+
+- Remote `refs/heads/main` now resolves to the equivalent Git Database commit
+  `0c5bdbdcc9bde71b566f1782ca6430fa42080eeb`, whose tree is the committed local
+  tree `07ceea491f6ae4d3ecc5c0cc364783e758ff8ffb`.
+- Final ruleset API readback reports `active` and `bypass_actors: []`.
+- The strict gate with the exact five assets still reports only macOS Tahoe
+  lifecycle `Pending` and Windows 11 25H2 x64 lifecycle `Fail`.
+
+### Remaining work and next entry point
+
+Materialize the equivalent remote commit in the local refs, rerun the strict
+gate from that clean checkout, and report the two real-host blockers. Do not
+publish the Draft or move `v1.0.0`.
