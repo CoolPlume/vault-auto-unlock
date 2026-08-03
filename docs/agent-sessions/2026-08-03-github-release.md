@@ -106,3 +106,9 @@ boundary until exact asset acceptance is complete.
 - The five-file clean asset directory passed `sha256sum --check SHA256SUMS.txt`.
 - The local Python contract suite passed 46 tests; metadata projections, tracked-source audit, matrix validation, and all three new evidence records passed.
 - The strict gate remains intentionally blocked by the lifecycle/security rows and could not reverify GitHub attestations or Draft state because this Mac has no authenticated `gh` session. The prior authenticated Draft inspection remains recorded as the source of the attestation reference.
+
+### Remote security audit follow-up
+
+- Read-only GitHub checks report Private Vulnerability Reporting disabled, `main` unprotected, and no repository ruleset. The committed Dependabot workflow configuration is present; other security-alert and branch-protection endpoints require authenticated access.
+- The old CodeQL failure on commit `a761e112` failed inside both production-build steps and included a public GitHub 503 annotation on Windows. It is not evidence against current commit `dfeddc6`; the new CodeQL run was still in progress during this session.
+- No remote security setting was changed without authenticated owner access.

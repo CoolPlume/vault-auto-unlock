@@ -144,7 +144,7 @@
       "status": "Pending",
       "host": null,
       "evidence": [],
-      "notes": "After explicit repository initialization, enable and record Private Vulnerability Reporting, Secret scanning/Push protection, Dependabot, partial CodeQL coverage, immutable releases, locked inputs, least-privilege permissions, unsigned disclosure, checksums, SBOMs, and provenance. Stable Publish still needs its separate human authorization."
+      "notes": "Remote audit confirms Private Vulnerability Reporting is disabled, main is unprotected, and no repository ruleset is configured. Dependabot configuration is committed, but Secret scanning/Push protection, Dependabot security updates, code scanning, immutable releases, locked inputs, and least-privilege settings require an authenticated owner operation and public evidence before Stable Publish."
     }
   ]
 }
