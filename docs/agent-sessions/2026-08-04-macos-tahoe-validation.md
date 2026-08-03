@@ -145,3 +145,18 @@ Draft DMG without publishing the Stable Release or weakening system security.
 - The separate Locked branch still needs a user-initiated lock followed by a
   fresh test. Login Unlock, controlled upgrade/migration, uninstall, and
   Gatekeeper first-open gates remain open; the matrix remains unchanged.
+
+## 00:49 Asia/Shanghai
+
+### Locked branch
+
+- After the user locked 1Password without entering a password, the sanitized
+  probe observed one visible window, one secure field, one compatible target,
+  and no readable field content.
+- The exact installed official executable ran `test --timeout 30` and returned
+  exit code `0`; the immediate non-sensitive Last Result was `unlock_success`.
+- No 1Password text or password value was read. The Locked -> Unlocked branch
+  is now directly observed on the Tahoe host.
+- The Not Running branch remains. It requires a normal user-initiated quit of
+  1Password; the agent will not force-terminate the password manager because
+  that could discard an unobserved edit.
