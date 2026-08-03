@@ -1,0 +1,91 @@
+# macOS Tahoe exact-Draft validation
+
+## 00:02 Asia/Shanghai
+
+### Objective
+
+Continue real-host acceptance of the exact official Build Sequence 1 macOS
+Draft DMG without publishing the Stable Release or weakening system security.
+
+### Confirmed decisions
+
+- The user explicitly authorized installing and running the official unsigned
+  DMG. This authorization does not extend to changing global Gatekeeper state,
+  resetting TCC, deleting application data, or entering a real credential.
+- The exact official DMG is
+  `VaultAutoUnlock-macOS-arm64-20260803-v1.0.0.dmg`, SHA-256
+  `5ad6b7dbf46cab604d9b054e30dfaf6fa460063254749aa636a883041e0db1b5`.
+- The installed `/Applications` application matches the mounted Draft
+  executable, SHA-256
+  `7c235b8d5ae0c0ef0c196a5ec98c402d180db42cf32a95c79e60bba9f3a02aed`.
+- Existing application data was neither read nor deleted. The Management
+  Window showed that a saved credential is present, but no credential value
+  was inspected or recorded.
+- The lifecycle gate remains `Pending`. In particular, the current host has
+  Gatekeeper assessments disabled and neither the DMG nor installed app has a
+  quarantine attribute, so this run cannot prove the unsigned first-open
+  rejection and Open Anyway flow.
+- The current replacement over pre-existing real data is an informative
+  retention observation, not the required controlled older-version upgrade
+  evidence.
+
+### Changed files
+
+- This session record only.
+
+### Verification
+
+- Host: macOS `26.5.2` build `25F84`, arm64.
+- Installed identity: semantic version `1.0.0`, build `20260803.1`, arm64,
+  bundle ID `com.ziruo.vaultautounlock`.
+- Trust identity: strict deep code-signature verification passed; the app has
+  an ad-hoc Hardened Runtime signature and no Team ID.
+- Stable 1Password sample: `8.12.30` / build `8.12.30`. This is an acceptance
+  sample only, not a general compatibility claim.
+- The installed app launched successfully. Accessibility was `Granted`, and
+  refreshing the permission state kept it `Granted` without restart.
+- Saved Login Unlock and Resident Startup were both off. The application
+  reported the login item as matching settings with no registration present;
+  host inspection found no Vault Auto Unlock background-task registration.
+- With Close Preference set to Ask, closing the Management Window displayed
+  Resident, Exit, and Cancel choices with Remember unchecked.
+- Choosing Resident kept the same process alive as a menu-bar-style UIElement.
+  Opening the installed app from Finder restored the Management Window in the
+  same process. Direct Quit then removed the process within the two-second
+  bound.
+- A separate run chose Exit from the Close Choice and terminated normally.
+- The Uninstall Data Choice was observed to default to removing known data;
+  no uninstall action was started.
+- `probe` completed without an Accessibility error and reported a verified
+  1Password process with no compatible visible unlock target. It did not
+  submit a credential.
+- `spctl --status` reported assessments disabled. Assessment accepted the app
+  only with `override=security disabled`; quarantine metadata was absent from
+  both the exact DMG and installed app.
+- The checked-in verification matrix was not changed: macOS Tahoe remains
+  `Pending`, and Windows 11 25H2 remains the historical `Fail`.
+- The duplicate local Xcode cache app was temporarily removed from Launch
+  Services only to disambiguate UI automation, then restored and registered
+  before the session ended.
+
+### Remaining work and next entry point
+
+- Before real unlock testing, the user must resolve the currently open
+  1Password edit state, then lock and completely quit 1Password. The agent must
+  not decide whether that user-owned edit is saved or discarded.
+- Obtain a genuine quarantined copy of the exact official DMG on a host with
+  Gatekeeper enabled and observe the preferred Open Anyway flow. Do not change
+  global security settings without fresh action-time authorization.
+- Exercise first-time Accessibility authorization and recovery guidance without
+  automated TCC reset.
+- Hand off all real credential entry to the user, then cover Not Running,
+  Locked, Already Unlocked, Manual Unlock, and actual Login Unlock behavior.
+- Complete the real login-item four-state matrix, including actual login-item
+  launches, and the Resident Startup cases.
+- Use controlled synthetic state for fresh installation, older-version
+  replacement upgrade, public-identity migration, and both uninstall data
+  branches. Obtain fresh confirmation immediately before any delete-data
+  uninstall action.
+- Do not create a Pass Evidence Record or update the matrix until every
+  required real-host row passes. Stable Publish remains blocked independently
+  by the Windows lifecycle `Fail`.
