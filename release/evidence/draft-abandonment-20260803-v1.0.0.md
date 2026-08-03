@@ -1,9 +1,9 @@
 # Draft Abandonment Record: 20260803 v1.0.0
 
-- Record status: `Authorized`
+- Record status: `Completed`
 - Record schema: `1`
 - Created at (UTC): `2026-08-03T08:16:00Z`
-- Completed or stopped at (UTC): `Not applicable`
+- Completed or stopped at (UTC): `2026-08-03T08:19:00Z`
 - Repository: `CoolPlume/vault-auto-unlock`
 - Scope: `Unpublished Draft and canonical tag only`
 
@@ -54,11 +54,13 @@
 ## Authorized Outcome
 
 - Draft outcome: `not found`
-- Canonical tag outcome: `Pending retirement`
-- Outcome observed at (UTC): `Not applicable`
+- Canonical tag outcome: `retired and recreated only after retirement`
+- Outcome observed at (UTC): `2026-08-03T08:19:00Z`
 - Stable Release remained unpublished: `yes`
-- Public-safe outcome summary: `Prepared before the authorized tag retirement;
-  no release asset bytes or Draft identity were available to preserve.`
+- Public-safe outcome summary: `The failed tag was deleted after confirming that
+  no Draft or Stable Release existed. A replacement annotated tag with the same
+  canonical text now points to the corrected source commit; no prior asset bytes
+  or exact-artifact evidence were carried forward.`
 
 ## Replacement Release Identity
 
@@ -67,7 +69,7 @@
 - Replacement Build Sequence: `0`
 - Replacement display version: `20260803 (1.0.0)`
 - Replacement canonical tag: `v1.0.0`
-- Replacement source commit: `Pending`
+- Replacement source commit: `790ba38a05795fdc340ae94ddce1581c000edd67`
 - Relationship to the abandoned tag: `Authorized reuse after retirement`
 
 ## Required Clean Rebuild and Acceptance Reset

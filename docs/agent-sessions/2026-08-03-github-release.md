@@ -54,3 +54,6 @@ boundary until exact asset acceptance is complete.
   NuGet-based build and selected the VS2022/SDK26100 `windows-2022` runner.
 - The replacement tag and official Draft must be rebuilt from the corrected
   commit; no previous workflow or local artifact is reusable evidence.
+- The old `v1.0.0` tag was retired after confirming no Draft or Stable Release
+  existed, then recreated as an annotated tag at `790ba38`. The abandonment
+  record now records the completed retirement and replacement source identity.
