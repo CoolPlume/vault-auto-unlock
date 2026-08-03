@@ -86,6 +86,7 @@ typedef NS_ENUM(NSInteger, OPAFrontendCloseDisposition) {
 typedef void (^OPAFrontendStateDidChangeHandler)(OPAFrontendSnapshot *snapshot);
 typedef void (^OPAFrontendShutdownCompletion)(void);
 typedef void (^OPAFrontendPasswordFocusHandler)(void);
+typedef void (^OPAFrontendUninstallDidCompleteHandler)(void);
 typedef void (^OPAFrontendUnlockDidCompleteHandler)(
     BOOL succeeded,
     NSInteger exitCode,
@@ -100,6 +101,7 @@ typedef void (^OPAFrontendUnlockDidCompleteHandler)(
 
 @property(nonatomic, copy, nullable) OPAFrontendStateDidChangeHandler stateDidChange;
 @property(nonatomic, copy, nullable) OPAFrontendPasswordFocusHandler passwordFocusRequested;
+@property(nonatomic, copy, nullable) OPAFrontendUninstallDidCompleteHandler uninstallDidComplete;
 @property(nonatomic, copy, nullable) OPAFrontendUnlockDidCompleteHandler unlockDidComplete;
 
 - (instancetype)initWithFocusPassword:(BOOL)focusPassword;
@@ -146,6 +148,7 @@ typedef void (^OPAFrontendUnlockDidCompleteHandler)(
                                             hasSelection:(BOOL)hasSelection
                                        rememberSelection:(BOOL)rememberSelection;
 - (void)shutdown:(nullable OPAFrontendShutdownCompletion)completion;
+- (void)recordShutdownTimeout;
 
 @end
 

@@ -9,8 +9,8 @@
     <VaultVersionMajor>1</VaultVersionMajor>
     <VaultVersionMinor>0</VaultVersionMinor>
     <VaultVersionPatch>0</VaultVersionPatch>
-    <VaultBuildSequence>0</VaultBuildSequence>
-    <VaultWindowsFileVersion>1.0.0.0</VaultWindowsFileVersion>
+    <VaultBuildSequence>1</VaultBuildSequence>
+    <VaultWindowsFileVersion>1.0.0.1</VaultWindowsFileVersion>
     <VaultPublishDate>20260803</VaultPublishDate>
   </PropertyGroup>
 </Project>

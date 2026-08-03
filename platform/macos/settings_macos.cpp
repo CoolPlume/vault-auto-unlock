@@ -412,6 +412,7 @@ void SanitizeLegacySettingsForAutomaticMigration(
     WipeString(settings.password);
     settings.plaintextRiskAcknowledged = false;
     settings.loginUnlock = false;
+    settings.residentStartup = false;
 }
 
 [[nodiscard]] std::expected<application::StoredSettings, application::Error>

@@ -1,5 +1,9 @@
 # Official assets, checksums, SBOMs, and provenance
 
+Historical evidence: this `Pass` belongs to the abandoned Build Sequence 0
+candidate and is retained for audit history only. It does not satisfy the
+replacement Build Sequence 1 gate.
+
 Gate ID: official-assets-checksum-sbom-provenance
 Status: Pass
 Evidence Target: exact Draft artifact

@@ -1,5 +1,9 @@
 # Official same-commit build
 
+Historical evidence: this `Pass` belongs to the abandoned Build Sequence 0
+candidate and is retained for audit history only. It does not satisfy the
+replacement Build Sequence 1 gate.
+
 Gate ID: official-same-commit-build
 Status: Pass
 Evidence Target: tag/CI

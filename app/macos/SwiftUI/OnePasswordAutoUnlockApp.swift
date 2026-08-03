@@ -19,6 +19,7 @@ final class FrontendModel: ObservableObject {
     @Published var showPlaintextRiskAcknowledgement = false
     @Published var retainDataDuringUninstall = false
     @Published private(set) var uninstallSummary = ""
+    @Published private(set) var uninstallSucceeded = false
     @Published var showUninstallResult = false
 
     private var applyingSnapshot = false
@@ -83,7 +84,14 @@ final class FrontendModel: ObservableObject {
     func prepareUninstall() {
         let result = bridge.prepareUninstallRetainingData(retainDataDuringUninstall)
         uninstallSummary = result.summary
+        uninstallSucceeded = result.succeeded
         showUninstallResult = true
+    }
+
+    func completeSuccessfulUninstallPreparation() {
+        guard uninstallSucceeded else { return }
+        uninstallSucceeded = false
+        bridge.uninstallDidComplete?()
     }
 
     func clearCredential() {
@@ -448,8 +456,10 @@ private struct DiagnosticsView: View {
                 Button("准备卸载…", systemImage: "shippingbox.and.arrow.backward") {
                     confirmUninstallPreparation = true
                 }
-                .disabled(model.snapshot.unlockRunning || model.snapshot.dirty)
-                Text("macOS 不允许应用自行移除辅助功能授权。准备完成后，请在“系统设置 > 隐私与安全性 > 辅助功能”中手动移除 Vault Auto Unlock，再退出应用并从“应用程序”移到废纸篓。")
+                .disabled(model.snapshot.unlockRunning ||
+                          model.snapshot.probeRunning ||
+                          model.snapshot.dirty)
+                Text("macOS 不允许应用自行移除辅助功能授权。准备成功后，确认结果会自动打开“应用程序”并退出 Vault Auto Unlock；请将应用移到废纸篓，并在“系统设置 > 隐私与安全性 > 辅助功能”中手动移除授权。")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 HStack {
@@ -477,7 +487,13 @@ private struct DiagnosticsView: View {
                 Button("取消", role: .cancel) {}
             }
         .alert("卸载准备结果", isPresented: $model.showUninstallResult) {
-            Button("好") {}
+            if model.uninstallSucceeded {
+                Button("打开应用程序并退出") {
+                    model.completeSuccessfulUninstallPreparation()
+                }
+            } else {
+                Button("好") {}
+            }
         } message: {
             Text(model.uninstallSummary)
         }

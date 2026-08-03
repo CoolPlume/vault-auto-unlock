@@ -3,6 +3,7 @@
 
 #import "app/macos/application_runtime_macos.h"
 #import "application/error.h"
+#import "application/lifecycle/uninstall_preparation.h"
 #import "domain/settings.h"
 #import "domain/unlock_state.h"
 #import "entrypoints/cli/cli_contract.h"
@@ -16,6 +17,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <string>
@@ -443,6 +445,7 @@ OPAFrontendCloseDisposition CloseDispositionValue(
 
 @implementation OPAFrontendBridge {
     std::unique_ptr<opa::macos::MacApplicationRuntime> _runtime;
+    std::function<void()> _shutdownTimeoutRecorder;
     BOOL _draftReplacesCredential;
 }
 
@@ -450,6 +453,7 @@ OPAFrontendCloseDisposition CloseDispositionValue(
     self = [super init];
     if (self != nil) {
         _runtime = std::make_unique<opa::macos::MacApplicationRuntime>();
+        _shutdownTimeoutRecorder = _runtime->makeShutdownTimeoutRecorder();
         __weak OPAFrontendBridge* weakSelf = self;
         _runtime->session().setEffectSink(
             [weakSelf](opa::management::ManagementEffect effect) {
@@ -854,10 +858,22 @@ OPAFrontendCloseDisposition CloseDispositionValue(
         return result;
     }
     const auto& state = _runtime->session().state();
+    if (!opa::application::CanBeginUninstallPreparation(
+            state.probeRunning, state.unlockRunning)) {
+        result.summary = OPA_LOCALIZED(
+            @"请等待当前操作完成，再准备卸载；未删除任何应用数据。");
+        [self emitSnapshot];
+        return result;
+    }
     if (state.dirty) {
         result.summary = OPA_LOCALIZED(@"请先保存或放弃未保存的修改，再准备卸载。");
         return result;
     }
+
+    // Invalidate any completion that races this main-thread boundary. The
+    // operation host may finish cancellation later, but its generation is no
+    // longer current and therefore cannot write Last Result after removal.
+    _runtime->session().cancelAll();
 
     if (state.settingsExist && state.settingsUsable) {
         opa::domain::AppSettings settings = state.savedSettings;
@@ -866,7 +882,7 @@ OPAFrontendCloseDisposition CloseDispositionValue(
         _runtime->session().updateDraft(settings);
         const auto saved = _runtime->session().saveAndApply(settings);
         WipeString(settings.password);
-        if (!saved) {
+        if (!opa::application::CanProceedWithUninstallAfterStartupReset(saved)) {
             result.summary = OPA_LOCALIZED(@"无法关闭登录启动行为；未删除任何应用数据。");
             [self emitSnapshot];
             return result;
@@ -878,6 +894,14 @@ OPAFrontendCloseDisposition CloseDispositionValue(
             [self emitSnapshot];
             return result;
         }
+    }
+
+    if (!opa::application::CanRetainApplicationDataAfterInvalidSettings(
+            state.settingsExist, state.settingsUsable, retainData != NO)) {
+        result.summary = OPA_LOCALIZED(
+            @"已关闭登录项，但设置文件无法解析，无法安全保留应用数据；未删除任何应用数据。");
+        [self emitSnapshot];
+        return result;
     }
 
     auto removal = opa::macos::RemoveKnownApplicationData(
@@ -999,6 +1023,12 @@ OPAFrontendCloseDisposition CloseDispositionValue(
             completionCopy();
         }
     });
+}
+
+- (void)recordShutdownTimeout {
+    if (_shutdownTimeoutRecorder) {
+        _shutdownTimeoutRecorder();
+    }
 }
 
 @end

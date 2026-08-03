@@ -11,6 +11,7 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "release-draft.yml"
+CODEQL_WORKFLOW = ROOT / ".github" / "workflows" / "codeql.yml"
 METADATA_MODULE = ROOT / "scripts" / "release_metadata.py"
 
 
@@ -58,6 +59,8 @@ class ReleaseWorkflowContractTests(unittest.TestCase):
 
         self.assertIn("must run from the canonical tag", validator_text)
         self.assertIn("--verify-tag", upsert_text)
+        self.assertIn("refusing to overwrite existing Draft assets", upsert_text)
+        self.assertNotIn("--clobber", upsert_text)
         self.assertNotRegex(upsert_text, r"(?m)^\s*git\s+(?:push|tag)\b")
 
         accepted = subprocess.run(
@@ -112,6 +115,53 @@ class ReleaseWorkflowContractTests(unittest.TestCase):
         self.assertIn("--platform macOS-arm64", text)
         self.assertIn("git rev-parse HEAD", text)
         self.assertIn("needs.metadata.outputs.source_commit", text)
+
+
+class CodeQLWorkflowContractTests(unittest.TestCase):
+    def test_macos_manual_build_uses_single_language_matrix(self) -> None:
+        text = CODEQL_WORKFLOW.read_text(encoding="utf-8")
+        macos_job = re.search(
+            r"(?ms)^  macos-language:\n(?P<body>.*?)(?=^  [\w-]+:\n|\Z)",
+            text,
+        )
+        self.assertIsNotNone(macos_job)
+        assert macos_job is not None
+        body = macos_job.group("body")
+
+        self.assertNotRegex(
+            text,
+            r"(?m)^\s*languages:\s*['\"]?"
+            r"(?:cpp\s*,\s*swift|swift\s*,\s*cpp)['\"]?\s*(?:#.*)?$",
+        )
+        self.assertEqual(
+            re.findall(r"(?m)^\s+- language:\s*(cpp|swift)\s*$", body),
+            ["cpp", "swift"],
+        )
+        self.assertIn("languages: ${{ matrix.language }}", body)
+        self.assertIn("build-mode: manual", body)
+
+    def test_macos_matrix_has_unique_categories_and_specific_text(self) -> None:
+        text = CODEQL_WORKFLOW.read_text(encoding="utf-8")
+        categories = re.findall(
+            r"(?m)^\s+category:\s*(/language:(?:cpp|swift)/platform:macos-arm64)\s*$",
+            text,
+        )
+
+        self.assertCountEqual(
+            categories,
+            [
+                "/language:cpp/platform:macos-arm64",
+                "/language:swift/platform:macos-arm64",
+            ],
+        )
+        self.assertEqual(len(categories), len(set(categories)))
+        self.assertIn("name: macOS arm64 ${{ matrix.display_name }}", text)
+        self.assertIn("name: Analyze macOS ${{ matrix.display_name }}", text)
+        self.assertIn("category: ${{ matrix.category }}", text)
+        self.assertIn(
+            "production macOS arm64 ${{ matrix.display_name }}",
+            text,
+        )
 
 
 class SourceAuditContractTests(unittest.TestCase):

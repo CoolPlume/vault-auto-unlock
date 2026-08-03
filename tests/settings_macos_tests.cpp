@@ -125,6 +125,7 @@ bool TestLegacyApplicationSettingsMigrateOnceAndRemainAuthoritative() {
     opa::domain::AppSettings expected = source;
     expected.password.clear();
     expected.loginUnlock = false;
+    expected.residentStartup = false;
     expected.plaintextRiskAcknowledged = false;
     bool ok = Expect(loaded.has_value(), "load legacy application settings") &&
         Expect(loaded->exists, "migrated settings exist") &&
@@ -135,14 +136,14 @@ bool TestLegacyApplicationSettingsMigrateOnceAndRemainAuthoritative() {
             loaded->value.password.empty(),
             "automatic migration never imports the legacy password") &&
         Expect(
-            !loaded->value.loginUnlock,
-            "automatic migration never enables login unlock") &&
+            !loaded->value.loginUnlock &&
+                !loaded->value.residentStartup,
+            "automatic migration disables both startup behaviors") &&
         Expect(
-            loaded->value.residentStartup &&
-                loaded->value.loginDelaySeconds == source.loginDelaySeconds &&
+            loaded->value.loginDelaySeconds == source.loginDelaySeconds &&
                 loaded->value.unlockTimeoutSeconds == source.unlockTimeoutSeconds &&
                 loaded->value.closePreference == source.closePreference,
-            "automatic migration preserves non-sensitive preferences") &&
+            "automatic migration preserves other non-sensitive preferences") &&
         Expect(
             ReadFile(locations.settingsFile).find("full-settings-password") ==
                 std::string::npos,

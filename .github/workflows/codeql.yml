@@ -70,13 +70,23 @@ jobs:
           language database and remain separate review/audit surfaces.
           "@ >> $env:GITHUB_STEP_SUMMARY
 
-  macos-cpp-swift:
-    name: macOS arm64 C/C++ and Swift
+  macos-language:
+    name: macOS arm64 ${{ matrix.display_name }}
     runs-on: macos-26
     timeout-minutes: 90
     permissions:
       contents: read
       security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: cpp
+            display_name: C/C++ and Objective-C++
+            category: /language:cpp/platform:macos-arm64
+          - language: swift
+            display_name: Swift
+            category: /language:swift/platform:macos-arm64
     steps:
       - name: Check out source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -95,7 +105,7 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@f205ea1c3313d32999d8d6a48b4f6530d4437b38 # v4
         with:
-          languages: cpp,swift
+          languages: ${{ matrix.language }}
           build-mode: manual
 
       - name: Read canonical Publish Date
@@ -115,17 +125,18 @@ jobs:
             --expected-publish-date "${{ steps.metadata.outputs.publish_date }}" \
             --output-dir "$RUNNER_TEMP/codeql-release"
 
-      - name: Analyze macOS C/C++ and Swift
+      - name: Analyze macOS ${{ matrix.display_name }}
         uses: github/codeql-action/analyze@f205ea1c3313d32999d8d6a48b4f6530d4437b38 # v4
         with:
-          category: /languages:cpp-swift/platform:macos-arm64
+          category: ${{ matrix.category }}
 
       - name: Record declared coverage
         shell: bash
         run: |
           cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
           ### CodeQL coverage
-          This job traces the production macOS arm64 C/C++/Objective-C++ and
-          Swift build. Shell scripts, project resources, and other unsupported
-          languages remain separate review/audit surfaces.
+          This job traces the production macOS arm64 ${{ matrix.display_name }}
+          build in a single-language CodeQL database. Shell scripts, project
+          resources, and other unsupported languages remain separate
+          review/audit surfaces.
           EOF

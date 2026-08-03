@@ -65,6 +65,10 @@ if release_json=$(gh release view "$tag" \
   }
 
   mapfile -t existing_names < <(jq -r '.assets[].name' <<<"$release_json" | sort)
+  if ((${#existing_names[@]} != 0)); then
+    echo "refusing to overwrite existing Draft assets. Preserve a redacted abandonment record and retire the unpublished Draft before rebuilding; asset bytes are immutable within a candidate." >&2
+    exit 65
+  fi
   mapfile -t sorted_expected < <(printf '%s\n' "${expected_names[@]}" | sort)
   for existing_name in "${existing_names[@]}"; do
     if ! printf '%s\n' "${sorted_expected[@]}" | grep -Fqx -- "$existing_name"; then
@@ -93,8 +97,7 @@ else
 fi
 
 gh release upload "$tag" "${assets[@]}" \
-  --repo "$repository" \
-  --clobber
+  --repo "$repository"
 
 verified_json=$(gh release view "$tag" \
   --repo "$repository" \

@@ -2,6 +2,7 @@
 #include "application/capabilities.h"
 #include "application/error.h"
 #include "application/lifecycle/application_lifecycle.h"
+#include "application/lifecycle/uninstall_preparation.h"
 #include "application/settings/settings_codec.h"
 #include "application/unlock_service.h"
 #include "application/update/stable_update_provider.h"
@@ -2042,6 +2043,42 @@ void TestStableCliContract() {
     CHECK(opa::cli::ExitCode(UnlockOutcome::Unlocked) == 0);
 }
 
+void TestUninstallRequiresStartupResetWithoutDrift() {
+    using opa::application::CanBeginUninstallPreparation;
+    using opa::application::CanProceedWithUninstallAfterStartupReset;
+    using opa::application::CanRetainApplicationDataAfterInvalidSettings;
+    using opa::application::Error;
+    using opa::application::ErrorCode;
+    using opa::application::SaveAndApplyResult;
+
+    CHECK(CanBeginUninstallPreparation(false, false));
+    CHECK(!CanBeginUninstallPreparation(true, false));
+    CHECK(!CanBeginUninstallPreparation(false, true));
+    CHECK(!CanBeginUninstallPreparation(true, true));
+
+    std::expected<SaveAndApplyResult, Error> reset = SaveAndApplyResult{};
+    CHECK(CanProceedWithUninstallAfterStartupReset(reset));
+
+    reset->startupError = Error{
+        ErrorCode::StartupRegistration,
+        "startup_reset_failed",
+        1};
+    CHECK(!CanProceedWithUninstallAfterStartupReset(reset));
+
+    const std::expected<SaveAndApplyResult, Error> saveFailed =
+        std::unexpected(Error{ErrorCode::SettingsIo, "settings_save_failed", 2});
+    CHECK(!CanProceedWithUninstallAfterStartupReset(saveFailed));
+
+    CHECK(CanRetainApplicationDataAfterInvalidSettings(
+        false, false, true));
+    CHECK(CanRetainApplicationDataAfterInvalidSettings(
+        true, true, true));
+    CHECK(!CanRetainApplicationDataAfterInvalidSettings(
+        true, false, true));
+    CHECK(CanRetainApplicationDataAfterInvalidSettings(
+        true, false, false));
+}
+
 }  // namespace
 
 int main() {
@@ -2078,6 +2115,7 @@ int main() {
     TestApplicationLifecycleOwnsSurfacePresence();
     TestPresentationContract();
     TestStableCliContract();
+    TestUninstallRequiresStartupResetWithoutDrift();
 
     if (failures != 0) {
         std::cerr << failures << " test(s) failed\n";

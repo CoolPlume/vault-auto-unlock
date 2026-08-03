@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <atomic>
 #include <cstdlib>
+#include <functional>
 #include <memory>
 #include <string>
 #include <utility>
@@ -113,6 +114,8 @@ void ShowBackgroundNotification(
 
 - (instancetype)initWithOptions:(opa::macos::ManagementWindowOptions)options;
 - (int)exitCode;
+- (void)installEventHandlers;
+- (void)configureInitialMode;
 - (void)showManagementWindow:(id)sender;
 - (void)showResidentSurface;
 - (void)updateResidentSurface;
@@ -120,6 +123,7 @@ void ShowBackgroundNotification(
 - (void)stopApplicationWithCode:(int)code;
 - (void)beginCloseFlowForDirectQuit:(BOOL)directQuit;
 - (void)beginApplicationShutdown;
+- (void)completeUninstallPreparation;
 - (void)showAboutPanel:(id)sender;
 
 @end
@@ -131,6 +135,7 @@ void ShowBackgroundNotification(
     std::unique_ptr<opa::macos::MacResidentSurface> _residentSurface;
     BOOL _shutdownStarted;
     BOOL _shutdownDrained;
+    BOOL _initialModeConfigured;
     BOOL _startupSequenceActive;
     BOOL _closeFlowActive;
     BOOL _exitConfirmed;
@@ -199,21 +204,35 @@ void ShowBackgroundNotification(
                         });
                 }
             };
+        _bridge.uninstallDidComplete = ^{
+            [weakSelf completeUninstallPreparation];
+        };
     }
     return self;
 }
 
 - (void)dealloc {
     [NSDistributedNotificationCenter.defaultCenter removeObserver:self];
+    [NSAppleEventManager.sharedAppleEventManager
+        removeEventHandlerForEventClass:kCoreEventClass
+                              andEventID:kAEOpenApplication];
 }
 
 - (int)exitCode {
     return _exitCode;
 }
 
+- (void)installEventHandlers {
+    [NSAppleEventManager.sharedAppleEventManager
+        setEventHandler:self
+            andSelector:@selector(handleOpenApplication:withReplyEvent:)
+          forEventClass:kCoreEventClass
+             andEventID:kAEOpenApplication];
+}
+
 - (void)applicationWillFinishLaunching:(NSNotification*)notification {
     static_cast<void>(notification);
-    [NSApp setActivationPolicy:NSApplicationActivationPolicyRegular];
+    [NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];
     NSString* iconPath = [NSBundle.mainBundle pathForResource:@"AppIcon"
                                                        ofType:@"icns"];
     if (iconPath != nil) {
@@ -242,6 +261,42 @@ void ShowBackgroundNotification(
 
 - (void)applicationDidFinishLaunching:(NSNotification*)notification {
     static_cast<void>(notification);
+    __weak OPASwiftUIApplicationDelegate* weakSelf = self;
+    dispatch_after(
+        dispatch_time(
+            DISPATCH_TIME_NOW,
+            static_cast<int64_t>(150 * NSEC_PER_MSEC)),
+        dispatch_get_main_queue(), ^{
+            [weakSelf configureInitialMode];
+        });
+}
+
+- (void)handleOpenApplication:(NSAppleEventDescriptor*)event
+               withReplyEvent:(NSAppleEventDescriptor*)reply {
+    static_cast<void>(reply);
+    if (_shutdownStarted) {
+        return;
+    }
+    const BOOL loginItem =
+        _options.detectLoginItemLaunch &&
+        [event paramDescriptorForKeyword:keyAELaunchedAsLogInItem] != nil;
+    if (loginItem) {
+        _options.startupMode = true;
+    }
+    if (!_initialModeConfigured) {
+        [self configureInitialMode];
+    } else if (loginItem) {
+        [self beginStartupSequence];
+    } else {
+        [self showManagementWindow:nil];
+    }
+}
+
+- (void)configureInitialMode {
+    if (_initialModeConfigured || _shutdownStarted) {
+        return;
+    }
+    _initialModeConfigured = YES;
     [_bridge load];
     if (_options.startupMode) {
         [self beginStartupSequence];
@@ -478,6 +533,14 @@ void ShowBackgroundNotification(
     [NSApp terminate:self];
 }
 
+- (void)completeUninstallPreparation {
+    if (_shutdownStarted) {
+        return;
+    }
+    [_bridge openApplicationsFolder];
+    [self stopApplicationWithCode:0];
+}
+
 - (void)beginApplicationShutdown {
     if (_shutdownStarted) {
         return;
@@ -492,8 +555,24 @@ void ShowBackgroundNotification(
     const auto deadline = std::make_shared<std::atomic_bool>(false);
     _shutdownDeadline = deadline;
     const int forcedExitCode = _exitCode;
+    OPAFrontendBridge* bridge = _bridge;
+    const std::function<void()> recordShutdownTimeout = [bridge] {
+        [bridge recordShutdownTimeout];
+    };
+    const dispatch_time_t statusAttemptDeadline = dispatch_time(
+        DISPATCH_TIME_NOW,
+        static_cast<int64_t>(2 * NSEC_PER_SEC - 10 * NSEC_PER_MSEC));
+    const dispatch_time_t shutdownDeadline =
+        dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC);
     dispatch_after(
-        dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC),
+        statusAttemptDeadline,
+        dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+            if (!deadline->load(std::memory_order_acquire)) {
+                recordShutdownTimeout();
+            }
+        });
+    dispatch_after(
+        shutdownDeadline,
         dispatch_get_global_queue(QOS_CLASS_USER_INTERACTIVE, 0), ^{
             if (!deadline->exchange(true, std::memory_order_acq_rel)) {
                 std::_Exit(forcedExitCode);
@@ -694,6 +773,7 @@ int RunManagementApplication(const ManagementWindowOptions& options) {
         NSApplication* application = NSApplication.sharedApplication;
         OPASwiftUIApplicationDelegate* delegate =
             [[OPASwiftUIApplicationDelegate alloc] initWithOptions:options];
+        [delegate installEventHandlers];
         application.delegate = delegate;
         [application run];
         return delegate.exitCode;

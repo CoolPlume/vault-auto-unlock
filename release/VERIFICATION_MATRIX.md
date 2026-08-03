@@ -1,16 +1,17 @@
 # Release Verification Matrix
 
 `VERIFICATION_MATRIX.json` is the machine-readable, versioned record for the
-`1.0.0` candidate. It is tied to the canonical Release Metadata, the eventual
+`1.0.0` Build Sequence 1 candidate. It is tied to the canonical Release Metadata, the eventual
 tag and commit, exact asset hashes, workflow run, host, and evidence paths.
 The values `Pass`, `Source`, `Pending`, `Fail`, and `Untested` are intentionally
 not interchangeable. `Source` proves an implementation or static contract;
 only `Pass` satisfies a required Stable Release gate.
 
 The public repository owner is recorded as `CoolPlume/vault-auto-unlock`. The
-official `v1.0.0` Draft and its exact five-asset identity are recorded in the
-matrix; the Draft remains unpublished until the real-host and repository
-security gates pass.
+prior Build Sequence 0 Draft was retired under its preserved Draft Abandonment
+Record. The matrix
+intentionally has no active source commit, workflow, hashes,
+or provenance until the replacement official Draft is built and inspected.
 
 Each gate has one Evidence Target:
 

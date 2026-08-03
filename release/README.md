@@ -24,8 +24,12 @@ gate result. This is never allowed after Stable Publish.
 
 `buildSequence` is `0` for the first candidate and `1` for the first same-day
 rebuild (`0 -> 1`). Increment it once per additional candidate; do not skip
-the first rebuild to `.2`. The user-visible version remains `YYYYMMDD (x.y.z)`;
-platform build metadata records the sequence.
+the first rebuild to `.2`. The current replacement uses `1` because the prior
+Build Sequence 0 workflow was abandoned after its official Draft assets were
+found to predate required fixes; it did not produce a published Release or
+immutable asset that could consume the replacement sequence. The user-visible
+version remains `YYYYMMDD (x.y.z)`; platform build metadata records the
+sequence.
 
 An unpublished Draft, its canonical tag, and its public asset names may be
 reused only after a public-safe [Draft Abandonment Record](templates/draft-abandonment-record.md)

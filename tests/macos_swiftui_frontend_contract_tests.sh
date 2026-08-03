@@ -45,6 +45,21 @@ forbid_text() {
     fi
 }
 
+require_order() {
+    local file=$1
+    local first=$2
+    local second=$3
+    local first_line=''
+    local second_line=''
+    first_line=$(grep -Fn "$first" "$file" | tail -n 1 | cut -d: -f1 || true)
+    second_line=$(grep -Fn "$second" "$file" | tail -n 1 | cut -d: -f1 || true)
+    if [[ -z "$first_line" || -z "$second_line" || "$first_line" -ge "$second_line" ]]; then
+        printf 'SwiftUI frontend contract has invalid order: %s before %s.\n' \
+            "$first" "$second" >&2
+        exit 1
+    fi
+}
+
 metadata_value() {
 	local wanted=$1
 	local key=''
@@ -113,11 +128,31 @@ require_text "$BRIDGE_HEADER" 'OPAFrontendUnlockDidCompleteHandler' 'typed unloc
 require_text "$BRIDGE_HEADER" 'acknowledgePlaintextRisk' 'the plaintext acknowledgement seam'
 require_text "$BRIDGE_HEADER" 'prepareUninstallRetainingData' 'the uninstall preparation seam'
 require_text "$BRIDGE_HEADER" 'openApplicationsFolder' 'the Applications handoff seam'
+require_text "$BRIDGE_HEADER" 'OPAFrontendUninstallDidCompleteHandler' \
+	'the typed successful-uninstall lifecycle handoff'
+require_text "$BRIDGE_HEADER" 'recordShutdownTimeout' \
+	'the bounded-shutdown timeout recorder seam'
 require_text "$BRIDGE_IMPL" 'session().updateDraft' 'Shared Application Backend draft ownership'
 require_text "$BRIDGE_IMPL" 'session().markDraftInvalid' 'confirmation-aware draft validation'
 require_text "$BRIDGE_IMPL" 'session().decideClose' 'backend-owned Close Choice decisions'
 require_text "$BRIDGE_IMPL" 'RecordPlaintextRiskAcknowledgement' 'the persisted acknowledgement marker'
 require_text "$BRIDGE_IMPL" 'RemoveKnownApplicationData' 'known-only app-data removal'
+require_text "$BRIDGE_IMPL" 'CanProceedWithUninstallAfterStartupReset(saved)' \
+	'the fail-closed uninstall startup-reset decision'
+require_text "$BRIDGE_IMPL" 'CanBeginUninstallPreparation' \
+	'the fail-closed guard for running management operations'
+require_text "$BRIDGE_IMPL" 'state.probeRunning, state.unlockRunning' \
+	'the probe and unlock state inputs to the uninstall guard'
+require_text "$BRIDGE_IMPL" '请等待当前操作完成' \
+	'the localized active-operation uninstall failure'
+require_text "$BRIDGE_IMPL" 'session().cancelAll()' \
+	'the generation invalidation before known-data removal'
+require_text "$BRIDGE_IMPL" 'CanRetainApplicationDataAfterInvalidSettings' \
+	'the fail-closed invalid-settings retain guard'
+require_text "$BRIDGE_IMPL" '已关闭登录项，但设置文件无法解析' \
+	'the startup-disabled invalid-settings retain failure'
+require_text "$BRIDGE_IMPL" 'makeShutdownTimeoutRecorder' \
+	'the private timeout recorder capture'
 require_text "$BRIDGE_IMPL" 'LastResultText(state.lastResult)' 'localized Last Result presentation'
 require_text "$BRIDGE_HEADER" 'uiSmokeTestMode' 'visible isolated smoke state'
 require_text "$BRIDGE_IMPL" 'IsMacUiSmokeTestMode' 'isolated bridge action guards'
@@ -156,9 +191,39 @@ require_text "$STARTUP" '@"com.ziruo.vaultautounlock"' 'the canonical startup id
 require_text "$UNLOCK" 'ui_smoke_isolated' 'blocked credential submission'
 require_text "$HOST" 'UNNotificationPresentationOptionNone' 'blocked queued smoke notifications'
 
+require_text "$HOST" 'setEventHandler:self' 'the Open Application Apple Event handler'
+require_text "$HOST" 'keyAELaunchedAsLogInItem' 'the Login Item Apple Event marker'
+require_text "$HOST" '_options.detectLoginItemLaunch &&' \
+	'the implicit-launch detection guard'
+require_text "$HOST" '[self configureInitialMode]' \
+	'the Apple Event ordering before initial startup planning'
+require_text "$HOST" '[delegate installEventHandlers]' \
+	'the pre-run Apple Event handler installation'
+require_text "$HOST" 'removeEventHandlerForEventClass:kCoreEventClass' \
+	'the Open Application Apple Event handler cleanup'
 require_text "$HOST" 'PlanStartup(startupSettings)' 'shared four-state startup planning'
 require_text "$HOST" 'startLoginUnlockAndExitWhenComplete' 'Login Unlock completion policy'
 require_text "$HOST" 'startResidentUnlock' 'Resident Surface unlock origin'
+require_text "$SWIFT" 'completeSuccessfulUninstallPreparation' \
+	'the successful uninstall result acknowledgement'
+require_text "$SWIFT" 'bridge.uninstallDidComplete?()' \
+	'the typed successful-uninstall lifecycle request'
+require_text "$HOST" '[_bridge openApplicationsFolder]' \
+	'the automatic Applications handoff after successful preparation'
+require_text "$HOST" '[self stopApplicationWithCode:0]' \
+	'the bounded successful-uninstall shutdown path'
+require_text "$HOST" 'recordShutdownTimeout();' \
+	'the bounded-shutdown timeout write'
+require_order "$HOST" '[_bridge openApplicationsFolder];' \
+	'[self stopApplicationWithCode:0];'
+require_order "$HOST" 'recordShutdownTimeout();' \
+	'std::_Exit(forcedExitCode);'
+require_order "$BRIDGE_IMPL" \
+	'CanProceedWithUninstallAfterStartupReset(saved)' \
+	'RemoveKnownApplicationData'
+require_order "$BRIDGE_IMPL" \
+	'disableStartupForUninstall()' \
+	'CanRetainApplicationDataAfterInvalidSettings'
 require_text "$HOST" 'saveDraft' 'unsaved-change save handling'
 require_text "$HOST" 'discardDraft' 'unsaved-change discard handling'
 require_text "$HOST" 'OPAFrontendCloseDisposition' 'typed close disposition handling'
