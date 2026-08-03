@@ -78,21 +78,26 @@ function Assert-NotMatches {
     }
 }
 
-$installer = Get-Content -Raw -Encoding UTF8 -LiteralPath $installerSourcePath
-$installerBuild = Get-Content -Raw -Encoding UTF8 -LiteralPath $installerBuildPath
-$unsignedNotice = Get-Content -Raw -Encoding UTF8 -LiteralPath $unsignedNoticePath
-$resource = Get-Content -Raw -Encoding UTF8 -LiteralPath $resourcePath
-$build = Get-Content -Raw -Encoding UTF8 -LiteralPath $buildPath
-$settingsSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $settingsSourcePath
-$servicesSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $servicesSourcePath
-$secureStorageSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $secureStorageSourcePath
-$bridgeSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $bridgeSourcePath
-$windowSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $windowSourcePath
-$windowMarkup = Get-Content -Raw -Encoding UTF8 -LiteralPath $windowMarkupPath
-$windowResources = Get-Content -Raw -Encoding UTF8 -LiteralPath $windowResourcesPath
-$installerLanguage = Get-Content -Raw -Encoding UTF8 -LiteralPath $installerLanguagePath
-$installerFrameworkLanguage = Get-Content -Raw -Encoding UTF8 -LiteralPath $installerFrameworkLanguagePath
-$metadataProps = Get-Content -Raw -Encoding UTF8 -LiteralPath $metadataPropsPath
+function Read-NormalizedText {
+    param([Parameter(Mandatory)] [string]$Path)
+    return (Get-Content -Raw -Encoding UTF8 -LiteralPath $Path) -replace '\r\n?', "`n"
+}
+
+$installer = Read-NormalizedText $installerSourcePath
+$installerBuild = Read-NormalizedText $installerBuildPath
+$unsignedNotice = Read-NormalizedText $unsignedNoticePath
+$resource = Read-NormalizedText $resourcePath
+$build = Read-NormalizedText $buildPath
+$settingsSource = Read-NormalizedText $settingsSourcePath
+$servicesSource = Read-NormalizedText $servicesSourcePath
+$secureStorageSource = Read-NormalizedText $secureStorageSourcePath
+$bridgeSource = Read-NormalizedText $bridgeSourcePath
+$windowSource = Read-NormalizedText $windowSourcePath
+$windowMarkup = Read-NormalizedText $windowMarkupPath
+$windowResources = Read-NormalizedText $windowResourcesPath
+$installerLanguage = Read-NormalizedText $installerLanguagePath
+$installerFrameworkLanguage = Read-NormalizedText $installerFrameworkLanguagePath
+$metadataProps = Read-NormalizedText $metadataPropsPath
 [xml]$project = Get-Content -Raw -Encoding UTF8 -LiteralPath $projectPath
 [xml]$manifest = Get-Content -Raw -Encoding UTF8 -LiteralPath $manifestPath
 $metadata = Get-Content -Raw -Encoding UTF8 -LiteralPath $metadataPath |
@@ -275,7 +280,7 @@ Assert-Matches $windowSource 'ConfirmPlaintextRiskIfNeeded[\s\S]+RecordPlaintext
 
 $secretPattern = '(?i)-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|github_pat_[A-Za-z0-9_]+|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|(?m)^\s*(?:token|secret|password)\s*=\s*[^\s;]+'
 foreach ($packagingPath in @($installerSourcePath, $installerBuildPath, $unsignedNoticePath)) {
-    $content = Get-Content -Raw -Encoding UTF8 -LiteralPath $packagingPath
+    $content = Read-NormalizedText $packagingPath
     Assert-NotMatches $content $secretPattern "secret-like material in $packagingPath"
 }
 

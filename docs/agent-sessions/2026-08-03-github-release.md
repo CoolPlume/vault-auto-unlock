@@ -74,3 +74,15 @@ boundary until exact asset acceptance is complete.
 - The second failed candidate tag was retired after confirming no Draft or
   Stable Release existed, then recreated at `50a86ca` with the vendored
   language resource. Its abandonment record now records the completed reset.
+
+## 17:02 Asia/Shanghai
+
+### Official workflow follow-up
+
+- Run `30798952871` completed the Windows application build, shared tests, and
+  Inno compiler, but the installer contract rejected line-anchored checks on
+  the runner's CRLF checkout. No Draft or asset bytes exist to carry forward.
+- Updated `tests/windows_installer_contract_tests.ps1` to normalize text line
+  endings before evaluating platform-independent contracts.
+- Added `release/evidence/draft-abandonment-20260803-v1.0.0-2.md`; the current
+  tag must be retired and recreated again before the next official Draft run.
