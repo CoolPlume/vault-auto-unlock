@@ -9,9 +9,9 @@ only `Pass` satisfies a required Stable Release gate.
 
 The public repository owner is recorded as `CoolPlume/vault-auto-unlock`. The
 prior Build Sequence 0 Draft was retired under its preserved Draft Abandonment
-Record. The matrix
-intentionally has no active source commit, workflow, hashes,
-or provenance until the replacement official Draft is built and inspected.
+Record. The active Build Sequence 1 matrix records source commit `fbe1050`,
+workflow `30816143097`, five official asset hashes, and attestation
+`38573746`; real-host lifecycle and repository-security rows remain open.
 
 Each gate has one Evidence Target:
 
