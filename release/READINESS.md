@@ -10,7 +10,8 @@ were required. Its identity and completed retirement outcome remain in a Draft
 Abandonment Record. Build Sequence 1 now has an official Draft, verified tag/CI
 and asset evidence, and Pass records for metadata, contracts, localization,
 update seam, and deterministic platform gates; real-host lifecycle acceptance
-and repository ruleset verification remain open.
+remains open, while repository security settings and the main ruleset are now
+owner-authenticated and evidenced.
 
 Release preparation has two separate human approvals: one for repository
 initialization, canonical tag push, and Draft creation; a second, independent
@@ -36,8 +37,8 @@ five downloaded Draft assets.
 | Windows 11 25H2 x64 acceptance | Fail | Existing Resident Lifecycle smoke did not finish second-instance redirection; a local source fix now follows the Windows App SDK capture-before-registration pattern, but exact Draft Setup acceptance and replacement host evidence have not run. A later exact-Draft `Pass` must link the historical `Fail`, never delete or relabel it. Record the exact observed stable 1Password version/build as an acceptance sample only. |
 | macOS 15 Sequoia | Untested | Warning behavior is required; runtime compatibility testing is intentionally not required. |
 | Windows build 19045-26199 | Untested | Warning behavior is required; runtime compatibility testing is intentionally not required. |
-| Remote repository security settings | Pending | Read-only audit confirms Private Vulnerability Reporting is disabled, `main` is unprotected, and no ruleset is configured. Dependabot configuration is committed; an authenticated owner must enable and record Private Vulnerability Reporting, secret scanning/push protection, security updates, code scanning, immutable releases, and least-privilege branch/input settings before Publish. |
-| Stable Publish | Blocked | The official Draft exists, but macOS Tahoe lifecycle is `Pending`, Windows 11 25H2 lifecycle retains the historical `Fail`, and repository security settings are not verified. Keep the Draft unpublished until those rows pass, the strict gate succeeds from a clean checkout with the five assets, and the Publish Date matches the current Asia/Shanghai date. |
+| Remote repository security settings | Pass | Authenticated owner API evidence confirms Private Vulnerability Reporting, Secret Scanning/Push Protection, Dependabot security updates, immutable releases, read-only default Actions permissions, SHA pinning, a SHA-pinned CodeQL workflow, and active `main-protection` ruleset `20305254` with PR review plus deletion/non-fast-forward protection. Historical unsuccessful CodeQL analyses remain retained. Evidence: `release/evidence/remote-repository-security-settings-20260803.md`. |
+| Stable Publish | Blocked | The official Draft exists, but macOS Tahoe lifecycle is `Pending` and Windows 11 25H2 lifecycle retains the historical `Fail`. Keep the Draft unpublished until those lifecycle rows pass, the strict gate succeeds from a clean checkout with the five assets, and the Publish Date matches the current Asia/Shanghai date. |
 
 Known Windows failure evidence:
 `release/evidence/windows-resident-lifecycle-20260731.md`.

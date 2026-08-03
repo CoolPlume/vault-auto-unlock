@@ -38,6 +38,7 @@ abandonment records, and exact official asset identity.
 - `release/VERIFICATION_MATRIX.json`
 - `release/READINESS.md`
 - Five Pass Evidence Records under `release/evidence/`
+- `release/evidence/remote-repository-security-settings-20260803.md`
 - This session record and the metadata audit record
 
 ## Verification
@@ -46,17 +47,14 @@ abandonment records, and exact official asset identity.
 - macOS arm64 CMake Release build passed; all 11 CTest cases passed.
 - Tracked source audit passed for 391 paths.
 - `python3 scripts/check_release_gate.py` now reports only the two lifecycle
-  gates and remote repository security as blockers.
+  gates as blockers after the remote repository security row was evidenced.
 - Official run `30816143097` metadata, macOS, Windows, and Draft asset jobs all
   completed successfully on the canonical tag.
-- Official Draft DMG digest matches the matrix. Windows Setup download is still
-  completing through an authenticated, resumable transfer and is not treated
-  as verified until its full digest matches.
+- Official Draft DMG and Windows Setup digests match the matrix; the exact
+  five-file asset directory is ready for the strict gate.
 
 ## Unresolved work and next entry point
 
-- Create and verify the authenticated `main` branch ruleset, then add the
-  remote-security Pass Evidence Record and update the security row.
 - Finish the official Setup download and run the strict gate with all five
   exact assets. The Draft must remain unpublished while lifecycle rows are not
   Pass.

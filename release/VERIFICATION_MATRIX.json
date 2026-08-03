@@ -141,10 +141,10 @@
     {
       "id": "remote-repository-security-settings",
       "requiredForStable": true,
-      "status": "Pending",
-      "host": null,
-      "evidence": [],
-      "notes": "Remote audit confirms Private Vulnerability Reporting is disabled, main is unprotected, and no repository ruleset is configured. Dependabot configuration is committed, but Secret scanning/Push protection, Dependabot security updates, code scanning, immutable releases, locked inputs, and least-privilege settings require an authenticated owner operation and public evidence before Stable Publish."
+      "status": "Pass",
+      "host": "Authenticated GitHub owner API audit for CoolPlume/vault-auto-unlock on 2026-08-03",
+      "evidence": ["release/evidence/remote-repository-security-settings-20260803.md"],
+      "notes": "Private Vulnerability Reporting, Secret Scanning/Push Protection, Dependabot security updates, automated security fixes, immutable releases, read-only default Actions permissions, and SHA pinning are enabled. Active main-protection ruleset 20305254 requires PR review and blocks deletion/non-fast-forward updates. Custom CodeQL workflow is SHA-pinned and has no current alerts; historical unsuccessful analyses remain retained and are not claimed as passes."
     }
   ]
 }
