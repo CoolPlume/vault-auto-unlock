@@ -104,3 +104,28 @@ Draft DMG without publishing the Stable Release or weakening system security.
   unchanged. The next action requiring user confirmation is the real manual
   unlock test, which would submit the locally saved password to the local
   1Password process without exposing it in output.
+
+## 00:39 Asia/Shanghai
+
+### Confirmed manual unlock attempt
+
+- The user explicitly confirmed the action immediately before execution.
+- The exact installed official executable ran `test --timeout 30` and returned
+  exit code `0`.
+- A subsequent sanitized `probe` observed one visible 1Password window, zero
+  secure fields, zero submit buttons, and zero compatible locked targets. No
+  window text or credential value was read.
+- Exit code `0` is the success family for the product's `Unlocked` and
+  `AlreadyUnlocked` outcomes. The separate Last Result was intentionally not
+  read before the post-probe, so this run is recorded as a successful manual
+  unlock attempt with the exact outcome branch left unclaimed.
+- The official UI test process was stopped, the duplicate development app was
+  restored and re-registered, and no release matrix or Draft state changed.
+
+### Remaining work
+
+- Capture separate Locked and Already Unlocked observations with a fresh
+  action-time confirmation as needed, without reading 1Password window text.
+- Complete Login Unlock/resident startup at actual OS login, controlled upgrade,
+  migration, uninstall branches, and the Gatekeeper first-open flow before any
+  macOS Pass Evidence Record is created.
