@@ -71,3 +71,6 @@ boundary until exact asset acceptance is complete.
 - Added `release/evidence/draft-abandonment-20260803-v1.0.0-1.md`; no Draft or
   asset bytes exist to carry forward. The tag must be retired and recreated
   again before the next official Draft run.
+- The second failed candidate tag was retired after confirming no Draft or
+  Stable Release existed, then recreated at `50a86ca` with the vendored
+  language resource. Its abandonment record now records the completed reset.
