@@ -168,3 +168,26 @@ verify the remote commit. After that, use the Parallels Windows environment for
 future official-build preparation; do not create a tag, Draft, or Stable
 Release until the date, exact artifacts, macOS acceptance, and release gates
 are explicitly resolved.
+
+## 15:48 Asia/Shanghai
+
+### Git synchronization completed
+
+- Commit `4160feeb98ce6f54cb3f50f4fead146adfdd57df` was created from the
+  reviewed Windows installer fixes, tests, public-safe evidence, and session
+  records.
+- `main` was pushed successfully to
+  `CoolPlume/vault-auto-unlock`; the remote `main` now points to that commit
+  and the local worktree is clean.
+- The remote still has no tag or Release. No Draft or Stable Release was
+  created by this synchronization.
+- Parallels Desktop and CrossOver are installed on the Mac, but no Windows
+  VM/compatibility result is claimed from their presence.
+
+### Remaining work
+
+The candidate Publish Date remains `20260801`; the release matrix still has
+Windows `Fail`, macOS Tahoe `Pending`, and missing official assets/provenance.
+The next release operation requires an explicitly selected current Publish
+Date, a clean tagged source commit, official GitHub Actions artifacts, and the
+remaining exact-artifact acceptance before Stable Publish.
