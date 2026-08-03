@@ -7,8 +7,10 @@ the required release identity and exact-artifact evidence are complete.
 The public repository owner is recorded as `CoolPlume/vault-auto-unlock`. The
 Build Sequence 0 Draft was retired because artifact-affecting lifecycle fixes
 were required. Its identity and completed retirement outcome remain in a Draft
-Abandonment Record. Build Sequence 1 now has an official Draft and verified
-tag/CI and asset evidence; host acceptance and repository security remain open.
+Abandonment Record. Build Sequence 1 now has an official Draft, verified tag/CI
+and asset evidence, and Pass records for metadata, contracts, localization,
+update seam, and deterministic platform gates; real-host lifecycle acceptance
+and repository ruleset verification remain open.
 
 Release preparation has two separate human approvals: one for repository
 initialization, canonical tag push, and Draft creation; a second, independent
@@ -22,12 +24,12 @@ five downloaded Draft assets.
 
 | Gate | Status | Current evidence or required action |
 | --- | --- | --- |
-| Canonical metadata | Source | `release/release.json` and its checked-in Xcode/MSBuild projections agree on the authorized candidate `20260803 (1.0.0)`, which is the identity used by the official tag build and Draft assets. Host acceptance remains required. |
+| Canonical metadata | Pass | Run `30816143097` validated `release/release.json` and its checked-in Xcode/MSBuild projections on the canonical tag. Evidence: `release/evidence/canonical-metadata-20260803.md`. |
 | Clean tracked-source audit | Pass | Build Sequence 1 run `30816143097` completed `scripts/audit_source_tree.py --tracked` in the clean metadata checkout. Evidence: `release/evidence/clean-source-audit-20260803-sequence1.md`. |
-| Automated source and contract checks | Source | The official metadata job ran the Python contract suite; local macOS localization/frontend contracts, focused CMake tests, and SwiftUI arm64 compilation cover the current fixes. Host runtime checks remain outside this source gate, so the row stays `Source`. |
-| Localization and disabled update seam | Source | macOS String Catalog coverage, Windows `.resw`/`x:Uid`, Win32 pre-XAML/resident/version-warning resources, and the Inno zh-Hans resource are statically audited. The disabled update provider has no I/O. Exact-artifact UI/runtime checks remain pending. |
-| macOS pre-15 Unsupported Platform Gate | Source | Deterministic source tests cover rejection before product operations. This may become `Pass` only after the exact official source commit records the platform-gate test result; it is not pre-15 compatibility acceptance. |
-| Windows pre-19045 Unsupported Platform Gate | Source | Deterministic source tests cover rejection before product operations. This may become `Pass` only after the exact official source commit records the platform-gate test result; it is not pre-19045 compatibility acceptance. |
+| Automated source and contract checks | Pass | The official metadata, macOS, and Windows jobs completed their configured checks. Evidence: `release/evidence/automated-contract-tests-20260803.md`. |
+| Localization and disabled update seam | Pass | Exact tag CI passed the resource-bound localization contracts and disabled no-I/O update seam. Evidence: `release/evidence/localization-and-update-seam-20260803.md`. |
+| macOS pre-15 Unsupported Platform Gate | Pass | Exact tag macOS CTest passed the deterministic rejection gate; this is not pre-15 compatibility acceptance. Evidence: `release/evidence/macos-pre-15-unsupported-platform-gate-20260803.md`. |
+| Windows pre-19045 Unsupported Platform Gate | Pass | Exact tag Windows build/test passed the deterministic rejection gate; this is not pre-19045 compatibility acceptance. Evidence: `release/evidence/windows-pre-19045-unsupported-platform-gate-20260803.md`. |
 | GitHub canonical same-commit build | Pass | Run `30816143097` built both platforms and completed the Draft workflow from `v1.0.0` at `fbe105034fcb366383617cbed32df0beac346be7`. Evidence: `release/evidence/official-same-commit-build-20260803-sequence1.md`. |
 | Exact assets, checksums, SBOMs, and provenance | Pass | Draft `364225196` contains the exact five assets. GitHub asset API digests match `SHA256SUMS.txt`; each subject has attestation `38573746`. Evidence: `release/evidence/official-assets-checksum-sbom-provenance-20260803-sequence1.md`. |
 | macOS Tahoe 26 arm64 acceptance | Pending | Must validate the exact downloaded Draft DMG, install/upgrade, Gatekeeper, TCC, real lock/unlock, startup/resident behavior, and both uninstall data choices. Record the exact observed stable 1Password version/build as an acceptance sample only, not a compatibility guarantee. |

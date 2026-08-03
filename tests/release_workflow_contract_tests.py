@@ -116,6 +116,26 @@ class ReleaseWorkflowContractTests(unittest.TestCase):
         self.assertIn("git rev-parse HEAD", text)
         self.assertIn("needs.metadata.outputs.source_commit", text)
 
+    def test_dispatch_and_build_values_cross_shell_through_environment(self) -> None:
+        text = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn(
+            "RELEASE_REQUEST_PUBLISH_DATE: ${{ inputs.publish_date }}", text
+        )
+        self.assertIn(
+            '--expected-publish-date "$RELEASE_REQUEST_PUBLISH_DATE"', text
+        )
+        self.assertNotIn("--expected-publish-date '${{ inputs.publish_date }}'", text)
+        self.assertIn(
+            "EXPECTED_PUBLISH_DATE: ${{ needs.metadata.outputs.publish_date }}", text
+        )
+        self.assertIn("-ExpectedPublishDate $env:EXPECTED_PUBLISH_DATE", text)
+        self.assertIn(
+            '--expected-publish-date "$EXPECTED_PUBLISH_DATE"', text
+        )
+        self.assertNotIn(
+            "-ExpectedPublishDate '${{ needs.metadata.outputs.publish_date }}'", text
+        )
+
 
 class CodeQLWorkflowContractTests(unittest.TestCase):
     def test_macos_manual_build_uses_single_language_matrix(self) -> None:

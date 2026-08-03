@@ -39,14 +39,20 @@ jobs:
       - name: Validate release metadata and request
         id: release
         shell: bash
+        env:
+          RELEASE_REQUEST_PUBLISH_DATE: ${{ inputs.publish_date }}
+          RELEASE_REQUEST_REF_TYPE: ${{ github.ref_type }}
+          RELEASE_REQUEST_REF_NAME: ${{ github.ref_name }}
+          RELEASE_REQUEST_REPOSITORY: ${{ github.repository }}
+          RELEASE_REQUEST_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
           python3 scripts/github/validate_release_request.py \
-            --expected-publish-date '${{ inputs.publish_date }}' \
-            --github-ref-type '${{ github.ref_type }}' \
-            --github-ref-name '${{ github.ref_name }}' \
-            --github-repository '${{ github.repository }}' \
-            --default-branch '${{ github.event.repository.default_branch }}' \
+            --expected-publish-date "$RELEASE_REQUEST_PUBLISH_DATE" \
+            --github-ref-type "$RELEASE_REQUEST_REF_TYPE" \
+            --github-ref-name "$RELEASE_REQUEST_REF_NAME" \
+            --github-repository "$RELEASE_REQUEST_REPOSITORY" \
+            --default-branch "$RELEASE_REQUEST_DEFAULT_BRANCH" \
             --github-output "$GITHUB_OUTPUT"
           python3 scripts/release_metadata.py \
             --check-xcconfig release/ReleaseMetadata.xcconfig \
@@ -96,6 +102,9 @@ jobs:
 
       - name: Build unsigned current-user Setup and Windows SBOM
         shell: pwsh
+        env:
+          EXPECTED_PUBLISH_DATE: ${{ needs.metadata.outputs.publish_date }}
+          WINDOWS_SBOM_NAME: ${{ needs.metadata.outputs.windows_sbom_name }}
         run: |
           $releaseDirectory = Join-Path $env:RUNNER_TEMP 'windows-release'
           New-Item -ItemType Directory -Path $releaseDirectory -Force | Out-Null
@@ -103,7 +112,7 @@ jobs:
             -ExecutionPolicy Bypass `
             -File .\packaging\windows\build_installer.ps1 `
             -SkipApplicationBuild `
-            -ExpectedPublishDate '${{ needs.metadata.outputs.publish_date }}' `
+            -ExpectedPublishDate $env:EXPECTED_PUBLISH_DATE `
             -OutputPath $releaseDirectory
           if ($LASTEXITCODE -ne 0) {
               throw "Windows installer build failed with exit code $LASTEXITCODE."
@@ -117,7 +126,7 @@ jobs:
             --platform Windows-x64 `
             --metadata release\release.json `
             --nuget-lock windows\packages.lock.json `
-            --output (Join-Path $releaseDirectory '${{ needs.metadata.outputs.windows_sbom_name }}')
+            --output (Join-Path $releaseDirectory $env:WINDOWS_SBOM_NAME)
           if ($LASTEXITCODE -ne 0) {
               throw "Windows SBOM generation failed with exit code $LASTEXITCODE."
           }
@@ -166,15 +175,19 @@ jobs:
 
       - name: Build unsigned DMG and macOS SBOM
         shell: bash
+        env:
+          EXPECTED_PUBLISH_DATE: ${{ needs.metadata.outputs.publish_date }}
+          MACOS_ASSET_NAME: ${{ needs.metadata.outputs.macos_asset_name }}
+          MACOS_SBOM_NAME: ${{ needs.metadata.outputs.macos_sbom_name }}
         run: |
           set -euo pipefail
           release_directory="$RUNNER_TEMP/macos-release"
           mkdir -p "$release_directory"
           bash packaging/macos/build_dmg.sh \
-            --expected-publish-date '${{ needs.metadata.outputs.publish_date }}' \
+            --expected-publish-date "$EXPECTED_PUBLISH_DATE" \
             --output-dir "$release_directory"
 
-          dmg="$release_directory/${{ needs.metadata.outputs.macos_asset_name }}"
+          dmg="$release_directory/$MACOS_ASSET_NAME"
           mount_root="$RUNNER_TEMP/macos-sbom-root"
           mkdir -p "$mount_root"
           hdiutil attach "$dmg" -readonly -nobrowse -mountpoint "$mount_root" >/dev/null
@@ -183,7 +196,7 @@ jobs:
             --artifact-root "$mount_root" \
             --platform macOS-arm64 \
             --metadata release/release.json \
-            --output "$release_directory/${{ needs.metadata.outputs.macos_sbom_name }}"
+            --output "$release_directory/$MACOS_SBOM_NAME"
           hdiutil detach "$mount_root" >/dev/null
           trap - EXIT
 

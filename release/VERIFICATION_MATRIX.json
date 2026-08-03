@@ -45,10 +45,10 @@
     {
       "id": "canonical-metadata",
       "requiredForStable": true,
-      "status": "Source",
-      "host": "local-mac",
-      "evidence": ["release/release.json", "release/ReleaseMetadata.xcconfig", "release/ReleaseMetadata.props"],
-      "notes": "Canonical metadata and generated projections validate locally for the authorized 20260803 Asia/Shanghai candidate. The official tag build and five-asset Draft identity are now recorded; host acceptance remains required."
+      "status": "Pass",
+      "host": "GitHub Actions metadata job on canonical v1.0.0 tag",
+      "evidence": ["release/evidence/canonical-metadata-20260803.md"],
+      "notes": "Run 30816143097 validated release.json and its checked-in Xcode/MSBuild projections for the exact source tag and Draft identity."
     },
     {
       "id": "clean-source-audit",
@@ -69,10 +69,10 @@
     {
       "id": "automated-contract-tests",
       "requiredForStable": true,
-      "status": "Source",
-      "host": "local-mac",
-      "evidence": ["tests/release_metadata_tests.py", "tests/release_artifact_scripts_tests.py", "tests/release_gate_tests.py", "tests/release_workflow_contract_tests.py", "tests/windows_localization_contract_tests.py", "tests/macos_localization_catalog_tests.py", "tests/macos_swiftui_frontend_contract_tests.sh", "tests/macos_release_trust_tests.sh"],
-      "notes": "Local Python tests, macOS source contracts, the Release trust fixture, and eleven macOS CTest checks are source/build evidence, not exact Draft runtime acceptance."
+      "status": "Pass",
+      "host": "GitHub Actions metadata and platform build jobs on canonical v1.0.0 tag",
+      "evidence": ["release/evidence/automated-contract-tests-20260803.md"],
+      "notes": "The official metadata, macOS, and Windows jobs completed their configured contract/build tests before assembling the exact Draft assets."
     },
     {
       "id": "official-assets-checksum-sbom-provenance",
@@ -85,26 +85,26 @@
     {
       "id": "localization-and-update-seam",
       "requiredForStable": true,
-      "status": "Source",
-      "host": "local-mac",
-      "evidence": ["app/macos/SwiftUI/Localizable.xcstrings", "windows/app/Strings/zh-Hans/Resources.resw", "platform/windows/app.rc", "packaging/windows/zh-Hans.issinc", "tests/windows_localization_contract_tests.py", "application/update/stable_update_provider.cpp"],
-      "notes": "Static resource-bound UI and disabled update-provider audits pass; exact-artifact UI/runtime checks remain pending."
+      "status": "Pass",
+      "host": "GitHub Actions metadata and platform build jobs on canonical v1.0.0 tag",
+      "evidence": ["release/evidence/localization-and-update-seam-20260803.md"],
+      "notes": "The exact tag workflow passed the resource-bound localization contracts and the disabled no-I/O update seam before producing the Draft assets."
     },
     {
       "id": "macos-pre-15-unsupported-platform-gate",
       "requiredForStable": true,
-      "status": "Source",
-      "host": "local-mac",
-      "evidence": ["tests/macos_compatibility_tests.mm", "platform/macos/macos_compatibility.mm"],
-      "notes": "The deterministic macOS pre-15 Unsupported Platform Gate is covered by local source tests. Promote only after the exact official source commit records the passing platform-gate test evidence; this is not macOS pre-15 compatibility acceptance."
+      "status": "Pass",
+      "host": "GitHub Actions macOS arm64 build job on canonical v1.0.0 tag",
+      "evidence": ["release/evidence/macos-pre-15-unsupported-platform-gate-20260803.md"],
+      "notes": "The exact tag macOS CTest job passed the deterministic pre-15 rejection gate; this is not compatibility acceptance on macOS versions below the deployment floor."
     },
     {
       "id": "windows-pre-19045-unsupported-platform-gate",
       "requiredForStable": true,
-      "status": "Source",
-      "host": "local-mac",
-      "evidence": ["tests/windows_compatibility_tests.cpp", "platform/windows/windows_compatibility.cpp"],
-      "notes": "The deterministic Windows pre-19045 Unsupported Platform Gate is covered by local source tests. Promote only after the exact official source commit records the passing platform-gate test evidence; this is not Windows pre-19045 compatibility acceptance."
+      "status": "Pass",
+      "host": "GitHub Actions Windows x64 build job on canonical v1.0.0 tag",
+      "evidence": ["release/evidence/windows-pre-19045-unsupported-platform-gate-20260803.md"],
+      "notes": "The exact tag Windows build/test job passed the deterministic pre-19045 rejection gate; this is not compatibility acceptance on Windows versions below the deployment floor."
     },
     {
       "id": "macos-tahoe-26-arm64-lifecycle",
