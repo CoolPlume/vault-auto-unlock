@@ -287,12 +287,11 @@ $vswherePath = $vswhereCandidates |
     Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
     Select-Object -First 1
 if (-not $vswherePath) {
-    throw 'vswhere.exe was not found. Install Visual Studio Community 2026.'
+    throw 'vswhere.exe was not found. Install Visual Studio 2022 or later.'
 }
 
 $requiredComponents = @(
     'Microsoft.VisualStudio.Component.VC.Tools.x86.x64',
-    'Microsoft.VisualStudio.Component.WindowsAppSdkSupport.Cpp',
     'Microsoft.VisualStudio.Component.NuGet',
     'Microsoft.VisualStudio.Component.Windows11SDK.26100',
     'Microsoft.VisualStudio.Component.VC.CMake.Project'
@@ -310,9 +309,9 @@ $visualStudioPath = $vswhereOutput |
     Select-Object -First 1
 if ($vswhereExitCode -ne 0 -or -not $visualStudioPath) {
     throw (
-        'Visual Studio 17 or 18 with C++ tools, C++ WinUI app tools, ' +
-        'NuGet, Windows 11 SDK 26100, and CMake tools was not found. ' +
-        'Install all five components in Visual Studio Installer.'
+        'Visual Studio 2022 or later with C++ tools, NuGet, Windows 11 SDK ' +
+        '26100, and CMake tools was not found. Install the required components ' +
+        'in Visual Studio Installer.'
     )
 }
 $visualStudioPath = $visualStudioPath.Trim()

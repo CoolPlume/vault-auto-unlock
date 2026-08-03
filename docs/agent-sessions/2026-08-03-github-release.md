@@ -40,3 +40,17 @@ boundary until exact asset acceptance is complete.
   Draft, checksums, SBOMs, and provenance.
 - Run exact-Draft macOS Tahoe and Windows 11 25H2 lifecycle acceptance, commit
   redacted Pass Evidence Records, and only then consider Stable Publish.
+
+## 16:16 Asia/Shanghai
+
+### Official workflow follow-up
+
+- Both initial `release-draft.yml` runs reached the macOS build successfully but
+  failed before Windows compilation because the `windows-2025` image did not
+  satisfy the obsolete `WindowsAppSdkSupport.Cpp` vswhere component filter.
+- Added `release/evidence/draft-abandonment-20260803-v1.0.0.md` before retiring
+  the failed unpublished tag candidate. No Draft or release assets existed.
+- Updated `Build.ps1` to require only the toolchain components used by the
+  NuGet-based build and selected the VS2022/SDK26100 `windows-2022` runner.
+- The replacement tag and official Draft must be rebuilt from the corrected
+  commit; no previous workflow or local artifact is reusable evidence.
