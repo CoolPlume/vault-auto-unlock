@@ -6,9 +6,9 @@ the required release identity and exact-artifact evidence are complete.
 
 The public repository owner is recorded as `CoolPlume/vault-auto-unlock`. The
 Build Sequence 0 Draft was retired because artifact-affecting lifecycle fixes
-are required. Its identity and completed retirement outcome remain in a Draft
-Abandonment Record; no exact asset evidence carries into the pending Build
-Sequence 1 candidate.
+were required. Its identity and completed retirement outcome remain in a Draft
+Abandonment Record. Build Sequence 1 now has an official Draft and verified
+tag/CI and asset evidence; host acceptance and repository security remain open.
 
 Release preparation has two separate human approvals: one for repository
 initialization, canonical tag push, and Draft creation; a second, independent
@@ -22,30 +22,28 @@ five downloaded Draft assets.
 
 | Gate | Status | Current evidence or required action |
 | --- | --- | --- |
-| Canonical metadata | Source | `release/release.json` and its checked-in Xcode/MSBuild projections agree on the authorized candidate `20260803 (1.0.0)`. The official tag build, exact assets, and all candidate-dependent gates must use this identity. |
-| Clean tracked-source audit | Pending | The replacement candidate must run `scripts/audit_source_tree.py --tracked` against its recreated canonical tag in a clean GitHub Actions checkout. Build Sequence 0 evidence is historical. |
-| Automated source and contract checks | Source | Local Python contracts, macOS localization and frontend contracts, focused CMake tests, and SwiftUI arm64 compilation cover the current fixes. Windows PowerShell/MSVC/Inno checks and a replacement official same-commit run have not executed; local/static results are not runtime `Pass`. |
+| Canonical metadata | Source | `release/release.json` and its checked-in Xcode/MSBuild projections agree on the authorized candidate `20260803 (1.0.0)`, which is the identity used by the official tag build and Draft assets. Host acceptance remains required. |
+| Clean tracked-source audit | Pass | Build Sequence 1 run `30816143097` completed `scripts/audit_source_tree.py --tracked` in the clean metadata checkout. Evidence: `release/evidence/clean-source-audit-20260803-sequence1.md`. |
+| Automated source and contract checks | Source | The official metadata job ran the Python contract suite; local macOS localization/frontend contracts, focused CMake tests, and SwiftUI arm64 compilation cover the current fixes. Host runtime checks remain outside this source gate, so the row stays `Source`. |
 | Localization and disabled update seam | Source | macOS String Catalog coverage, Windows `.resw`/`x:Uid`, Win32 pre-XAML/resident/version-warning resources, and the Inno zh-Hans resource are statically audited. The disabled update provider has no I/O. Exact-artifact UI/runtime checks remain pending. |
 | macOS pre-15 Unsupported Platform Gate | Source | Deterministic source tests cover rejection before product operations. This may become `Pass` only after the exact official source commit records the platform-gate test result; it is not pre-15 compatibility acceptance. |
 | Windows pre-19045 Unsupported Platform Gate | Source | Deterministic source tests cover rejection before product operations. This may become `Pass` only after the exact official source commit records the platform-gate test result; it is not pre-19045 compatibility acceptance. |
-| GitHub canonical same-commit build | Pending | Build Sequence 1 has not run from the replacement `v1.0.0` tag. Run `30800172331` and its evidence belong only to abandoned Build Sequence 0. |
-| Exact assets, checksums, SBOMs, and provenance | Pending | No Build Sequence 1 Draft assets exist. The prior five hashes and attestation are preserved in `release/evidence/draft-abandonment-20260803-v1.0.0-3.md` and cannot be reused. |
+| GitHub canonical same-commit build | Pass | Run `30816143097` built both platforms and completed the Draft workflow from `v1.0.0` at `fbe105034fcb366383617cbed32df0beac346be7`. Evidence: `release/evidence/official-same-commit-build-20260803-sequence1.md`. |
+| Exact assets, checksums, SBOMs, and provenance | Pass | Draft `364225196` contains the exact five assets. GitHub asset API digests match `SHA256SUMS.txt`; each subject has attestation `38573746`. Evidence: `release/evidence/official-assets-checksum-sbom-provenance-20260803-sequence1.md`. |
 | macOS Tahoe 26 arm64 acceptance | Pending | Must validate the exact downloaded Draft DMG, install/upgrade, Gatekeeper, TCC, real lock/unlock, startup/resident behavior, and both uninstall data choices. Record the exact observed stable 1Password version/build as an acceptance sample only, not a compatibility guarantee. |
 | Windows 11 25H2 x64 acceptance | Fail | Existing Resident Lifecycle smoke did not finish second-instance redirection; a local source fix now follows the Windows App SDK capture-before-registration pattern, but exact Draft Setup acceptance and replacement host evidence have not run. A later exact-Draft `Pass` must link the historical `Fail`, never delete or relabel it. Record the exact observed stable 1Password version/build as an acceptance sample only. |
 | macOS 15 Sequoia | Untested | Warning behavior is required; runtime compatibility testing is intentionally not required. |
 | Windows build 19045-26199 | Untested | Warning behavior is required; runtime compatibility testing is intentionally not required. |
 | Remote repository security settings | Pending | Read-only audit confirms Private Vulnerability Reporting is disabled, `main` is unprotected, and no ruleset is configured. Dependabot configuration is committed; an authenticated owner must enable and record Private Vulnerability Reporting, secret scanning/push protection, security updates, code scanning, immutable releases, and least-privilege branch/input settings before Publish. |
-| Stable Publish | Blocked | The replacement official Draft does not exist, macOS Tahoe lifecycle is `Pending`, Windows 11 25H2 lifecycle retains the historical `Fail`, and repository security settings are not verified. Keep any generated Release as Draft until those rows pass, the strict gate succeeds from a clean checkout, and the Publish Date matches the current Asia/Shanghai date. |
+| Stable Publish | Blocked | The official Draft exists, but macOS Tahoe lifecycle is `Pending`, Windows 11 25H2 lifecycle retains the historical `Fail`, and repository security settings are not verified. Keep the Draft unpublished until those rows pass, the strict gate succeeds from a clean checkout with the five assets, and the Publish Date matches the current Asia/Shanghai date. |
 
 Known Windows failure evidence:
 `release/evidence/windows-resident-lifecycle-20260731.md`.
 
-The candidate Publish Date is `20260803`. The old Draft and tag are now
-observed as unpublished and retired. Recreate `v1.0.0` only for the authorized
-clean Build Sequence 1 source, run the official Draft workflow, and restart
-every candidate-dependent acceptance row. Sequence 1 is intentional: the
-failed Sequence 0 workflow did not create a published Release or immutable
-asset.
+The candidate Publish Date is `20260803`. The old Draft and tag were observed
+as unpublished and retired. The replacement `v1.0.0` tag and official Draft now
+point to Build Sequence 1; lifecycle and security gates still require direct
+acceptance.
 Published immutable assets are never replaced; a fix uses a new semantic
 version.
 

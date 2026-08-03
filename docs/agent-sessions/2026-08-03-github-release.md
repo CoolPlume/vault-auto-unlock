@@ -112,3 +112,32 @@ boundary until exact asset acceptance is complete.
 - Read-only GitHub checks report Private Vulnerability Reporting disabled, `main` unprotected, and no repository ruleset. The committed Dependabot workflow configuration is present; other security-alert and branch-protection endpoints require authenticated access.
 - The old CodeQL failure on commit `a761e112` failed inside both production-build steps and included a public GitHub 503 annotation on Windows. It is not evidence against current commit `dfeddc6`; the new CodeQL run was still in progress during this session.
 - No remote security setting was changed without authenticated owner access.
+
+## 21:23 Asia/Shanghai
+
+### Build Sequence 1 Draft synchronized
+
+- Objective: publish the authorized non-stable Draft candidate to GitHub and
+  record its exact official build identity using Git version control.
+- Confirmed decisions: keep the Release as Draft; preserve the historical
+  Windows lifecycle `Fail`; do not claim macOS Tahoe, Windows replacement
+  lifecycle, or repository-security acceptance without direct evidence.
+- Remote operations: pushed annotated `v1.0.0` to source commit
+  `fbe105034fcb366383617cbed32df0beac346be7` and dispatched
+  `release-draft.yml` with Publish Date `20260803`.
+- Official result: run `30816143097` completed successfully. Draft `364225196`
+  contains exactly the five canonical assets and remains unpublished.
+- Asset identity: GitHub Release asset API digests match `SHA256SUMS.txt`:
+  Windows Setup `1a96dbb3...cac1082d`, macOS DMG `5ad6b7db...e0db1b5`,
+  Windows SBOM `a427e453...34aff18`, macOS SBOM `01a35d02...04ffd9d`, and
+  manifest `193208f7...3044cfa`. GitHub Attestations returns subject evidence
+  `38573746` for all five assets.
+- Changed files: `release/VERIFICATION_MATRIX.json`, `release/READINESS.md`,
+  three Build Sequence 1 evidence records, and this session record.
+- Verification: metadata and workflow checks passed; the replacement tag peels
+  to `fbe105034fcb366383617cbed32df0beac346be7`; historical evidence remains
+  unchanged. The strict final gate is still blocked by lifecycle/security rows
+  and requires a clean checkout plus exact five-asset directory.
+- Next entry point: download the exact Draft assets on the Windows and macOS
+  acceptance hosts, run the lifecycle branches, and retain the Draft until all
+  required gates pass.

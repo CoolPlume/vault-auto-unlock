@@ -5,40 +5,40 @@
     "publishDate": "20260803",
     "gitTag": "v1.0.0",
     "repository": "CoolPlume/vault-auto-unlock",
-    "sourceCommit": null,
-    "workflowRun": null,
+    "sourceCommit": "fbe105034fcb366383617cbed32df0beac346be7",
+    "workflowRun": "https://github.com/CoolPlume/vault-auto-unlock/actions/runs/30816143097",
     "timezone": "Asia/Shanghai"
   },
   "artifacts": [
     {
       "role": "windows-installer",
       "name": "VaultAutoUnlock-Windows-x64-20260803-v1.0.0-Setup.exe",
-      "sha256": null,
-      "provenance": null
+      "sha256": "1a96dbb3bf004a5e3d10c9023b2c0e04d097c7f7daf407b2c7f7f210cac1082d",
+      "provenance": "https://github.com/CoolPlume/vault-auto-unlock/attestations/38573746"
     },
     {
       "role": "macos-dmg",
       "name": "VaultAutoUnlock-macOS-arm64-20260803-v1.0.0.dmg",
-      "sha256": null,
-      "provenance": null
+      "sha256": "5ad6b7dbf46cab604d9b054e30dfaf6fa460063254749aa636a883041e0db1b5",
+      "provenance": "https://github.com/CoolPlume/vault-auto-unlock/attestations/38573746"
     },
     {
       "role": "windows-sbom",
       "name": "VaultAutoUnlock-Windows-x64-20260803-v1.0.0.spdx.json",
-      "sha256": null,
-      "provenance": null
+      "sha256": "a427e453d456c9a03c5ed4a901599e5291325d5517bfa81616da3d33734aff18",
+      "provenance": "https://github.com/CoolPlume/vault-auto-unlock/attestations/38573746"
     },
     {
       "role": "macos-sbom",
       "name": "VaultAutoUnlock-macOS-arm64-20260803-v1.0.0.spdx.json",
-      "sha256": null,
-      "provenance": null
+      "sha256": "01a35d025315bd32c9b348941c31273f0ea22e027d1092856bf1f4f0804ffd9d",
+      "provenance": "https://github.com/CoolPlume/vault-auto-unlock/attestations/38573746"
     },
     {
       "role": "checksums",
       "name": "SHA256SUMS.txt",
-      "sha256": null,
-      "provenance": null
+      "sha256": "193208f7faaf4db65845e6dca9a8bfdc706cf0bfa3837dadd1eff2f073044cfa",
+      "provenance": "https://github.com/CoolPlume/vault-auto-unlock/attestations/38573746"
     }
   ],
   "gates": [
@@ -48,23 +48,23 @@
       "status": "Source",
       "host": "local-mac",
       "evidence": ["release/release.json", "release/ReleaseMetadata.xcconfig", "release/ReleaseMetadata.props"],
-      "notes": "Canonical metadata and generated projections validate locally for the authorized 20260803 Asia/Shanghai candidate. The official tag build and exact-artifact acceptance remain required."
+      "notes": "Canonical metadata and generated projections validate locally for the authorized 20260803 Asia/Shanghai candidate. The official tag build and five-asset Draft identity are now recorded; host acceptance remains required."
     },
     {
       "id": "clean-source-audit",
       "requiredForStable": true,
-      "status": "Pending",
-      "host": null,
-      "evidence": [],
-      "notes": "The Build Sequence 1 replacement candidate requires a new clean tracked-source audit in the official tag workflow. Prior Build Sequence 0 evidence remains historical and is not carried forward."
+      "status": "Pass",
+      "host": "GitHub Actions ubuntu-24.04 metadata job",
+      "evidence": ["release/evidence/clean-source-audit-20260803-sequence1.md"],
+      "notes": "Build Sequence 1 clean checkout completed scripts/audit_source_tree.py --tracked in the official tag workflow. Build Sequence 0 evidence remains historical."
     },
     {
       "id": "official-same-commit-build",
       "requiredForStable": true,
-      "status": "Pending",
-      "host": null,
-      "evidence": [],
-      "notes": "The corrected Build Sequence 1 source has not yet completed the official same-commit Windows, macOS, and Draft workflow. Build Sequence 0 evidence remains historical."
+      "status": "Pass",
+      "host": "GitHub Actions official Draft workflow",
+      "evidence": ["release/evidence/official-same-commit-build-20260803-sequence1.md"],
+      "notes": "Run 30816143097 completed the Windows x64, macOS arm64, SBOM, attestation, and Draft jobs from the replacement v1.0.0 tag at the recorded source commit. Build Sequence 0 evidence remains historical."
     },
     {
       "id": "automated-contract-tests",
@@ -77,10 +77,10 @@
     {
       "id": "official-assets-checksum-sbom-provenance",
       "requiredForStable": true,
-      "status": "Pending",
-      "host": null,
-      "evidence": [],
-      "notes": "No Build Sequence 1 Draft asset set exists yet. Draft 364095249 and its hashes belong to the abandoned Build Sequence 0 candidate and remain historical evidence only."
+      "status": "Pass",
+      "host": "GitHub Draft release asset set 364225196",
+      "evidence": ["release/evidence/official-assets-checksum-sbom-provenance-20260803-sequence1.md"],
+      "notes": "The replacement Draft contains exactly five named assets. GitHub asset digests match SHA256SUMS.txt and each subject has the run attestation 38573746. The Draft remains unpublished; lifecycle acceptance is separate."
     },
     {
       "id": "localization-and-update-seam",
