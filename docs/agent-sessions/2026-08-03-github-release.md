@@ -89,3 +89,20 @@ boundary until exact asset acceptance is complete.
 - The third failed candidate tag was retired after confirming no Draft or
   Stable Release existed, then recreated at `01a3910` with the newline-safe
   installer contract. Its abandonment record now records the completed reset.
+
+## 18:12 Asia/Shanghai
+
+### Official Draft identity recorded
+
+- Objective: synchronize the official `v1.0.0` Draft identity and release evidence to GitHub using Git version control.
+- Confirmed decisions: keep the Draft unpublished; retain the historical Windows `Fail`; do not claim macOS Tahoe or repository-security acceptance without direct evidence.
+- Changed files: `release/VERIFICATION_MATRIX.json`, `release/READINESS.md`, `release/VERIFICATION_MATRIX.md`, and three official Draft evidence records under `release/evidence/`.
+- Verification: source commit `01a391097a204742df25f50282c552c7371c97e4`; workflow `30800172331`; exact five asset digests and `SHA256SUMS.txt` match the Draft snapshot; the recorded attestation reference is `38533785`.
+- Remaining work: macOS Tahoe exact-Draft lifecycle, Windows exact-Draft replacement lifecycle, repository security settings, and a clean-checkout strict gate run with authenticated GitHub CLI.
+- Next entry point: commit and push this verification record, then resume host acceptance when the Mac is unlocked and the Windows environment is available.
+
+### Verification follow-up
+
+- The five-file clean asset directory passed `sha256sum --check SHA256SUMS.txt`.
+- The local Python contract suite passed 46 tests; metadata projections, tracked-source audit, matrix validation, and all three new evidence records passed.
+- The strict gate remains intentionally blocked by the lifecycle/security rows and could not reverify GitHub attestations or Draft state because this Mac has no authenticated `gh` session. The prior authenticated Draft inspection remains recorded as the source of the attestation reference.

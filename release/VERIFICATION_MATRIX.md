@@ -7,9 +7,10 @@ The values `Pass`, `Source`, `Pending`, `Fail`, and `Untested` are intentionally
 not interchangeable. `Source` proves an implementation or static contract;
 only `Pass` satisfies a required Stable Release gate.
 
-The public repository owner must be selected and recorded as
-`owner/vault-auto-unlock` before a canonical tag or Draft exists. Until then,
-the matrix's null repository is honest and no official Draft gate can pass.
+The public repository owner is recorded as `CoolPlume/vault-auto-unlock`. The
+official `v1.0.0` Draft and its exact five-asset identity are recorded in the
+matrix; the Draft remains unpublished until the real-host and repository
+security gates pass.
 
 Each gate has one Evidence Target:
 

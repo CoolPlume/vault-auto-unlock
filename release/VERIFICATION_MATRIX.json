@@ -5,40 +5,40 @@
     "publishDate": "20260803",
     "gitTag": "v1.0.0",
     "repository": "CoolPlume/vault-auto-unlock",
-    "sourceCommit": null,
-    "workflowRun": null,
+    "sourceCommit": "01a391097a204742df25f50282c552c7371c97e4",
+    "workflowRun": "https://github.com/CoolPlume/vault-auto-unlock/actions/runs/30800172331",
     "timezone": "Asia/Shanghai"
   },
   "artifacts": [
     {
       "role": "windows-installer",
       "name": "VaultAutoUnlock-Windows-x64-20260803-v1.0.0-Setup.exe",
-      "sha256": null,
-      "provenance": null
+      "sha256": "da011c675177d9fd4ef4062f4d23de1447a2f809ffc787ac4927881d1ac657c6",
+      "provenance": "https://github.com/CoolPlume/vault-auto-unlock/attestations/38533785"
     },
     {
       "role": "macos-dmg",
       "name": "VaultAutoUnlock-macOS-arm64-20260803-v1.0.0.dmg",
-      "sha256": null,
-      "provenance": null
+      "sha256": "58403b1c26d302aa139c79408a026850f2a97d30a09e54a16cfec239b1ce5c7e",
+      "provenance": "https://github.com/CoolPlume/vault-auto-unlock/attestations/38533785"
     },
     {
       "role": "windows-sbom",
       "name": "VaultAutoUnlock-Windows-x64-20260803-v1.0.0.spdx.json",
-      "sha256": null,
-      "provenance": null
+      "sha256": "1e765762debc1deec42c2379985765f3bd9dec6969ed2fd41ffda29590d4fdc1",
+      "provenance": "https://github.com/CoolPlume/vault-auto-unlock/attestations/38533785"
     },
     {
       "role": "macos-sbom",
       "name": "VaultAutoUnlock-macOS-arm64-20260803-v1.0.0.spdx.json",
-      "sha256": null,
-      "provenance": null
+      "sha256": "37b74a05c2a59a7c5b99ace387cc541e3dde4371d5f5a4798acd34d3bd02a776",
+      "provenance": "https://github.com/CoolPlume/vault-auto-unlock/attestations/38533785"
     },
     {
       "role": "checksums",
       "name": "SHA256SUMS.txt",
-      "sha256": null,
-      "provenance": null
+      "sha256": "3372974257cb1d8374b69c5d96dc1b309cad2ea5db55641609dd25402f662ae9",
+      "provenance": "https://github.com/CoolPlume/vault-auto-unlock/attestations/38533785"
     }
   ],
   "gates": [
@@ -53,18 +53,18 @@
     {
       "id": "clean-source-audit",
       "requiredForStable": true,
-      "status": "Pending",
-      "host": null,
-      "evidence": [],
-      "notes": "This workspace is not a Git worktree and is not an official input. The tracked-source audit must run against a clean public Git checkout without reading or deleting user-owned runtime/build files."
+      "status": "Pass",
+      "host": "GitHub Actions ubuntu-24.04 metadata job",
+      "evidence": ["release/evidence/clean-source-audit-20260803.md"],
+      "notes": "The official metadata job audited the tracked public checkout at the canonical tag. The synchronized Google Drive workspace remains unsuitable for substituting this evidence."
     },
     {
       "id": "official-same-commit-build",
       "requiredForStable": true,
-      "status": "Pending",
-      "host": null,
-      "evidence": [],
-      "notes": "GitHub Actions has not yet produced the exact Windows and macOS assets. The human-selected owner and Draft Creation Authorization are required before the canonical tag can be pushed or a Draft created."
+      "status": "Pass",
+      "host": "GitHub Actions run 30800172331",
+      "evidence": ["release/evidence/official-same-commit-build-20260803.md"],
+      "notes": "The official workflow completed the metadata, macOS arm64, Windows x64, and Draft jobs successfully from source commit 01a391097a204742df25f50282c552c7371c97e4."
     },
     {
       "id": "automated-contract-tests",
@@ -77,10 +77,10 @@
     {
       "id": "official-assets-checksum-sbom-provenance",
       "requiredForStable": true,
-      "status": "Pending",
-      "host": null,
-      "evidence": [],
-      "notes": "Requires all five exact Draft assets, including the external SHA-256 and provenance/attestation for SHA256SUMS.txt; the manifest itself lists the four non-manifest files."
+      "status": "Pass",
+      "host": "GitHub Draft asset set 364095249",
+      "evidence": ["release/evidence/official-assets-checksum-sbom-provenance-20260803.md"],
+      "notes": "All five exact Draft assets were downloaded outside the repository, matched the Draft API digests and SHA256SUMS.txt, and share the recorded GitHub artifact-attestation reference. The manifest lists the four non-manifest files."
     },
     {
       "id": "localization-and-update-seam",
