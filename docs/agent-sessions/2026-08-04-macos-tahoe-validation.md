@@ -541,3 +541,42 @@ Check whether the local Parallels environment can provide the required Windows 1
   then use the exact official Setup and the runbook to replace the historical failure.
 - Stable publication remains blocked until both platform lifecycle rows and the strict
   exact-five-asset gate pass.
+
+## 16:26 Asia/Shanghai
+
+### Objective
+
+Replace the unsupported raw Swift compiler invocation in the CodeQL Swift shard with a
+supported SwiftPM build while preserving production-source coverage.
+
+### Confirmed decisions
+
+- CodeQL run `30890982792` still reports `no-source-code-seen-during-build` for Swift;
+  Windows C++ and macOS C++ remain independent shards.
+- The Swift shard now creates an ephemeral SwiftPM package inside the checkout,
+  copies the production Swift source and bridge declarations byte-for-byte, supplies
+  only a compile-time Objective-C bridge stub, and invokes `swift build --arch arm64`.
+- This CI-only change does not alter product code, Release Metadata, the verification
+  matrix, the Official Draft, the tag, or Stable publication state.
+
+### Changed files
+
+- `.github/workflows/codeql.yml`
+- `tests/release_workflow_contract_tests.py`
+- `docs/agent-sessions/2026-08-04-macos-tahoe-validation.md`
+
+### Verification
+
+- A local SwiftPM reproduction compiled the copied production Swift file and bridge
+  header successfully on arm64 macOS.
+- `python3 -m unittest tests.release_workflow_contract_tests -v`: 8/8 passed.
+- `git diff --check`: passed.
+- The temporary reproduction directory was moved outside the repository and is not
+  tracked.
+
+### Remaining work and next entry point
+
+- Commit and push this workflow change, then inspect the replacement CodeQL Swift
+  Analyze result.
+- Keep Stable publication blocked until macOS Tahoe and Windows 11 25H2 x64 lifecycle
+  rows have exact-Draft real-host Pass evidence and the strict five-asset gate passes.

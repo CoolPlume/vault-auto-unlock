@@ -126,24 +126,78 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "${{ matrix.language }}" == "swift" ]]; then
-            # Swift CodeQL coverage only needs the production Swift source and
-            # its real Objective-C bridge. The full app build also compiles
-            # standard-library facilities such as std::stop_token that this
-            # Xcode 16.4 toolchain does not expose on the macOS 15 runner;
-            # that surface is covered by the C++ shard.
-            sdk_path=$(xcrun --sdk macosx --show-sdk-path)
-            swiftc_path=$(xcrun --find swiftc)
-            mkdir -p "$RUNNER_TEMP/codeql-swift"
-            "$swiftc_path" \
-              -c \
-              -parse-as-library \
-              -module-name VaultAutoUnlockSwiftUI \
-              -target arm64-apple-macos15.0 \
-              -sdk "$sdk_path" \
-              -import-objc-header \
-                app/macos/SwiftUI/OPAFrontendBridge-Bridging-Header.h \
+            # CodeQL's Swift extractor supports SwiftPM builds. The production
+            # Xcode target also compiles C++ facilities such as std::stop_token
+            # that Xcode 16.4 does not expose on this runner, so build a
+            # temporary SwiftPM target containing the production Swift file and
+            # its Objective-C bridge declarations. The source copy is checked
+            # byte-for-byte before the supported `swift build` invocation.
+            swift_package="$GITHUB_WORKSPACE/.codeql-swift"
+            rm -rf "$swift_package"
+            mkdir -p \
+              "$swift_package/Sources/VaultAutoUnlockSwiftUI" \
+              "$swift_package/Sources/OPAFrontendBridge"
+            cp app/macos/SwiftUI/OnePasswordAutoUnlockApp.swift \
+              "$swift_package/Sources/VaultAutoUnlockSwiftUI/"
+            cp app/macos/SwiftUI/OPAFrontendBridge-Bridging-Header.h \
+              "$swift_package/Sources/VaultAutoUnlockSwiftUI/"
+            cp app/macos/SwiftUI/OPAFrontendBridge.h \
+              "$swift_package/Sources/OPAFrontendBridge/"
+            cmp -s \
               app/macos/SwiftUI/OnePasswordAutoUnlockApp.swift \
-              -o "$RUNNER_TEMP/codeql-swift/OnePasswordAutoUnlockApp.o"
+              "$swift_package/Sources/VaultAutoUnlockSwiftUI/OnePasswordAutoUnlockApp.swift"
+            cmp -s \
+              app/macos/SwiftUI/OPAFrontendBridge-Bridging-Header.h \
+              "$swift_package/Sources/VaultAutoUnlockSwiftUI/OPAFrontendBridge-Bridging-Header.h"
+            cmp -s \
+              app/macos/SwiftUI/OPAFrontendBridge.h \
+              "$swift_package/Sources/OPAFrontendBridge/OPAFrontendBridge.h"
+            cat > "$swift_package/Package.swift" <<'EOF'
+            // swift-tools-version: 5.9
+            import PackageDescription
+
+            let package = Package(
+                name: "VaultAutoUnlockSwiftUI",
+                platforms: [.macOS(.v14)],
+                products: [
+                    .library(
+                        name: "VaultAutoUnlockSwiftUI",
+                        targets: ["VaultAutoUnlockSwiftUI"])
+                ],
+                targets: [
+                    .target(
+                        name: "OPAFrontendBridge",
+                        path: "Sources/OPAFrontendBridge",
+                        publicHeadersPath: "."),
+                    .target(
+                        name: "VaultAutoUnlockSwiftUI",
+                        dependencies: ["OPAFrontendBridge"],
+                        path: "Sources/VaultAutoUnlockSwiftUI",
+                        swiftSettings: [
+                            .unsafeFlags([
+                                "-import-objc-header",
+                                "Sources/VaultAutoUnlockSwiftUI/OPAFrontendBridge-Bridging-Header.h"
+                            ])
+                        ])
+                ])
+            EOF
+            cat > "$swift_package/Sources/OPAFrontendBridge/OPAFrontendBridge.m" <<'EOF'
+            #import "OPAFrontendBridge.h"
+
+            @implementation OPAFrontendSnapshot
+            - (id)copyWithZone:(NSZone *)zone { return self; }
+            @end
+
+            @implementation OPAFrontendUninstallResult
+            @end
+
+            @implementation OPAFrontendBridge
+            @end
+            EOF
+            swift build \
+              --package-path "$swift_package" \
+              --arch arm64 \
+              -c release
           else
             bash packaging/macos/build_dmg.sh \
               --expected-publish-date "${{ steps.metadata.outputs.publish_date }}" \
