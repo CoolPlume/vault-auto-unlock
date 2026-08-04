@@ -5,106 +5,122 @@
     "publishDate": "20260804",
     "gitTag": "v1.0.0",
     "repository": "CoolPlume/vault-auto-unlock",
-    "sourceCommit": null,
-    "workflowRun": null,
+    "sourceCommit": "4ac30af919ef455e1642670fae54f1f3d576ad31",
+    "workflowRun": "https://github.com/CoolPlume/vault-auto-unlock/actions/runs/30900259989",
     "timezone": "Asia/Shanghai"
   },
   "artifacts": [
     {
       "role": "windows-installer",
       "name": "VaultAutoUnlock-Windows-x64-20260804-v1.0.0-Setup.exe",
-      "sha256": null,
-      "provenance": null
+      "sha256": "07d02df452e587074ab30a9a41be9b769302c9fb63f968b23a665bfcd1afcfca",
+      "provenance": "https://github.com/CoolPlume/vault-auto-unlock/attestations/38766001"
     },
     {
       "role": "macos-dmg",
       "name": "VaultAutoUnlock-macOS-arm64-20260804-v1.0.0.dmg",
-      "sha256": null,
-      "provenance": null
+      "sha256": "9488469f96abc471929ceb7d2685fa915d0d8af8bd30b0c5f5e6d6cd9ada6478",
+      "provenance": "https://github.com/CoolPlume/vault-auto-unlock/attestations/38766001"
     },
     {
       "role": "windows-sbom",
       "name": "VaultAutoUnlock-Windows-x64-20260804-v1.0.0.spdx.json",
-      "sha256": null,
-      "provenance": null
+      "sha256": "9d57b92ebefe8d93ab96b057f3cd1d285ffdb6b91e0113b86a16762ba46a1b1c",
+      "provenance": "https://github.com/CoolPlume/vault-auto-unlock/attestations/38766001"
     },
     {
       "role": "macos-sbom",
       "name": "VaultAutoUnlock-macOS-arm64-20260804-v1.0.0.spdx.json",
-      "sha256": null,
-      "provenance": null
+      "sha256": "e3041aca8d213a8fe25c38ac99baf38eff5df4a541b84461414a7cf579cb3c71",
+      "provenance": "https://github.com/CoolPlume/vault-auto-unlock/attestations/38766001"
     },
     {
       "role": "checksums",
       "name": "SHA256SUMS.txt",
-      "sha256": null,
-      "provenance": null
+      "sha256": "1fb05872784433cde9abfa404d5e9dc27618e295658ae2c164ecf3fd062942a8",
+      "provenance": "https://github.com/CoolPlume/vault-auto-unlock/attestations/38766001"
     }
   ],
   "gates": [
     {
       "id": "canonical-metadata",
       "requiredForStable": true,
-      "status": "Pending",
-      "host": null,
-      "evidence": [],
-      "notes": "Await the official metadata job on the new canonical v1.0.0 tag; the prior 20260803 result is historical and is not carried forward."
+      "status": "Pass",
+      "host": "GitHub Actions ubuntu-24.04 metadata job in run 30900259989",
+      "evidence": [
+        "release/evidence/canonical-metadata-20260804.md"
+      ],
+      "notes": "The official metadata job passed for 20260804 (1.0.0); the annotated v1.0.0 tag and Draft target resolve to the recorded source commit."
     },
     {
       "id": "clean-source-audit",
       "requiredForStable": true,
-      "status": "Pending",
-      "host": null,
-      "evidence": [],
-      "notes": "Await a clean tracked-source audit for the new candidate; the prior Build Sequence 1 result is historical."
+      "status": "Pass",
+      "host": "GitHub Actions ubuntu-24.04 metadata job in run 30900259989",
+      "evidence": [
+        "release/evidence/clean-source-audit-20260804.md"
+      ],
+      "notes": "The official canonical-tag checkout passed the tracked-source audit before either platform asset was built."
     },
     {
       "id": "official-same-commit-build",
       "requiredForStable": true,
-      "status": "Pending",
-      "host": null,
-      "evidence": [],
-      "notes": "Await the new official Draft workflow and exact source commit; no prior asset or workflow identity is reused."
+      "status": "Pass",
+      "host": "GitHub Actions ubuntu-24.04, Windows-2022 x64, and macOS-26 arm64 in run 30900259989",
+      "evidence": [
+        "release/evidence/official-same-commit-build-20260804.md"
+      ],
+      "notes": "The official workflow built, tested, assembled, attested, and uploaded both platform artifacts and both SBOMs from the same tagged source commit."
     },
     {
       "id": "automated-contract-tests",
       "requiredForStable": true,
-      "status": "Pending",
-      "host": null,
-      "evidence": [],
-      "notes": "The source fix requires the metadata and platform contract suite to run again on the new canonical tag."
+      "status": "Pass",
+      "host": "Official metadata, Windows x64, and macOS arm64 jobs in run 30900259989",
+      "evidence": [
+        "release/evidence/automated-contract-tests-20260804.md"
+      ],
+      "notes": "The Python contract suite and both platform Release build/test paths completed successfully before asset assembly."
     },
     {
       "id": "official-assets-checksum-sbom-provenance",
       "requiredForStable": true,
-      "status": "Pending",
-      "host": null,
-      "evidence": [],
-      "notes": "Await the new five-asset Draft, checksums, SBOMs, and attestations after the old Draft is retired."
+      "status": "Pass",
+      "host": "GitHub Draft 364784763 and isolated exact five-asset verification",
+      "evidence": [
+        "release/evidence/official-assets-checksum-sbom-provenance-20260804.md"
+      ],
+      "notes": "The unpublished non-prerelease Draft contains exactly five assets; API and local hashes, SHA256SUMS, SPDX 2.3 structure, and all five signer-constrained attestations passed."
     },
     {
       "id": "localization-and-update-seam",
       "requiredForStable": true,
-      "status": "Pending",
-      "host": null,
-      "evidence": [],
-      "notes": "Await the localization-resource and disabled update-seam checks on the new candidate."
+      "status": "Pass",
+      "host": "Official GitHub Actions contract jobs in run 30900259989",
+      "evidence": [
+        "release/evidence/localization-and-update-seam-20260804.md"
+      ],
+      "notes": "Platform localization resources and the disabled no-I/O update-provider boundary passed on the canonical source."
     },
     {
       "id": "macos-pre-15-unsupported-platform-gate",
       "requiredForStable": true,
-      "status": "Pending",
-      "host": null,
-      "evidence": [],
-      "notes": "Await the deterministic pre-15 rejection gate on the new canonical tag; this remains separate from runtime compatibility acceptance."
+      "status": "Pass",
+      "host": "GitHub Actions macOS-26 arm64 build job in run 30900259989",
+      "evidence": [
+        "release/evidence/macos-pre-15-unsupported-platform-gate-20260804.md"
+      ],
+      "notes": "The canonical-tag Release CTest path passed the deterministic pre-15 rejection contract; this is separate from runtime compatibility acceptance."
     },
     {
       "id": "windows-pre-19045-unsupported-platform-gate",
       "requiredForStable": true,
-      "status": "Pending",
-      "host": null,
-      "evidence": [],
-      "notes": "Await the deterministic pre-19045 rejection gate on the new canonical tag; this remains separate from runtime compatibility acceptance."
+      "status": "Pass",
+      "host": "GitHub Actions Windows-2022 x64 build job in run 30900259989",
+      "evidence": [
+        "release/evidence/windows-pre-19045-unsupported-platform-gate-20260804.md"
+      ],
+      "notes": "The canonical-tag Windows Release path passed the deterministic pre-19045 installer/application rejection contracts; this is separate from runtime compatibility acceptance."
     },
     {
       "id": "macos-tahoe-26-arm64-lifecycle",
@@ -112,7 +128,7 @@
       "status": "Pending",
       "host": null,
       "evidence": [],
-      "notes": "Must use the exact downloaded Draft DMG for install, upgrade, TCC, unlock, resident, and uninstall branches. Record the exact stable 1Password version/build as an acceptance sample only."
+      "notes": "The exact DMG identity, packaging, provenance, and a credential-free Tahoe probe passed, but Gatekeeper Open Anyway, replacement installation, TCC, complete real 1Password, startup/resident, migration, and both uninstall branches remain incomplete."
     },
     {
       "id": "windows-11-25h2-x64-lifecycle",
@@ -142,9 +158,11 @@
       "id": "remote-repository-security-settings",
       "requiredForStable": true,
       "status": "Pass",
-      "host": "Authenticated GitHub owner API audit for CoolPlume/vault-auto-unlock on 2026-08-03",
-      "evidence": ["release/evidence/remote-repository-security-settings-20260803.md"],
-      "notes": "Private Vulnerability Reporting, Secret Scanning/Push Protection, Dependabot security updates, automated security fixes, immutable releases, read-only default Actions permissions, and SHA pinning are enabled. Active main-protection ruleset 20305254 requires PR review and blocks deletion/non-fast-forward updates. Custom CodeQL workflow is SHA-pinned and has no current alerts; historical unsuccessful analyses remain retained and are not claimed as passes."
+      "host": "Authenticated GitHub owner API audit for CoolPlume/vault-auto-unlock on 2026-08-04",
+      "evidence": [
+        "release/evidence/remote-repository-security-settings-20260804.md"
+      ],
+      "notes": "The candidate-specific owner audit reconfirmed repository security controls, immutable releases, read-only Actions defaults, SHA pinning, successful three-surface CodeQL coverage, empty current alert lists, and active main-protection ruleset 20305254 with no bypass actors."
     }
   ]
 }

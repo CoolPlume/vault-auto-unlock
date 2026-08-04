@@ -30,3 +30,8 @@ Spec: [../spec.md](../spec.md)
 - This ticket is intentionally `ready-for-human` because repository publication is external and irreversible. The current task does not execute it.
 - 2026-08-02 readiness audit: issues 10 and 11 are unresolved, the gate checker is not releasable, no exact Draft assets or remote security evidence exists, and the planned `20260801` Publish Date has elapsed. Stable publication remains blocked; no repository, push, tag, asset, Draft, or Release mutation was performed.
 - 2026-08-02 documentation-only contract update: Stable publication now explicitly separates first authorization (owner/repository/tag/Draft) from second authorization (irreversible Stable Publish), preserves stale-date and abandonment rules, keeps sourceCommit/descendant verification distinct, and retains historical Fail evidence. No status or remote operation changed.
+- 2026-08-04 current candidate: Draft `364784763` is unpublished, non-prerelease, and
+  contains the exact five verified 20260804 assets from source commit
+  `4ac30af919ef455e1642670fae54f1f3d576ad31`. Every non-lifecycle gate is `Pass`.
+  Stable publication remains blocked by macOS Tahoe `Pending` and Windows 11 25H2 x64
+  `Fail`; no policy exception or substitute host has been accepted.
