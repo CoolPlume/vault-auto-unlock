@@ -973,6 +973,72 @@ endif()
 
 if(BUILD_TESTING AND APPLE)
     add_executable(
+        OnePasswordAutoUnlockMacRunningApplicationProbe
+        MACOSX_BUNDLE
+        tests/fixtures/running_application_probe_macos.mm
+    )
+    opa_configure_macos_target(
+        OnePasswordAutoUnlockMacRunningApplicationProbe
+    )
+    target_link_libraries(
+        OnePasswordAutoUnlockMacRunningApplicationProbe
+        PRIVATE ${FOUNDATION_FRAMEWORK}
+    )
+    set_target_properties(
+        OnePasswordAutoUnlockMacRunningApplicationProbe
+        PROPERTIES
+            MACOSX_BUNDLE_BUNDLE_NAME "Running Application Probe"
+            MACOSX_BUNDLE_GUI_IDENTIFIER
+                "com.ziruo.vaultautounlock.tests.running-application-probe"
+            MACOSX_BUNDLE_BUNDLE_VERSION "1"
+            MACOSX_BUNDLE_SHORT_VERSION_STRING "1.0"
+            MACOSX_BUNDLE_INFO_PLIST
+                "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/RunningApplicationProbe-Info.plist.in"
+    )
+    add_custom_command(
+        TARGET OnePasswordAutoUnlockMacRunningApplicationProbe
+        POST_BUILD
+        COMMAND
+            "${CODESIGN_EXECUTABLE}"
+            --force
+            --sign -
+            --timestamp=none
+            "$<TARGET_BUNDLE_DIR:OnePasswordAutoUnlockMacRunningApplicationProbe>"
+        COMMENT "Ad-hoc signing the running application test probe"
+        VERBATIM
+    )
+
+    add_executable(
+        OnePasswordAutoUnlockMacRunningApplicationDiscoveryTests
+        tests/running_application_discovery_macos_tests.mm
+    )
+    opa_configure_macos_target(
+        OnePasswordAutoUnlockMacRunningApplicationDiscoveryTests
+    )
+    target_link_libraries(
+        OnePasswordAutoUnlockMacRunningApplicationDiscoveryTests
+        PRIVATE opa_macos_unlock_platform ${APPKIT_FRAMEWORK}
+    )
+    add_dependencies(
+        OnePasswordAutoUnlockMacRunningApplicationDiscoveryTests
+        OnePasswordAutoUnlockMacRunningApplicationProbe
+    )
+    set_target_properties(
+        OnePasswordAutoUnlockMacRunningApplicationDiscoveryTests
+        PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
+    )
+    add_test(
+        NAME running-application-discovery-macos
+        COMMAND
+            OnePasswordAutoUnlockMacRunningApplicationDiscoveryTests
+            "$<TARGET_BUNDLE_DIR:OnePasswordAutoUnlockMacRunningApplicationProbe>"
+    )
+    set_tests_properties(
+        running-application-discovery-macos
+        PROPERTIES TIMEOUT 5
+    )
+
+    add_executable(
         OnePasswordAutoUnlockMacCompatibilityTests
         tests/macos_compatibility_tests.mm
     )

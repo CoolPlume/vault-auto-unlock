@@ -30,3 +30,13 @@ Spec: [../spec.md](../spec.md)
 - Advisory-range macOS 15 compatibility testing is intentionally not part of this issue.
 - 2026-08-02 readiness audit: no official Draft DMG, exact hash/attestation, macOS 26 host record, or real 1Password/install/upgrade/uninstall evidence exists. Every required lifecycle row remains `Pending`; local builds and fixture audits are only `Source`.
 - 2026-08-02 documentation-only contract update: macOS acceptance now records the exact 1Password build as a sample, tests non-sensitive migration with fresh acknowledgement and startup clearing, and binds every row to an exact-artifact/real-host target. No status or runtime evidence changed.
+- 2026-08-04 exact-Draft validation: the real Not Running branch failed twice with
+  `timeout_no_password_field`, including the configured 90-second timeout. A sanitized
+  post-failure probe then observed the compatible locked target. The current Official
+  Draft remains failed and cannot receive macOS Pass Evidence.
+- 2026-08-04 source diagnosis: headless process discovery used the run-loop-refreshed
+  `NSWorkspace.runningApplications` snapshot. A credential-free native regression test
+  reproduced the stale snapshot and passed after switching discovery to the live
+  bundle-identifier query while retaining the official Team ID signature check. This is
+  local source verification only; a new exact Official Draft and full real-host rerun are
+  still required.

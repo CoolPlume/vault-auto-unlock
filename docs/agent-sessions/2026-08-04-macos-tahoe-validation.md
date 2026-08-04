@@ -204,7 +204,139 @@ release status.
 - Diagnose whether the cold-launch request depends on an asynchronous completion or main
   run-loop activity that the synchronous headless unlock operation does not service.
 - If a source change is required, retire this failed unpublished Draft through the
-  documented abandonment process, increment the Build Sequence, build a new five-asset
-  Official Draft, and rerun acceptance against that exact artifact.
+  documented abandonment process, select new Release Metadata for the actual publication
+  date, build a new five-asset Official Draft, and rerun acceptance against that exact
+  artifact.
 - Gatekeeper first-open, controlled upgrade and migration, actual login-item scenarios,
   and both uninstall branches remain open independently of this failure.
+
+## 13:42 Asia/Shanghai
+
+### Objective
+
+Diagnose and fix the exact-Draft Not Running timeout through a deterministic,
+credential-free feedback loop while preserving the failed artifact result and all release
+trust boundaries.
+
+### Confirmed decisions
+
+- The 1Password Window Request itself is not delayed by the absence of a main run loop.
+  A temporary LSUIElement target launched while the caller's main thread remained blocked,
+  with both null and non-null completion handlers.
+- The root cause is process discovery. The failed Draft repeatedly read
+  `NSWorkspace.runningApplications`; the macOS SDK states that this property changes only
+  while the main run loop runs in a common mode. Headless `test` and `autounlock` execute
+  synchronously without that run loop, so they retained the pre-launch empty snapshot.
+- A credential-free harness repeatedly proved the distinction: the target marker existed
+  while `NSWorkspace.runningApplications` remained empty and
+  `NSRunningApplication.runningApplicationsWithBundleIdentifier` returned the live target.
+- macOS process discovery now uses the live bundle-identifier class query. Production still
+  rechecks the bundle identifier, process ID, executable path, and the existing official
+  1Password Team ID signature requirement for every candidate. No identity or credential
+  submission rule was relaxed.
+- The regression test launches an ad-hoc LSUIElement fixture with no UI or user data,
+  records its exact PID in a temporary marker, proves that the live discovery seam sees
+  that PID while the headless main thread blocks, and proves that the fixture exits.
+- The current Official Draft DMG remains failed and unchanged. A local source fix and local
+  app build are not Pass Evidence and cannot rehabilitate or replace that artifact.
+
+### Changed files
+
+- `CMakeLists.txt`
+- `platform/macos/process_verify.h`
+- `platform/macos/process_verify.mm`
+- `tests/fixtures/RunningApplicationProbe-Info.plist.in`
+- `tests/fixtures/running_application_probe_macos.mm`
+- `tests/running_application_discovery_macos_tests.mm`
+- `.scratch/github-release-packaging/issues/10-accept-macos-release-lifecycle.md`
+- `docs/agent-sessions/2026-08-04-macos-tahoe-validation.md`
+
+### Verification
+
+- The final exact-PID regression test was run once with the old snapshot implementation
+  and failed only its live-discovery assertion; after restoring the fix it passed.
+- Two concurrent groups of five repeated focused tests passed, covering duplicate bundle
+  identifiers without sharing marker files or process identity.
+- A fresh Release build directory and first LaunchServices registration passed the focused
+  test. Debug and Release builds each passed all 12 CTest cases.
+- The Python contract suite passed all 49 tests. The macOS SwiftUI frontend contract,
+  localization catalog, and release-trust audit tests passed.
+- Temporary `[DEBUG-...]` instrumentation was removed. No real Settings File content,
+  password, or 1Password accessibility text was read or recorded.
+
+### Remaining work and next entry point
+
+- Commit and push the source fix and public-safe records to PR #4 after final read-only
+  review and tracked-source audit.
+- Do not update the macOS matrix row to Pass. Retire the failed unpublished Draft through
+  the documented abandonment procedure, advance the candidate identity as required by the
+  release policy, and build a new five-asset Official Draft from an eligible clean commit.
+- Re-run the original real Not Running scenario only against the new exact Official Draft.
+  The current 1Password process did not honor normal automated Quit requests; no force
+  termination was used as a substitute.
+- Gatekeeper first-open, controlled upgrade and migration, actual login-item scenarios,
+  both uninstall branches, and the historical Windows lifecycle failure continue to block
+  Stable publication.
+
+## 13:54 Asia/Shanghai
+
+### Objective
+
+Close the source-fix review findings, revalidate the clean macOS builds, and preserve the
+correct audit boundary between this fix and replacement-candidate release operations.
+
+### Confirmed decisions
+
+- The discovery helper is explicitly internal and returns candidates named as unverified;
+  `GetVerifiedProcesses` remains the only production result surface and still applies the
+  official bundle and Team ID code requirement to every candidate.
+- The test fixture now writes its PID to a same-directory temporary file and publishes it
+  with an atomic rename. It removes both temporary and published marker paths when it exits.
+  The test accepts only a complete newline-terminated PID and no longer treats an unknown
+  PID as proof that the fixture exited.
+- The exact Build Sequence 1 Draft failure must be retained as public-safe `Fail` history
+  before Draft retirement. Its currently checked-in `Pending` matrix row cannot be silently
+  cleared when a replacement matrix is initialized.
+- The source change invalidates all evidence bound to the old source commit, workflow run,
+  and five asset hashes. The replacement candidate must be rebuilt by GitHub Actions and
+  fully revalidated; local build results remain Source only.
+- A replacement candidate created on `20260804` uses Publish Date `20260804` and Build
+  Sequence `0`. If rebuilding crosses another Asia/Shanghai date, that actual date is used
+  and its sequence likewise starts at `0`.
+- The Windows historical `Fail` remains a Stable publication blocker across the candidate
+  reset. This source-fix commit does not modify the matrix, Release Metadata, readiness
+  record, Draft, tag, or published state.
+
+### Changed files
+
+- `CMakeLists.txt`
+- `platform/macos/process_verify.h`
+- `platform/macos/process_verify.mm`
+- `tests/fixtures/RunningApplicationProbe-Info.plist.in`
+- `tests/fixtures/running_application_probe_macos.mm`
+- `tests/running_application_discovery_macos_tests.mm`
+- `.scratch/github-release-packaging/issues/10-accept-macos-release-lifecycle.md`
+- `docs/agent-sessions/2026-08-04-macos-tahoe-validation.md`
+
+### Verification
+
+- Fresh Ninja Debug and Release builds each passed all 12 CTest cases.
+- The focused regression passed 10 consecutive times in each configuration and eight
+  concurrent Debug executions; no fixture marker remained afterward.
+- The Python contract suite passed all 49 tests. The macOS localization catalog passed all
+  183 keys, the SwiftUI frontend contract passed, and the macOS release-trust integration
+  test passed.
+- The tracked-source audit passed all 403 tracked paths, and the staged diff passed its
+  whitespace and sensitive-content checks.
+- The release gate still reports macOS `Pending` and Windows `Fail`.
+- Commit and push remain to be completed.
+
+### Remaining work and next entry point
+
+- Complete the remaining source and release-contract checks, commit this narrowly scoped
+  fix, and update PR #4.
+- In a separate auditable release-history change, record the old exact-Draft macOS `Fail`
+  before any abandonment or candidate reset.
+- Draft retirement still requires action-time authorization bound to the exact unpublished
+  Draft. Only after retirement may the replacement metadata, canonical tag, five official
+  assets, and complete verification cycle be created.
