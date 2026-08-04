@@ -159,6 +159,10 @@ class CodeQLWorkflowContractTests(unittest.TestCase):
         )
         self.assertIn("languages: ${{ matrix.language }}", body)
         self.assertIn("build-mode: manual", body)
+        self.assertIn("runs-on: ${{ matrix.runner }}", body)
+        self.assertIn("runner: macos-26", body)
+        self.assertIn("runner: macos-15", body)
+        self.assertIn("Xcode 26.6", body)
 
     def test_macos_matrix_has_unique_categories_and_specific_text(self) -> None:
         text = CODEQL_WORKFLOW.read_text(encoding="utf-8")

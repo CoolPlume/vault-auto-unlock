@@ -392,3 +392,42 @@ discovery fix was pushed to PR #4, without weakening the official arm64 artifact
   for all three CodeQL jobs on the new PR head.
 - Do not treat a passing PR CodeQL run as release-candidate evidence or change the existing
   Draft, matrix, Release Metadata, tag, or Stable publication state.
+
+## 14:35 Asia/Shanghai
+
+### Objective
+
+Resolve the Swift CodeQL compatibility failure on PR #4 while preserving separate
+arm64 coverage for the macOS C/C++ and Swift production surfaces.
+
+### Confirmed decisions
+
+- The current CodeQL run passed macOS C/C++ and failed only the Swift shard with
+  `no-source-code-seen-during-build` under the macOS 26/Xcode 26.6 environment.
+- The Swift shard will use the GitHub-hosted `macos-15` arm64 runner, whose default
+  toolchain is Xcode 16.4; the C/C++ shard remains on `macos-26`.
+- This is a CI compatibility change, not a release trust or artifact-policy change.
+  The verification matrix, Release Metadata, Draft, tag, and Stable publication state
+  remain unchanged.
+
+### Changed files
+
+- `.github/workflows/codeql.yml`
+- `tests/release_workflow_contract_tests.py`
+- `docs/agent-sessions/2026-08-04-macos-tahoe-validation.md`
+
+### Verification
+
+- The focused CodeQL workflow contract suite passed all 8 tests after the change.
+- `git diff --check` passed.
+- The replacement CodeQL run has not yet started; the previous Swift failure remains
+  historical evidence until the new run completes.
+
+### Remaining work and next entry point
+
+- Commit and push this workflow fix, then wait for the replacement CodeQL run and inspect
+  all three shards.
+- Keep the old exact-Draft macOS lifecycle failure and Windows lifecycle `Fail` visible;
+  neither is rehabilitated by CI success.
+- Do not publish Stable or create replacement release assets until the separate release
+  history and lifecycle gates are completed.

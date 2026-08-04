@@ -72,7 +72,7 @@ jobs:
 
   macos-language:
     name: macOS arm64 ${{ matrix.display_name }}
-    runs-on: macos-26
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     permissions:
       contents: read
@@ -84,9 +84,13 @@ jobs:
           - language: cpp
             display_name: C/C++ and Objective-C++
             category: /language:cpp/platform:macos-arm64
+            runner: macos-26
           - language: swift
             display_name: Swift
             category: /language:swift/platform:macos-arm64
+            # CodeQL Swift tracing is currently incompatible with Xcode 26.6.
+            # macos-15 is the arm64 image whose default toolchain is Xcode 16.4.
+            runner: macos-15
     steps:
       - name: Check out source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
