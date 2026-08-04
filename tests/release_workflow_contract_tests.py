@@ -164,7 +164,8 @@ class CodeQLWorkflowContractTests(unittest.TestCase):
         self.assertIn("runner: macos-15", body)
         self.assertIn("Xcode 26.6", body)
         self.assertIn('if [[ "${{ matrix.language }}" == "swift" ]]; then', body)
-        self.assertIn("-emit-module", body)
+        self.assertIn("-c", body)
+        self.assertIn("OnePasswordAutoUnlockApp.o", body)
         self.assertIn(
             "app/macos/SwiftUI/OnePasswordAutoUnlockApp.swift",
             body,

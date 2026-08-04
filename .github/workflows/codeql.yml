@@ -135,7 +135,7 @@ jobs:
             swiftc_path=$(xcrun --find swiftc)
             mkdir -p "$RUNNER_TEMP/codeql-swift"
             "$swiftc_path" \
-              -emit-module \
+              -c \
               -parse-as-library \
               -module-name VaultAutoUnlockSwiftUI \
               -target arm64-apple-macos15.0 \
@@ -143,8 +143,7 @@ jobs:
               -import-objc-header \
                 app/macos/SwiftUI/OPAFrontendBridge-Bridging-Header.h \
               app/macos/SwiftUI/OnePasswordAutoUnlockApp.swift \
-              -emit-module-path \
-                "$RUNNER_TEMP/codeql-swift/VaultAutoUnlockSwiftUI.swiftmodule"
+              -o "$RUNNER_TEMP/codeql-swift/OnePasswordAutoUnlockApp.o"
           else
             bash packaging/macos/build_dmg.sh \
               --expected-publish-date "${{ steps.metadata.outputs.publish_date }}" \

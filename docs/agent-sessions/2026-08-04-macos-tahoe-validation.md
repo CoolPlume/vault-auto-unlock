@@ -474,6 +474,40 @@ or the official macOS packaging path.
   are independently replaced with exact-Draft evidence and the strict five-asset gate
   passes.
 
+## 16:05 Asia/Shanghai
+
+### Objective
+
+Make the isolated Swift CodeQL compile produce an extractor-visible Swift compilation
+unit after the module-only invocation still yielded no Swift source database.
+
+### Confirmed decisions
+
+- Run `30889871038` proved the isolated `swiftc -emit-module` command succeeds, but
+  CodeQL 2.26.2 finalized with `no-source-code-seen-during-build`.
+- The Swift shard now uses `swiftc -c` to emit a real object file for the production
+  Swift source while retaining the bridge header, arm64 target, and macOS 15 SDK.
+- C++ and Objective-C++ coverage remains in the independent macOS 26 shard; no release
+  artifact or lifecycle gate is changed.
+
+### Changed files
+
+- `.github/workflows/codeql.yml`
+- `tests/release_workflow_contract_tests.py`
+- `docs/agent-sessions/2026-08-04-macos-tahoe-validation.md`
+
+### Verification
+
+- Local Xcode `swiftc -c` compilation of `OnePasswordAutoUnlockApp.swift` passed and
+  produced an arm64 object file.
+- The prior run's Windows C++ and macOS C++ jobs passed; Swift analysis remained the
+  only failed shard.
+
+### Remaining work and next entry point
+
+- Run the workflow contract suite, commit and push this extractor-specific change, then
+  inspect the next Swift CodeQL Analyze result.
+
 ## 15:55 Asia/Shanghai
 
 ### Objective
