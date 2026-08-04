@@ -170,6 +170,8 @@ class CodeQLWorkflowContractTests(unittest.TestCase):
         self.assertIn("Package.swift", body)
         self.assertIn('platforms: [.macOS("15.0")]', body)
         self.assertNotIn("platforms: [.macOS(.v14)]", body)
+        self.assertIn("ln -s", body)
+        self.assertNotIn("cp app/macos/SwiftUI/OnePasswordAutoUnlockApp.swift", body)
         self.assertIn("\n          EOF\n", body)
         self.assertIn(
             "app/macos/SwiftUI/OnePasswordAutoUnlockApp.swift",

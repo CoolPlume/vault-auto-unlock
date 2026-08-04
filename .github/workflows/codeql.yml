@@ -130,19 +130,23 @@ jobs:
             # Xcode target also compiles C++ facilities such as std::stop_token
             # that Xcode 16.4 does not expose on this runner, so build a
             # temporary SwiftPM target containing the production Swift file and
-            # its Objective-C bridge declarations. The source copy is checked
+            # its Objective-C bridge declarations. Symlinks keep CodeQL alert
+            # locations on the tracked production paths; each source is checked
             # byte-for-byte before the supported `swift build` invocation.
             swift_package="$GITHUB_WORKSPACE/.codeql-swift"
             rm -rf "$swift_package"
             mkdir -p \
               "$swift_package/Sources/VaultAutoUnlockSwiftUI" \
               "$swift_package/Sources/OPAFrontendBridge"
-            cp app/macos/SwiftUI/OnePasswordAutoUnlockApp.swift \
-              "$swift_package/Sources/VaultAutoUnlockSwiftUI/"
-            cp app/macos/SwiftUI/OPAFrontendBridge-Bridging-Header.h \
-              "$swift_package/Sources/VaultAutoUnlockSwiftUI/"
-            cp app/macos/SwiftUI/OPAFrontendBridge.h \
-              "$swift_package/Sources/OPAFrontendBridge/"
+            ln -s \
+              "$GITHUB_WORKSPACE/app/macos/SwiftUI/OnePasswordAutoUnlockApp.swift" \
+              "$swift_package/Sources/VaultAutoUnlockSwiftUI/OnePasswordAutoUnlockApp.swift"
+            ln -s \
+              "$GITHUB_WORKSPACE/app/macos/SwiftUI/OPAFrontendBridge-Bridging-Header.h" \
+              "$swift_package/Sources/VaultAutoUnlockSwiftUI/OPAFrontendBridge-Bridging-Header.h"
+            ln -s \
+              "$GITHUB_WORKSPACE/app/macos/SwiftUI/OPAFrontendBridge.h" \
+              "$swift_package/Sources/OPAFrontendBridge/OPAFrontendBridge.h"
             cmp -s \
               app/macos/SwiftUI/OnePasswordAutoUnlockApp.swift \
               "$swift_package/Sources/VaultAutoUnlockSwiftUI/OnePasswordAutoUnlockApp.swift"

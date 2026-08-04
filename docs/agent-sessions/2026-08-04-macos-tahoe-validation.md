@@ -625,9 +625,9 @@ Close the final static review finding before merging the macOS CodeQL workflow.
 
 - The temporary SwiftPM manifest now declares macOS `15.0`, matching the product
   deployment floor and the existing AppKit/SwiftUI target.
-- The temporary package continues to byte-compare copied production Swift and
-  Objective-C bridge declarations before building; the copy location is a CI
-  extraction detail and does not change product sources.
+- The temporary package now symlinks production Swift and Objective-C bridge
+  declarations so CodeQL locations remain on tracked source paths, then
+  byte-compares those sources before building.
 
 ### Changed files
 
