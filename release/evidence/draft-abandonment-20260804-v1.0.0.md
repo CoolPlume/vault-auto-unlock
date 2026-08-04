@@ -1,9 +1,9 @@
 # Draft Abandonment Record: 20260803 v1.0.0 (5)
 
-- Record status: `In progress`
+- Record status: `Completed`
 - Record schema: `1`
 - Created at (UTC): `2026-08-04T09:45:36Z`
-- Completed or stopped at (UTC): `Pending`
+- Completed or stopped at (UTC): `2026-08-04T09:55:10Z`
 - Repository: `CoolPlume/vault-auto-unlock`
 - Scope: `Unpublished Draft and canonical tag only`
 
@@ -55,11 +55,13 @@
 
 ## Authorized Outcome
 
-- Draft outcome: `Pending`
-- Canonical tag outcome: `Pending`
-- Outcome observed at (UTC): `Pending`
+- Draft outcome: `retired`
+- Canonical tag outcome: `retired`
+- Outcome observed at (UTC): `2026-08-04T09:55:10Z`
 - Stable Release remained unpublished: `yes`
-- Public-safe outcome summary: `Pending remote retirement verification.`
+- Public-safe outcome summary: `GitHub confirmed that Draft release 364225196
+  and its candidate v1.0.0 tag were removed while no Stable Release existed.
+  The preserved hashes and provenance remain historical evidence only.`
 
 ## Replacement Release Identity
 
@@ -75,8 +77,8 @@
 
 - [x] Record the exact unpublished Draft identity, asset hashes, and provenance.
 - [x] Confirm authorization covers retirement and replacement identity.
-- [ ] Retire the old Draft and canonical tag, then record both outcomes here.
-- [ ] Regenerate and validate the 20260804 Release Metadata projections.
+- [x] Retire the old Draft and canonical tag, then record both outcomes here.
+- [x] Regenerate and validate the 20260804 Release Metadata projections.
 - [ ] Run the official Draft workflow from the replacement tag.
 - [ ] Record new exact asset hashes, SBOMs, attestations, source commit, and
       workflow run.
