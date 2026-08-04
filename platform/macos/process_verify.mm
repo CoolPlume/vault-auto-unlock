@@ -3,10 +3,13 @@
 #import <AppKit/AppKit.h>
 #import <Security/Security.h>
 
+#include <string_view>
+
 namespace opa::macos {
 namespace {
 
-NSString* const kExpectedBundleIdentifier = @"com.1password.1password";
+constexpr std::string_view kExpectedBundleIdentifier =
+    "com.1password.1password";
 CFStringRef const kExpectedRequirement = CFSTR(
     "anchor apple generic and identifier \"com.1password.1password\" "
     "and certificate leaf[subject.OU] = \"2BUA8C4S2C\"");
@@ -64,19 +67,30 @@ private:
 
 }  // namespace
 
-std::vector<VerifiedProcess> GetVerifiedProcesses() {
-    std::vector<VerifiedProcess> result;
+std::vector<detail::UnverifiedRunningApplicationProcess>
+detail::GetUnverifiedRunningApplicationProcesses(
+    const std::string_view bundleIdentifier) {
+    std::vector<UnverifiedRunningApplicationProcess> result;
+    if (bundleIdentifier.empty()) {
+        return result;
+    }
+
+    NSString* expectedBundleIdentifier = [[NSString alloc]
+        initWithBytes:bundleIdentifier.data()
+               length:bundleIdentifier.size()
+             encoding:NSUTF8StringEncoding];
+    if (expectedBundleIdentifier == nil) {
+        return result;
+    }
 
     for (NSRunningApplication* application in
-         NSWorkspace.sharedWorkspace.runningApplications) {
-        if (application.terminated || application.processIdentifier <= 0) {
+         [NSRunningApplication
+             runningApplicationsWithBundleIdentifier:expectedBundleIdentifier]) {
+        if (application.processIdentifier <= 0) {
             continue;
         }
         if (![application.bundleIdentifier
-                isEqualToString:kExpectedBundleIdentifier]) {
-            continue;
-        }
-        if (!HasExpectedSignature(application.processIdentifier)) {
+                isEqualToString:expectedBundleIdentifier]) {
             continue;
         }
 
@@ -85,11 +99,28 @@ std::vector<VerifiedProcess> GetVerifiedProcesses() {
             continue;
         }
 
-        VerifiedProcess verified;
-        verified.processId = application.processIdentifier;
+        UnverifiedRunningApplicationProcess discovered;
+        discovered.processId = application.processIdentifier;
         const char* executable_utf8 = executable_path.UTF8String;
-        verified.executablePath =
+        discovered.executablePath =
             executable_utf8 != nullptr ? executable_utf8 : "";
+        result.push_back(std::move(discovered));
+    }
+    return result;
+}
+
+std::vector<VerifiedProcess> GetVerifiedProcesses() {
+    std::vector<VerifiedProcess> result;
+    for (const detail::UnverifiedRunningApplicationProcess& application :
+         detail::GetUnverifiedRunningApplicationProcesses(
+             kExpectedBundleIdentifier)) {
+        if (!HasExpectedSignature(application.processId)) {
+            continue;
+        }
+
+        VerifiedProcess verified;
+        verified.processId = application.processId;
+        verified.executablePath = application.executablePath;
         result.push_back(std::move(verified));
     }
     return result;

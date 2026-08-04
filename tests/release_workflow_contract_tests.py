@@ -159,6 +159,25 @@ class CodeQLWorkflowContractTests(unittest.TestCase):
         )
         self.assertIn("languages: ${{ matrix.language }}", body)
         self.assertIn("build-mode: manual", body)
+        self.assertIn("runs-on: ${{ matrix.runner }}", body)
+        self.assertIn("runner: macos-26", body)
+        self.assertIn("runner: macos-15", body)
+        self.assertIn("Xcode 26.6", body)
+        self.assertIn('if [[ "${{ matrix.language }}" == "swift" ]]; then', body)
+        self.assertIn("swift build", body)
+        self.assertIn("--package-path \"$swift_package\"", body)
+        self.assertIn("--arch arm64", body)
+        self.assertIn("Package.swift", body)
+        self.assertIn('platforms: [.macOS("15.0")]', body)
+        self.assertNotIn("platforms: [.macOS(.v14)]", body)
+        self.assertIn("ln -s", body)
+        self.assertNotIn("cp app/macos/SwiftUI/OnePasswordAutoUnlockApp.swift", body)
+        self.assertIn("\n          EOF\n", body)
+        self.assertIn(
+            "app/macos/SwiftUI/OnePasswordAutoUnlockApp.swift",
+            body,
+        )
+        self.assertIn("OPAFrontendBridge-Bridging-Header.h", body)
 
     def test_macos_matrix_has_unique_categories_and_specific_text(self) -> None:
         text = CODEQL_WORKFLOW.read_text(encoding="utf-8")
