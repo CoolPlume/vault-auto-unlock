@@ -160,3 +160,51 @@ Draft DMG without publishing the Stable Release or weakening system security.
 - The Not Running branch remains. It requires a normal user-initiated quit of
   1Password; the agent will not force-terminate the password manager because
   that could discard an unobserved edit.
+
+## 13:00 Asia/Shanghai
+
+### Objective
+
+Record and diagnose the exact Official Draft failure in the real 1Password Not Running
+branch without weakening host security, reading private application content, or changing
+release status.
+
+### Confirmed decisions
+
+- A true Not Running state was established before testing: the sanitized probe observed
+  zero verified processes, windows, secure fields, buttons, and compatible targets and
+  returned exit code `17`.
+- The exact installed Official Draft executable then ran `test --timeout 30`. It returned
+  exit code `7`, and the non-sensitive Last Result was `timeout_no_password_field`.
+- Immediately after that timeout, a sanitized probe observed one verified process, one
+  visible window, one secure field, and one compatible target. This establishes that
+  1Password became available only after the bounded operation had failed.
+- A second clean Not Running attempt used the saved 90-second timeout through
+  `test --timeout 90`. It returned exit code `7` after 91 seconds with Last Result
+  `timeout_no_password_field`.
+- This is an exact-Draft lifecycle failure. The current DMG must not receive macOS Pass
+  evidence, and Stable publication remains blocked. No immutable evidence was replaced.
+
+### Changed files
+
+- `docs/agent-sessions/2026-08-04-macos-tahoe-validation.md`
+
+### Verification
+
+- A post-failure sanitized `probe` at 13:00 observed one verified 1Password process, one
+  visible window, one secure field, zero submit buttons, and one compatible target.
+- No 1Password window text, Settings File content, or password value was read or recorded.
+- The checked-in verification matrix remains unchanged: macOS Tahoe is `Pending`, and
+  Windows 11 25H2 retains its historical `Fail`.
+
+### Remaining work and next entry point
+
+- Build an agent-runnable, seconds-scale red/green feedback loop at the macOS 1Password
+  Window Request seam before changing implementation.
+- Diagnose whether the cold-launch request depends on an asynchronous completion or main
+  run-loop activity that the synchronous headless unlock operation does not service.
+- If a source change is required, retire this failed unpublished Draft through the
+  documented abandonment process, increment the Build Sequence, build a new five-asset
+  Official Draft, and rerun acceptance against that exact artifact.
+- Gatekeeper first-open, controlled upgrade and migration, actual login-item scenarios,
+  and both uninstall branches remain open independently of this failure.
