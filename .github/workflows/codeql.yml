@@ -125,9 +125,31 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bash packaging/macos/build_dmg.sh \
-            --expected-publish-date "${{ steps.metadata.outputs.publish_date }}" \
-            --output-dir "$RUNNER_TEMP/codeql-release"
+          if [[ "${{ matrix.language }}" == "swift" ]]; then
+            # Swift CodeQL coverage only needs the production Swift source and
+            # its real Objective-C bridge. The full app build also compiles
+            # standard-library facilities such as std::stop_token that this
+            # Xcode 16.4 toolchain does not expose on the macOS 15 runner;
+            # that surface is covered by the C++ shard.
+            sdk_path=$(xcrun --sdk macosx --show-sdk-path)
+            swiftc_path=$(xcrun --find swiftc)
+            mkdir -p "$RUNNER_TEMP/codeql-swift"
+            "$swiftc_path" \
+              -emit-module \
+              -parse-as-library \
+              -module-name VaultAutoUnlockSwiftUI \
+              -target arm64-apple-macos15.0 \
+              -sdk "$sdk_path" \
+              -import-objc-header \
+                app/macos/SwiftUI/OPAFrontendBridge-Bridging-Header.h \
+              app/macos/SwiftUI/OnePasswordAutoUnlockApp.swift \
+              -emit-module-path \
+                "$RUNNER_TEMP/codeql-swift/VaultAutoUnlockSwiftUI.swiftmodule"
+          else
+            bash packaging/macos/build_dmg.sh \
+              --expected-publish-date "${{ steps.metadata.outputs.publish_date }}" \
+              --output-dir "$RUNNER_TEMP/codeql-release"
+          fi
 
       - name: Analyze macOS ${{ matrix.display_name }}
         uses: github/codeql-action/analyze@f205ea1c3313d32999d8d6a48b4f6530d4437b38 # v4

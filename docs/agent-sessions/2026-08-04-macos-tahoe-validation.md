@@ -431,3 +431,79 @@ arm64 coverage for the macOS C/C++ and Swift production surfaces.
   neither is rehabilitated by CI success.
 - Do not publish Stable or create replacement release assets until the separate release
   history and lifecycle gates are completed.
+
+## 15:47 Asia/Shanghai
+
+### Objective
+
+Resolve the second Swift CodeQL failure without weakening the independent C++ coverage
+or the official macOS packaging path.
+
+### Confirmed decisions
+
+- Replacement run `30884625094` passed Windows C++ and macOS C++.
+- Its macOS Swift shard reached the build step on arm64 `macos-15`/Xcode 16.4 but
+  failed before CodeQL analysis because the full Xcode target compiled C++ and reported
+  that `std::stop_token` was unavailable. This is a toolchain/build-surface mismatch,
+  not a Swift source analysis result.
+- The Swift shard now invokes `swiftc -emit-module` against the production
+  `OnePasswordAutoUnlockApp.swift` and the real Objective-C bridge header. The complete
+  C++/Objective-C++ app and DMG build remains the responsibility of the macOS C++ shard
+  on `macos-26`.
+
+### Changed files
+
+- `.github/workflows/codeql.yml`
+- `tests/release_workflow_contract_tests.py`
+- `docs/agent-sessions/2026-08-04-macos-tahoe-validation.md`
+
+### Verification
+
+- The production Swift source passed a local Xcode `swiftc -typecheck` and
+  `swiftc -emit-module` command with the checked-in bridge header and macOS 15 target.
+- The replacement CodeQL run's Windows C++ and macOS C++ jobs passed; the Swift job
+  failed only at the old full-target build step and did not produce a Swift analysis.
+- The verification matrix, Release Metadata, Draft, tag, and Stable publication state
+  remain unchanged.
+
+### Remaining work and next entry point
+
+- Run the focused workflow contracts, commit and push this Swift-shard build change,
+  then inspect the next CodeQL run's Swift Analyze result.
+- Keep Stable publication blocked until the macOS and Windows real-host lifecycle rows
+  are independently replaced with exact-Draft evidence and the strict five-asset gate
+  passes.
+
+## 15:55 Asia/Shanghai
+
+### Objective
+
+Check whether the local Parallels environment can provide the required Windows 11
+25H2 x64 acceptance host before attempting the exact Setup lifecycle.
+
+### Confirmed decisions
+
+- The available Parallels guest is Windows 11 on an ARM64 virtual machine (`cpu type=arm`,
+  `BIOS type=efi-arm64`), while the release gate requires Windows 11 25H2 x64 build
+  26200 or later. It cannot produce x64 lifecycle evidence.
+- The guest was stopped before this check. A start attempt was canceled by Parallels;
+  no guest files, security settings, or application data were changed.
+- The Windows matrix remains historical `Fail`; no local ARM64 or emulated result may be
+  relabeled as the required x64 `Pass`.
+
+### Changed files
+
+- `docs/agent-sessions/2026-08-04-macos-tahoe-validation.md`
+
+### Verification
+
+- Read-only `prlctl list --info` confirmed the guest architecture and stopped state.
+- No Windows Setup was installed and no Windows evidence was created.
+
+### Remaining work and next entry point
+
+- Push the Swift CodeQL fix once GitHub connectivity returns and confirm its Analyze job.
+- Obtain an eligible Windows 11 25H2 x64 host or a GitHub-hosted/manual acceptance path,
+  then use the exact official Setup and the runbook to replace the historical failure.
+- Stable publication remains blocked until both platform lifecycle rows and the strict
+  exact-five-asset gate pass.
