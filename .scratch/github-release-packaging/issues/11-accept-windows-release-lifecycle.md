@@ -39,3 +39,10 @@ Windows Codex handoff: [runbook section 14](../../../release/WINDOWS_25H2_ACCEPT
 - 2026-08-02 handoff audit: no post-fix Windows build, resident lifecycle, Setup lifecycle, or exact-Draft evidence has synced back. The runbook now contains a copy-paste Windows Codex continuation task; local results cannot promote the retained `Fail` gate.
 - 2026-08-03 Windows local source run: Release build, contracts, launch routing, ResidentActivation, full Resident lifecycle, second-instance redirection, payload audit, and unsigned Setup construction passed on Windows 11 25H2 build 26200. Fresh install, user-controlled Setup/security review, real 1Password flows, import, both uninstall branches, controlled upgrade/downgrade, and exact-Draft acceptance remain incomplete; the matrix stays `Fail`.
 - 2026-08-03 synchronized final local result: fresh current-user install, default options, real 1Password `8.12.30.21` sample flows, Legacy Portable Settings Import, and both uninstall data branches passed against the local unsigned Setup. Upgrade and downgrade remain `Pending` without a controlled Setup below `1.0.0`; exact-Draft identity, five-asset hashes/provenance, macOS Tahoe acceptance, and official release controls remain required. The matrix stays `Fail`.
+- 2026-08-04 replacement candidate: the exact Draft Setup is now available as
+  `VaultAutoUnlock-Windows-x64-20260804-v1.0.0-Setup.exe` with SHA-256
+  `07d02df452e587074ab30a9a41be9b769302c9fb63f968b23a665bfcd1afcfca`, and its
+  source/workflow/provenance identity passed. No eligible Windows 11 25H2 x64 host is
+  available locally: the Parallels guest is ARM64, and CrossOver or emulation cannot replace
+  the required real-host evidence. A controlled Setup below `1.0.0` is also still required
+  for upgrade retention and downgrade refusal. The active row remains historical `Fail`.

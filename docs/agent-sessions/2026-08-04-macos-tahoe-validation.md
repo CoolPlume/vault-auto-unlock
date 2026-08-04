@@ -693,3 +693,160 @@ merged, then prepare a clean 20260804 Build Sequence 0 candidate.
   historical Windows lifecycle `Fail`.
 - Remote Draft/tag retirement and replacement candidate synchronization remain
   the next remote operations; no Stable Release has been published.
+
+## 18:45 Asia/Shanghai
+
+### Objective
+
+Begin real-host acceptance of the replacement 20260804 Build Sequence 0
+Official Draft without publishing it, weakening host security, deleting user
+data, or submitting a saved credential.
+
+### Confirmed decisions
+
+- Draft release `364784763` remains unpublished and non-prerelease, targets
+  source commit `4ac30af919ef455e1642670fae54f1f3d576ad31`, and contains the
+  expected five assets.
+- The exact macOS asset is
+  `VaultAutoUnlock-macOS-arm64-20260804-v1.0.0.dmg`, SHA-256
+  `9488469f96abc471929ceb7d2685fa915d0d8af8bd30b0c5f5e6d6cd9ada6478`.
+- The replacement candidate was inspected from its read-only mounted image but
+  was not yet copied over the installed 20260803 Build Sequence 1 application.
+  The Finder replacement/run action is awaiting the required action-time user
+  confirmation.
+- Gatekeeper assessments remain globally disabled, and the downloaded exact
+  DMG has no quarantine attribute. Therefore this host still cannot establish
+  the unsigned first-open rejection and Open Anyway path; that requirement is
+  explicitly not recorded as Pass.
+- Normal Quit and the application's complete-quit shortcut did not remove the
+  running 1Password process. No force termination was used, so the exact-Draft
+  Not Running branch remains untested.
+- No Pass Evidence Record was created and the verification matrix was not
+  changed.
+
+### Changed files
+
+- `docs/agent-sessions/2026-08-04-macos-tahoe-validation.md`
+
+### Verification
+
+- Host: macOS `26.5.2` build `25F84`, arm64.
+- The disk image checksum and internal UDIF/APFS verification passed. Its
+  read-only volume contained exactly the application, `/Applications` alias,
+  and Simplified Chinese first-open guide.
+- The mounted application reports bundle ID `com.ziruo.vaultautounlock`,
+  semantic version `1.0.0`, build `20260804`, display version
+  `20260804 (1.0.0)`, and an arm64-only executable.
+- Strict deep code-signature verification and the release trust audit passed.
+  The bundle uses the documented ad-hoc Hardened Runtime signature, has no Team
+  ID, and truthfully has no notarization requirement or ticket.
+- The executable SHA-256 is
+  `c8b0d61c021df4b0f7c555aa243af0ebc7b2bd24b03d093d84a28ea01f80a06e`;
+  its bundle-file hashes match the macOS SPDX document.
+- GitHub attestation verification bound all five exact asset hashes to source
+  commit `4ac30af919ef455e1642670fae54f1f3d576ad31`; the DMG hash also
+  matched `SHA256SUMS.txt`.
+- The exact mounted executable completed a credential-free `probe` against the
+  observed stable 1Password `8.12.30` / build `8.12.30`, reporting a verified
+  process and no compatible locked target. No 1Password window text, Settings
+  File content, password, or credential value was read or recorded.
+- Existing application-data files were inspected only for presence and file
+  metadata; their contents and hashes were not read. The credential-free probe
+  atomically updated the non-sensitive Last Result file as part of normal
+  operation. Settings File, risk acknowledgement, authorization history, and
+  migration-marker metadata remained unchanged; no TCC entry, startup
+  registration, or security setting was changed.
+
+### Remaining work and next entry point
+
+- After action-time confirmation, replace the installed application through
+  the mounted exact DMG, then verify installed identity, data preservation,
+  normal Manual Open, Accessibility state, Resident Mode, Close Choice, and
+  Direct Quit without submitting a credential.
+- Real Not Running, Locked, Manual Unlock Test, Login Unlock, Resident Startup,
+  controlled older-version upgrade/migration, and both uninstall data choices
+  remain required. Pause before any action that could submit a saved credential,
+  delete application data, change TCC, or change Gatekeeper.
+- The macOS lifecycle row must remain `Pending` until every required real-host
+  item passes. Stable publication remains blocked independently by the Windows
+  11 25H2 x64 lifecycle `Fail`.
+
+## 18:58 Asia/Shanghai
+
+### Objective
+
+Bind every completed non-lifecycle release gate to the replacement 20260804
+Official Draft, preserve incomplete lifecycle truth, and prepare an auditable
+verification change for protected-main review.
+
+### Confirmed decisions
+
+- Official workflow run `30900259989` completed all four jobs successfully for
+  canonical tag `v1.0.0` and source commit
+  `4ac30af919ef455e1642670fae54f1f3d576ad31`.
+- Draft `364784763` remains unpublished and non-prerelease. Its five exact
+  assets match the release API digests and `SHA256SUMS.txt`; both SBOMs are
+  SPDX 2.3 documents with package data.
+- Each of the five downloaded subjects passed cryptographic attestation
+  verification constrained to the repository, source commit, tag ref, and
+  `.github/workflows/release-draft.yml`. The public attestation reference is
+  `https://github.com/CoolPlume/vault-auto-unlock/attestations/38766001`.
+- Nine candidate-specific Pass Evidence Records now cover canonical metadata,
+  clean tracked source, automated contracts, same-commit builds, exact assets,
+  localization/update seams, both deterministic platform floors, and remote
+  repository security settings.
+- No lifecycle status was promoted. macOS Tahoe remains `Pending`, and Windows
+  11 25H2 x64 retains the historical `Fail`.
+
+### Changed files
+
+- `release/VERIFICATION_MATRIX.json`
+- `release/VERIFICATION_MATRIX.md`
+- `release/READINESS.md`
+- `release/evidence/draft-abandonment-20260804-v1.0.0.md`
+- `release/evidence/canonical-metadata-20260804.md`
+- `release/evidence/clean-source-audit-20260804.md`
+- `release/evidence/official-same-commit-build-20260804.md`
+- `release/evidence/automated-contract-tests-20260804.md`
+- `release/evidence/official-assets-checksum-sbom-provenance-20260804.md`
+- `release/evidence/localization-and-update-seam-20260804.md`
+- `release/evidence/macos-pre-15-unsupported-platform-gate-20260804.md`
+- `release/evidence/windows-pre-19045-unsupported-platform-gate-20260804.md`
+- `release/evidence/remote-repository-security-settings-20260804.md`
+- `.scratch/github-release-packaging/issues/09-verify-release-contracts.md`
+- `.scratch/github-release-packaging/issues/10-accept-macos-release-lifecycle.md`
+- `.scratch/github-release-packaging/issues/11-accept-windows-release-lifecycle.md`
+- `.scratch/github-release-packaging/issues/12-publish-atomic-stable-release.md`
+- `docs/agent-sessions/2026-08-04-macos-tahoe-validation.md`
+
+### Verification
+
+- The complete Python contract suite passed `49/49`.
+- The tracked-source audit passed all `404` tracked paths, JSON parsing passed,
+  and `git diff --check` passed.
+- The ordinary gate reports only
+  `macos-tahoe-26-arm64-lifecycle=Pending` and
+  `windows-11-25h2-x64-lifecycle=Fail`.
+- The strict gate inspected the exact five-asset directory, verified all five
+  online attestations and the still-unpublished Draft, and reported only those
+  same two lifecycle blockers.
+- The local HEAD and remote source commit have the same Git tree. Their commit
+  graphs differ because prior synchronization used the Git Database API; a
+  descendant verification commit must therefore be created from remote `main`,
+  not treated as a descendant merely because the trees match.
+
+### Remaining work and next entry point
+
+- Obtain action-time confirmation for exact-DMG replacement installation and
+  run the remaining macOS real-host scenarios without weakening Gatekeeper/TCC,
+  deleting data, or submitting a credential without separate confirmation.
+- Obtain a real Windows 11 25H2 x64 build 26200-or-later host and a controlled
+  Setup below `1.0.0`; ARM64 Parallels, CrossOver, emulation, source tests, and
+  GitHub build runners do not satisfy the Windows lifecycle gate.
+- Commit the candidate records as a descendant of remote source commit
+  `4ac30af919ef455e1642670fae54f1f3d576ad31`, push through a protected PR, and
+  rerun the strict gate from that clean committed checkout after both lifecycle
+  records exist.
+- Keep Draft `364784763` unpublished. Stable publication is permitted only
+  after every required row is `Pass` and the final strict gate succeeds on the
+  actual `20260804` Asia/Shanghai publication date.

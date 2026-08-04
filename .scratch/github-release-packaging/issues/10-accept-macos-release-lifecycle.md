@@ -40,3 +40,9 @@ Spec: [../spec.md](../spec.md)
   bundle-identifier query while retaining the official Team ID signature check. This is
   local source verification only; a new exact Official Draft and full real-host rerun are
   still required.
+- 2026-08-04 replacement exact-Draft partial run: the 20260804 DMG hash, image structure,
+  arm64/build identity, ad-hoc Hardened Runtime signature, SPDX linkage, provenance, and a
+  credential-free Tahoe probe passed. The host has Gatekeeper globally disabled and the
+  DMG lacks quarantine, so Open Anyway is not proved. Replacement installation/run awaits
+  action-time confirmation; TCC, complete real 1Password scenarios, login/resident startup,
+  controlled migration, and both uninstall branches remain `Pending`.

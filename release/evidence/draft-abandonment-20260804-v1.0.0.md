@@ -70,7 +70,10 @@
 - Replacement Build Sequence: `0`
 - Replacement display version: `20260804 (1.0.0)`
 - Replacement canonical tag: `v1.0.0`
-- Replacement source commit: `Pending until the reset candidate is merged`
+- Replacement source commit: `4ac30af919ef455e1642670fae54f1f3d576ad31`
+- Replacement workflow run: `30900259989`
+- Replacement Official Draft: `364784763` (`Draft: yes; prerelease: no`)
+- Replacement attestation: `https://github.com/CoolPlume/vault-auto-unlock/attestations/38766001`
 - Relationship to the abandoned tag: `Authorized reuse after retirement`
 
 ## Required Clean Rebuild and Acceptance Reset
@@ -79,8 +82,8 @@
 - [x] Confirm authorization covers retirement and replacement identity.
 - [x] Retire the old Draft and canonical tag, then record both outcomes here.
 - [x] Regenerate and validate the 20260804 Release Metadata projections.
-- [ ] Run the official Draft workflow from the replacement tag.
-- [ ] Record new exact asset hashes, SBOMs, attestations, source commit, and
+- [x] Run the official Draft workflow from the replacement tag.
+- [x] Record new exact asset hashes, SBOMs, attestations, source commit, and
       workflow run.
 - [ ] Rerun every required release gate and restart candidate-dependent and
       exact-artifact acceptance rows.

@@ -1,18 +1,21 @@
 # Release Verification Matrix
 
 `VERIFICATION_MATRIX.json` is the machine-readable, versioned record for the
-`1.0.0` Build Sequence 0 candidate dated 20260804. It will be tied to the new
-canonical Release Metadata, tag and commit, exact asset hashes, workflow run,
-host, and evidence paths after the official Draft is rebuilt.
+`1.0.0` Build Sequence 0 candidate dated 20260804. It is tied to canonical
+Release Metadata, tag `v1.0.0`, source commit `4ac30af919ef455e1642670fae54f1f3d576ad31`,
+workflow run `30900259989`, exact asset hashes, provenance, hosts, and evidence
+paths for every completed gate.
 The values `Pass`, `Source`, `Pending`, `Fail`, and `Untested` are intentionally
 not interchangeable. `Source` proves an implementation or static contract;
 only `Pass` satisfies a required Stable Release gate.
 
 The public repository owner is recorded as `CoolPlume/vault-auto-unlock`. The
 prior 20260803 Build Sequence 1 Draft and tag are retained under a preserved
-Draft Abandonment Record. The active 20260804 matrix intentionally has no
-source commit, workflow, or asset hashes yet; candidate-dependent gates must be
-re-established, while the historical Windows lifecycle `Fail` remains visible.
+Draft Abandonment Record. The active 20260804 Official Draft is unpublished and
+non-prerelease. Its CI, source, exact-asset, SBOM, checksum, provenance, platform
+floor, localization/update-seam, and repository-security gates are `Pass`.
+macOS lifecycle acceptance remains `Pending`, and the historical Windows
+lifecycle `Fail` remains visible and release-blocking.
 
 Each gate has one Evidence Target:
 
@@ -34,8 +37,9 @@ python3 scripts/check_release_gate.py --require-releasable \
   --asset-dir /path/to/exact-downloaded-draft-assets
 ```
 
-The second command must fail for the checked-in candidate. It will become
-successful only after every `requiredForStable` row is `Pass`, every passed
+The second command must still fail for the checked-in candidate because both
+real-host lifecycle gates are not `Pass`. It will become successful only after
+every `requiredForStable` row is `Pass`, every passed
 gate has its target and a machine-checked [Pass Evidence Record](templates/pass-gate-evidence.md),
 all five exact Draft assets have hashes and provenance, the matrix records its
 artifact `sourceCommit`, selected repository owner, and workflow run, and the
