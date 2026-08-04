@@ -17,6 +17,7 @@ OUTPUT_DIR="$ROOT/release/macos"
 EXPECTED_PUBLISH_DATE=''
 APP_INPUT=''
 DERIVED_DATA=''
+VERIFY_RUNNER_ONLY=0
 
 usage() {
     cat <<'EOF'
@@ -29,6 +30,7 @@ Options:
   --output-dir PATH          Directory for the DMG and audit evidence.
   --derived-data PATH        Xcode derived-data directory (build mode only).
   --expected-publish-date D  Require release.json publishDate to equal D.
+  --verify-runner-only       Verify the macOS ARM64 runner and exit.
   --help                     Show this help.
 EOF
 }
@@ -60,6 +62,10 @@ while (($# > 0)); do
             EXPECTED_PUBLISH_DATE=$2
             shift 2
             ;;
+        --verify-runner-only)
+            VERIFY_RUNNER_ONLY=1
+            shift
+            ;;
         --help|-h)
             usage
             exit 0
@@ -71,7 +77,18 @@ while (($# > 0)); do
 done
 
 [[ "$(uname -s)" == 'Darwin' ]] || die 'the macOS package must be built on a macOS runner'
-[[ "$(uname -m)" == 'arm64' ]] || die "the release runner must be arm64 (got $(uname -m))"
+reported_architecture=$(uname -m)
+# CodeQL's C/C++ tracer runs the build shell through Rosetta. Prove the host can
+# execute ARM64 directly without letting the tracer select the process slice.
+native_arm64_architecture=$(
+    /usr/bin/env -u DYLD_INSERT_LIBRARIES \
+        /usr/bin/arch -arm64 /usr/bin/uname -m 2>/dev/null || true
+)
+[[ "$native_arm64_architecture" == 'arm64' ]] ||
+    die "the release runner must be arm64 (got $reported_architecture)"
+if ((VERIFY_RUNNER_ONLY)); then
+    exit 0
+fi
 [[ -f "$METADATA" ]] || die "release metadata was not found: $METADATA"
 [[ -f "$GUIDE" ]] || die "first-open guide was not found: $GUIDE"
 [[ -x "$AUDIT" ]] || die "macOS release audit is not executable: $AUDIT"

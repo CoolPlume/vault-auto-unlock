@@ -33,3 +33,11 @@ Spec: [../spec.md](../spec.md)
 - 2026-08-02 source audit: the Draft-only workflow validates an existing canonical tag, records the checked-out commit, uses full-SHA-pinned Actions and least-privilege permissions, assembles the exact five asset roles, and requests GitHub attestations. Local workflow contract tests pass.
 - No GitHub Actions run, official artifact, checksum set, SBOM, attestation, or Draft Release exists. This ticket is `ready-for-human`; source inspection cannot establish the official same-commit build or remote security gates.
 - 2026-08-02 documentation-only contract update: workflow contracts now require clean public Git provenance, owner-before-Draft, two human authorization points, stale-until-authorized Publish Date handling, abandonment-gated unpublished Draft reuse, explicit evidence targets, and sourceCommit/descendant verification separation. No status or remote operation changed.
+- 2026-08-04 CodeQL diagnosis: both macOS language jobs reached the production DMG
+  build through a C/C++ tracer that ran the build shell under Rosetta, so the packager's
+  ambient `uname -m` check reported `x86_64` even though the pre-initialization runner check
+  had passed as arm64. A seconds-scale regression test reproduced that translated-process
+  view. The packager now proves that the host can execute an arm64 system binary with the
+  tracer injection removed only for that probe; the production build stays traced and the
+  packaged executable remains independently required to be arm64-only. A new exact GitHub
+  CodeQL run is still required before this is official CI evidence.

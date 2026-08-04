@@ -340,3 +340,55 @@ correct audit boundary between this fix and replacement-candidate release operat
 - Draft retirement still requires action-time authorization bound to the exact unpublished
   Draft. Only after retirement may the replacement metadata, canonical tag, five official
   assets, and complete verification cycle be created.
+
+## 14:08 Asia/Shanghai
+
+### Objective
+
+Diagnose and remove the macOS CodeQL production-build blocker exposed after the process
+discovery fix was pushed to PR #4, without weakening the official arm64 artifact contract.
+
+### Confirmed decisions
+
+- The previous and current PR runs both failed the macOS production DMG step before any
+  compilation. The workflow's pre-CodeQL check observed an arm64 runner, while the same
+  job's post-initialization packager observed `uname -m` as `x86_64`.
+- CodeQL's C/C++ tracer injects its library into the build shell and runs that process under
+  Rosetta. Ambient process architecture is therefore not reliable evidence of the physical
+  runner architecture inside the traced step.
+- The runner check now clears `DYLD_INSERT_LIBRARIES` only for an absolute-path system probe
+  that must successfully execute `/usr/bin/uname` as arm64. An Intel host cannot satisfy
+  that probe. The production Xcode build remains inside the CodeQL tracing environment.
+- The packager's later `lipo` check and release-trust audit continue to require the final
+  executable to be arm64-only. No x86_64 or Universal 2 artifact is accepted.
+- A `--verify-runner-only` diagnostic mode provides a seconds-scale feedback loop without
+  creating an artifact. The regression test supplies a controlled translated-process view
+  that reports Darwin with `uname -m` equal to `x86_64`.
+
+### Changed files
+
+- `packaging/macos/build_dmg.sh`
+- `tests/macos_release_trust_tests.sh`
+- `.scratch/github-release-packaging/issues/08-build-official-release-workflows.md`
+- `docs/agent-sessions/2026-08-04-macos-tahoe-validation.md`
+
+### Verification
+
+- Before the architecture fix, the minimized regression test exited `1` with the exact
+  GitHub symptom: `the release runner must be arm64 (got x86_64)`.
+- After the fix, the same regression path passed, the real-host runner-only check passed,
+  both changed shell files passed `bash -n`, and the complete macOS release-trust integration
+  test passed.
+- A complete local Xcode Release DMG build passed with the checked-in `20260803` metadata;
+  its arm64-only app, ad-hoc Hardened Runtime identity, unsigned DMG, and local trust audit
+  all passed. This is local Source evidence, not an official release asset.
+- The broader contracts, tracked-source audit, commit, push, and replacement GitHub CodeQL
+  result remain to be completed.
+
+### Remaining work and next entry point
+
+- Rerun release contracts and the tracked-source audit after this shell change.
+- Commit and push this CI-specific fix separately from the process discovery fix, then wait
+  for all three CodeQL jobs on the new PR head.
+- Do not treat a passing PR CodeQL run as release-candidate evidence or change the existing
+  Draft, matrix, Release Metadata, tag, or Stable publication state.

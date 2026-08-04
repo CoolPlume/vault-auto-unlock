@@ -7,9 +7,11 @@ set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd -P)
 AUDIT="$ROOT/scripts/audit_macos_release.sh"
+PACKAGER="$ROOT/packaging/macos/build_dmg.sh"
 METADATA="$ROOT/release/release.json"
 METADATA_TOOL="$ROOT/scripts/release_metadata.py"
 [[ -x "$AUDIT" ]] || { echo "audit script is not executable: $AUDIT" >&2; exit 1; }
+[[ -x "$PACKAGER" ]] || { echo "packager is not executable: $PACKAGER" >&2; exit 1; }
 bash -n "$AUDIT"
 grep -q 'spctl --status' "$AUDIT"
 grep -q 'assessments enabled' "$AUDIT"
@@ -25,6 +27,20 @@ mac_build_version=$(jq -er '.macBuildVersion' <<<"$metadata_json")
 
 tmp_root=$(mktemp -d)
 trap 'rm -rf "$tmp_root"' EXIT
+
+translated_tools="$tmp_root/translated-tools"
+mkdir -p "$translated_tools"
+cat >"$translated_tools/uname" <<'EOF'
+#!/bin/bash
+case "${1:-}" in
+    -s) printf 'Darwin\n' ;;
+    -m) printf 'x86_64\n' ;;
+    *) exit 64 ;;
+esac
+EOF
+chmod +x "$translated_tools/uname"
+PATH="$translated_tools:$PATH" "$PACKAGER" --verify-runner-only
+
 app="$tmp_root/Fixture.app"
 app="$tmp_root/Vault Auto Unlock.app"
 mkdir -p "$app/Contents/MacOS"
