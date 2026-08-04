@@ -44,7 +44,7 @@ powershell.exe -NoLogo -NoProfile -NonInteractive `
 powershell.exe -NoLogo -NoProfile -NonInteractive `
   -ExecutionPolicy Bypass -File .\packaging\windows\build_installer.ps1 `
   -SkipApplicationBuild `
-  -ExpectedPublishDate 20260803 `
+  -ExpectedPublishDate 20260804 `
   -OutputPath "$env:TEMP\VaultAutoUnlock-release"
 ```
 
@@ -61,7 +61,7 @@ identity immediately before writing. It does not treat `Move-Item` as an atomic-
 
 The second command compiles the unsigned Inno Setup asset whose exact name is
 derived from the manifest, for example
-`VaultAutoUnlock-Windows-x64-20260803-v1.0.0-Setup.exe`.
+`VaultAutoUnlock-Windows-x64-20260804-v1.0.0-Setup.exe`.
 
 ## Installer Contract
 

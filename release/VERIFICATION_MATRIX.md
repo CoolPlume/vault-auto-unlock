@@ -1,19 +1,18 @@
 # Release Verification Matrix
 
 `VERIFICATION_MATRIX.json` is the machine-readable, versioned record for the
-`1.0.0` Build Sequence 1 candidate. It is tied to the canonical Release Metadata, the eventual
-tag and commit, exact asset hashes, workflow run, host, and evidence paths.
+`1.0.0` Build Sequence 0 candidate dated 20260804. It will be tied to the new
+canonical Release Metadata, tag and commit, exact asset hashes, workflow run,
+host, and evidence paths after the official Draft is rebuilt.
 The values `Pass`, `Source`, `Pending`, `Fail`, and `Untested` are intentionally
 not interchangeable. `Source` proves an implementation or static contract;
 only `Pass` satisfies a required Stable Release gate.
 
 The public repository owner is recorded as `CoolPlume/vault-auto-unlock`. The
-prior Build Sequence 0 Draft was retired under its preserved Draft Abandonment
-Record. The active Build Sequence 1 matrix records source commit `fbe1050`,
-workflow `30816143097`, five official asset hashes, and attestation
-`38573746`; metadata, contract, localization/update, deterministic platform,
-and remote repository security gates are Pass, while real-host lifecycle rows
-remain open.
+prior 20260803 Build Sequence 1 Draft and tag are retained under a preserved
+Draft Abandonment Record. The active 20260804 matrix intentionally has no
+source commit, workflow, or asset hashes yet; candidate-dependent gates must be
+re-established, while the historical Windows lifecycle `Fail` remains visible.
 
 Each gate has one Evidence Target:
 

@@ -648,3 +648,48 @@ Close the final static review finding before merging the macOS CodeQL workflow.
   PR #4 under the repository's protected-main procedure.
 - Stable publication remains blocked by the real-host lifecycle rows; no matrix,
   Draft, tag, or asset state was changed in this section.
+
+## 17:45 Asia/Shanghai
+
+### Objective
+
+Retire the stale 20260803 Draft after the macOS source and CodeQL fixes were
+merged, then prepare a clean 20260804 Build Sequence 0 candidate.
+
+### Confirmed decisions
+
+- PR #4 passed the replacement CodeQL run `30895784217` (Windows x64, macOS
+  arm64 C++/Objective-C++, and Swift) and merged to `main` as `44738d6`.
+- The repository ruleset remains active with no bypass actors after the
+  owner-controlled merge operation.
+- The old Draft `364225196` is still unpublished and its five assets remain
+  historical only. The new candidate reuses semantic version `1.0.0` only
+  after retiring the old Draft/tag, with Publish Date `20260804` and sequence
+  `0`.
+
+### Changed files
+
+- `release/release.json`
+- `release/ReleaseMetadata.xcconfig`
+- `release/ReleaseMetadata.props`
+- `release/VERIFICATION_MATRIX.json`
+- `release/VERIFICATION_MATRIX.md`
+- `release/READINESS.md`
+- `release/README.md`
+- `release/RELEASE_NOTES.md`
+- `release/WINDOWS_25H2_ACCEPTANCE_RUNBOOK.md`
+- `docs/macos-local-release.md`
+- `docs/windows-build.md`
+- `release/evidence/draft-abandonment-20260804-v1.0.0.md`
+- `docs/agent-sessions/2026-08-04-macos-tahoe-validation.md`
+
+### Verification
+
+- Metadata projections render `20260804 (1.0.0)`, macOS build `20260804`, and
+  Windows file version `1.0.0.0`.
+- Python metadata, gate, and workflow contract suite: `33/33` passed.
+- `git diff --check` passed; the checked-in matrix is structurally valid and
+  intentionally reports candidate-dependent gates as `Pending` plus the
+  historical Windows lifecycle `Fail`.
+- Remote Draft/tag retirement and replacement candidate synchronization remain
+  the next remote operations; no Stable Release has been published.

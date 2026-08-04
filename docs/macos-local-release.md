@@ -20,12 +20,12 @@ a ticket, or change any macOS security setting.
 ```sh
 python3 scripts/release_metadata.py --json
 bash packaging/macos/build_dmg.sh \
-  --expected-publish-date 20260803 \
+  --expected-publish-date 20260804 \
   --output-dir /tmp/vault-auto-unlock-macos-release
 ```
 
 The generated package name is derived from the metadata, for example
-`VaultAutoUnlock-macOS-arm64-20260803-v1.0.0.dmg`. The output directory contains
+`VaultAutoUnlock-macOS-arm64-20260804-v1.0.0.dmg`. The output directory contains
 the package and a trust-audit JSON record. Use a separate temporary directory
 or build cache, never the installed app or real application-data directory.
 
@@ -34,7 +34,7 @@ To package a previously built Release bundle without running Xcode again:
 ```sh
 bash packaging/macos/build_dmg.sh \
   --app "/path/to/Vault Auto Unlock.app" \
-  --expected-publish-date 20260803 \
+  --expected-publish-date 20260804 \
   --output-dir /tmp/vault-auto-unlock-macos-release
 ```
 

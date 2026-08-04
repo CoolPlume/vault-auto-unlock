@@ -5,12 +5,12 @@
     <VaultProductName>Vault Auto Unlock</VaultProductName>
     <VaultExecutableName>VaultAutoUnlock</VaultExecutableName>
     <VaultSemanticVersion>1.0.0</VaultSemanticVersion>
-    <VaultDisplayVersion>20260803 (1.0.0)</VaultDisplayVersion>
+    <VaultDisplayVersion>20260804 (1.0.0)</VaultDisplayVersion>
     <VaultVersionMajor>1</VaultVersionMajor>
     <VaultVersionMinor>0</VaultVersionMinor>
     <VaultVersionPatch>0</VaultVersionPatch>
-    <VaultBuildSequence>1</VaultBuildSequence>
-    <VaultWindowsFileVersion>1.0.0.1</VaultWindowsFileVersion>
-    <VaultPublishDate>20260803</VaultPublishDate>
+    <VaultBuildSequence>0</VaultBuildSequence>
+    <VaultWindowsFileVersion>1.0.0.0</VaultWindowsFileVersion>
+    <VaultPublishDate>20260804</VaultPublishDate>
   </PropertyGroup>
 </Project>

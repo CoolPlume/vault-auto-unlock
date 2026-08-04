@@ -4,7 +4,7 @@
 Windows 重定向修复和 Windows 发布生命周期。它不会创建 GitHub 仓库、Tag、
 Draft 或 Stable Release，也不会修改 Windows 安全策略。
 
-当前候选的 Publish Date 为 `20260803`。本手册先执行本地诊断和
+当前候选的 Publish Date 为 `20260804`。本手册先执行本地诊断和
 验收准备，不是 Stable 发布授权。实际 Draft 产物准备好后，必须用同一套步骤
 重新执行精确 Draft 验收。
 
