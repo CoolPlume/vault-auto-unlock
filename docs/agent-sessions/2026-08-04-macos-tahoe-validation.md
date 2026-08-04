@@ -614,3 +614,37 @@ supported-build change was pushed.
   CodeQL jobs.
 - Do not change the Draft, tag, Release Metadata, matrix, or Stable state while the
   independent real-host lifecycle gates remain open.
+
+## 17:11 Asia/Shanghai
+
+### Objective
+
+Close the final static review finding before merging the macOS CodeQL workflow.
+
+### Confirmed decisions
+
+- The temporary SwiftPM manifest now declares macOS `15.0`, matching the product
+  deployment floor and the existing AppKit/SwiftUI target.
+- The temporary package continues to byte-compare copied production Swift and
+  Objective-C bridge declarations before building; the copy location is a CI
+  extraction detail and does not change product sources.
+
+### Changed files
+
+- `.github/workflows/codeql.yml`
+- `tests/release_workflow_contract_tests.py`
+- `docs/agent-sessions/2026-08-04-macos-tahoe-validation.md`
+
+### Verification
+
+- `python3 -m unittest tests.release_workflow_contract_tests -v`: 8/8 passed.
+- `git diff --check`: passed.
+- The preceding CodeQL run `30893085912` passed all three jobs before this
+  review-only correction; the correction will be checked by a new run after push.
+
+### Remaining work and next entry point
+
+- Commit and push this correction, wait for the replacement CodeQL run, then merge
+  PR #4 under the repository's protected-main procedure.
+- Stable publication remains blocked by the real-host lifecycle rows; no matrix,
+  Draft, tag, or asset state was changed in this section.

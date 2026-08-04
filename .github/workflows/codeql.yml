@@ -158,7 +158,7 @@ jobs:
 
           let package = Package(
               name: "VaultAutoUnlockSwiftUI",
-              platforms: [.macOS(.v14)],
+              platforms: [.macOS("15.0")],
               products: [
                   .library(
                       name: "VaultAutoUnlockSwiftUI",
