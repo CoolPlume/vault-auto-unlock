@@ -168,6 +168,7 @@ class CodeQLWorkflowContractTests(unittest.TestCase):
         self.assertIn("--package-path \"$swift_package\"", body)
         self.assertIn("--arch arm64", body)
         self.assertIn("Package.swift", body)
+        self.assertIn("\n          EOF\n", body)
         self.assertIn(
             "app/macos/SwiftUI/OnePasswordAutoUnlockApp.swift",
             body,

@@ -580,3 +580,37 @@ supported SwiftPM build while preserving production-source coverage.
   Analyze result.
 - Keep Stable publication blocked until macOS Tahoe and Windows 11 25H2 x64 lifecycle
   rows have exact-Draft real-host Pass evidence and the strict five-asset gate passes.
+
+## 16:41 Asia/Shanghai
+
+### Objective
+
+Correct the SwiftPM CodeQL workflow shell parse failure observed after the first
+supported-build change was pushed.
+
+### Confirmed decisions
+
+- Run `30892502645` failed both macOS matrix jobs at the shared build step because the
+  generated-file heredoc delimiters were indented after YAML block normalization; the
+  shell rejected the script before either platform build started.
+- The two generated files and their `EOF` delimiters are now aligned at the normalized
+  shell line start. Product source and release state remain unchanged.
+
+### Changed files
+
+- `.github/workflows/codeql.yml`
+- `tests/release_workflow_contract_tests.py`
+- `docs/agent-sessions/2026-08-04-macos-tahoe-validation.md`
+
+### Verification
+
+- `python3 -m unittest tests.release_workflow_contract_tests -v`: 8/8 passed.
+- The YAML-decoded `Trace the production macOS build` script passed `bash -n`.
+- `git diff --check`: passed.
+
+### Remaining work and next entry point
+
+- Commit and push the heredoc correction, then inspect the replacement run's three
+  CodeQL jobs.
+- Do not change the Draft, tag, Release Metadata, matrix, or Stable state while the
+  independent real-host lifecycle gates remain open.

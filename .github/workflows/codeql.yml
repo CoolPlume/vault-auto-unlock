@@ -153,47 +153,47 @@ jobs:
               app/macos/SwiftUI/OPAFrontendBridge.h \
               "$swift_package/Sources/OPAFrontendBridge/OPAFrontendBridge.h"
             cat > "$swift_package/Package.swift" <<'EOF'
-            // swift-tools-version: 5.9
-            import PackageDescription
+          // swift-tools-version: 5.9
+          import PackageDescription
 
-            let package = Package(
-                name: "VaultAutoUnlockSwiftUI",
-                platforms: [.macOS(.v14)],
-                products: [
-                    .library(
-                        name: "VaultAutoUnlockSwiftUI",
-                        targets: ["VaultAutoUnlockSwiftUI"])
-                ],
-                targets: [
-                    .target(
-                        name: "OPAFrontendBridge",
-                        path: "Sources/OPAFrontendBridge",
-                        publicHeadersPath: "."),
-                    .target(
-                        name: "VaultAutoUnlockSwiftUI",
-                        dependencies: ["OPAFrontendBridge"],
-                        path: "Sources/VaultAutoUnlockSwiftUI",
-                        swiftSettings: [
-                            .unsafeFlags([
-                                "-import-objc-header",
-                                "Sources/VaultAutoUnlockSwiftUI/OPAFrontendBridge-Bridging-Header.h"
-                            ])
-                        ])
-                ])
-            EOF
+          let package = Package(
+              name: "VaultAutoUnlockSwiftUI",
+              platforms: [.macOS(.v14)],
+              products: [
+                  .library(
+                      name: "VaultAutoUnlockSwiftUI",
+                      targets: ["VaultAutoUnlockSwiftUI"])
+              ],
+              targets: [
+                  .target(
+                      name: "OPAFrontendBridge",
+                      path: "Sources/OPAFrontendBridge",
+                      publicHeadersPath: "."),
+                  .target(
+                      name: "VaultAutoUnlockSwiftUI",
+                      dependencies: ["OPAFrontendBridge"],
+                      path: "Sources/VaultAutoUnlockSwiftUI",
+                      swiftSettings: [
+                          .unsafeFlags([
+                              "-import-objc-header",
+                              "Sources/VaultAutoUnlockSwiftUI/OPAFrontendBridge-Bridging-Header.h"
+                          ])
+                      ])
+              ])
+          EOF
             cat > "$swift_package/Sources/OPAFrontendBridge/OPAFrontendBridge.m" <<'EOF'
-            #import "OPAFrontendBridge.h"
+          #import "OPAFrontendBridge.h"
 
-            @implementation OPAFrontendSnapshot
-            - (id)copyWithZone:(NSZone *)zone { return self; }
-            @end
+          @implementation OPAFrontendSnapshot
+          - (id)copyWithZone:(NSZone *)zone { return self; }
+          @end
 
-            @implementation OPAFrontendUninstallResult
-            @end
+          @implementation OPAFrontendUninstallResult
+          @end
 
-            @implementation OPAFrontendBridge
-            @end
-            EOF
+          @implementation OPAFrontendBridge
+          @end
+          EOF
             swift build \
               --package-path "$swift_package" \
               --arch arm64 \
